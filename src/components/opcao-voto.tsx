@@ -10,12 +10,17 @@ import { cn, iniciais } from "@/lib/utils";
  * Alvo de toque bem maior que 48 px. Deve ficar dentro de um <RadioGroup>.
  */
 
-export type OpcaoVotoProps =
+export type OpcaoVotoProps = (
   | { tipo: "candidato"; valor: string; apelido: string; nome: string; setor: string }
-  | { tipo: "branco"; valor: string };
+  | { tipo: "branco"; valor: string }
+) & {
+  /** Versão menor, para o celular de demonstração da página inicial. */
+  compacto?: boolean;
+};
 
 export function OpcaoVoto(props: OpcaoVotoProps) {
   const branco = props.tipo === "branco";
+  const compacto = props.compacto ?? false;
   const titulo = branco ? "Votar em branco" : props.apelido;
 
   return (
@@ -23,7 +28,8 @@ export function OpcaoVoto(props: OpcaoVotoProps) {
       value={props.valor}
       aria-label={branco ? "Votar em branco" : `${props.apelido}, ${props.nome}, ${props.setor}`}
       className={cn(
-        "pressable group relative flex min-h-20 w-full items-center gap-4 rounded-2xl border-2 bg-surface p-4 text-left",
+        "pressable group relative flex w-full items-center rounded-2xl border-2 bg-surface text-left",
+        compacto ? "min-h-[62px] gap-3 p-3" : "min-h-20 gap-4 p-4",
         "border-border shadow-card",
         "hover:border-input",
         "data-[state=checked]:border-primary data-[state=checked]:bg-primary-soft",
@@ -34,7 +40,8 @@ export function OpcaoVoto(props: OpcaoVotoProps) {
       <span
         aria-hidden
         className={cn(
-          "grid size-12 shrink-0 place-items-center rounded-full font-display text-base font-bold",
+          "grid shrink-0 place-items-center rounded-full font-display font-bold",
+          compacto ? "size-9 text-xs" : "size-12 text-base",
           branco
             ? "border-2 border-dashed border-input text-muted"
             : "bg-brand text-brand-foreground group-data-[state=checked]:bg-primary group-data-[state=checked]:text-primary-foreground",
@@ -44,15 +51,15 @@ export function OpcaoVoto(props: OpcaoVotoProps) {
       </span>
 
       <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className={cn("font-display font-semibold leading-tight", branco ? "text-lg" : "text-2xl")}>
+        <span className={cn("font-display font-semibold leading-tight", branco ? (compacto ? "text-sm" : "text-lg") : compacto ? "text-base" : "text-2xl")}>
           {titulo}
         </span>
         {branco ? (
-          <span className="text-sm text-muted">Não escolher nenhum candidato</span>
+          <span className={cn("text-muted", compacto ? "text-xs" : "text-sm")}>Não escolher nenhum candidato</span>
         ) : (
           <>
-            <span className="truncate text-sm text-foreground">{props.nome}</span>
-            <span className="text-sm text-muted">{props.setor}</span>
+            <span className={cn("truncate text-foreground", compacto ? "text-xs" : "text-sm")}>{props.nome}</span>
+            {compacto ? null : <span className="text-sm text-muted">{props.setor}</span>}
           </>
         )}
       </span>
@@ -60,7 +67,10 @@ export function OpcaoVoto(props: OpcaoVotoProps) {
       {/* Marcador: círculo vazio; quando escolhido, círculo cheio com check que aparece em 160 ms. */}
       <span
         aria-hidden
-        className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-input group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary"
+        className={cn(
+          "grid shrink-0 place-items-center rounded-full border-2 border-input group-data-[state=checked]:border-primary group-data-[state=checked]:bg-primary",
+          compacto ? "size-6" : "size-7",
+        )}
       >
         <RadioGroupIndicator forceMount className="grid place-items-center">
           <Check
