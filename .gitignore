@@ -37,3 +37,6 @@ pnpm-debug.log*
 
 # configurações pessoais do Claude Code
 .claude/settings.local.json
+
+# log do instalador de skills
+instalar-skills.log
