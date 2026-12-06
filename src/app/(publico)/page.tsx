@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/marca/logo";
 import { RodapeKeroseg } from "@/components/marca/rodape-keroseg";
 import { CelularDemo } from "@/components/inicio/celular-demo";
+import { IntroMarca } from "@/components/inicio/intro-marca";
+import { FundoMarca } from "@/components/marca/fundo-marca";
 import { ComoFunciona } from "@/components/inicio/como-funciona";
 import { cn } from "@/lib/utils";
 
@@ -57,7 +59,8 @@ const GARANTIAS = [
 export default function Inicio() {
   return (
     <div className="min-h-dvh bg-background">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+      <IntroMarca />
+      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
         <Logo altura={30} prioridade />
         <nav aria-label="Topo" className="flex items-center gap-2">
           <Button asChild variant="ghost" size="sm">
@@ -71,8 +74,8 @@ export default function Inicio() {
 
       <main>
         {/* Hero: o produto funcionando */}
-        <section className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-primary-soft/70 blur-3xl" />
+        <section className="relative -mt-20 overflow-hidden pt-20">
+          <FundoMarca tom="claro" intensidade="forte" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:pt-16 lg:pb-24">
             <div className="grid gap-7">
               <p className="entra text-sm font-semibold text-success" style={{ "--i": 0 } as React.CSSProperties}>
@@ -127,8 +130,9 @@ export default function Inicio() {
         </section>
 
         {/* Três áreas */}
-        <section aria-labelledby="areas" className="bg-brand text-brand-foreground">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <section aria-labelledby="areas" className="relative overflow-hidden bg-brand text-brand-foreground">
+          <FundoMarca tom="escuro" intensidade="media" />
+          <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
             <div className="mb-12 grid gap-3">
               <h2 id="areas" className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
                 <span className="block">Cada um vê</span>
