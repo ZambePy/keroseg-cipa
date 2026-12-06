@@ -18,9 +18,9 @@ const EVENTO = "keroseg-tema-mudou";
 function lerEscolha(): Escolha {
   try {
     const t = localStorage.getItem(CHAVE_TEMA);
-    return t === "claro" || t === "escuro" ? t : "sistema";
+    return t === "claro" || t === "sistema" ? t : "escuro";
   } catch {
-    return "sistema";
+    return "escuro";
   }
 }
 
@@ -42,8 +42,7 @@ function aplicar(escolha: Escolha): void {
 
 function escolher(nova: Escolha): void {
   try {
-    if (nova === "sistema") localStorage.removeItem(CHAVE_TEMA);
-    else localStorage.setItem(CHAVE_TEMA, nova);
+    localStorage.setItem(CHAVE_TEMA, nova);
   } catch {
     /* navegação privada: aplica só nesta visita */
   }
@@ -51,7 +50,7 @@ function escolher(nova: Escolha): void {
   window.dispatchEvent(new Event(EVENTO));
 }
 
-/** Seletor de tema (claro, escuro, sistema). Hoje só aparece na página /design. */
+/** Seletor de tema (escuro é o padrão; claro; ou seguir o sistema). Hoje só aparece na página /design. */
 export function AlternarTema({ className }: { className?: string }) {
   // null no servidor: nenhum botão marcado até o navegador ler a escolha salva.
   const escolha = useSyncExternalStore<Escolha | null>(assinar, lerEscolha, () => null);

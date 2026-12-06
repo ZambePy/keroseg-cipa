@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
+import { FundoMarca } from "@/components/marca/fundo-marca";
 import { SCRIPT_TEMA } from "@/components/tema/script-tema";
 import { inter, montserrat } from "./fontes";
 import "@/styles/globals.css";
@@ -19,17 +20,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#061430" },
-  ],
+  themeColor: "#061430",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      data-theme="light"
+      data-theme="dark"
       className={cn(inter.variable, montserrat.variable)}
       suppressHydrationWarning
     >
@@ -38,6 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
       <body className="min-h-dvh">
+        {/* Aurora da marca atrás de todas as telas (fixa; o conteúdo rola por cima). */}
+        <FundoMarca tom="auto" intensidade="forte" className="fixed -z-10" />
         {children}
         <Toaster />
       </body>
