@@ -20,6 +20,7 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 | `docs/requisitos.md` | O que o cliente pediu, por etapas; regras da NR-5; modelo de dados |
 | `docs/empresa.md` | Quem é a KeroSeg, serviços, contato, tom de voz |
 | `docs/identidade-visual.md` | Logos, cores (com hex), fontes, padrões visuais da empresa |
+| `docs/prompt-sistema-real.md` | Plano do sistema real: stack, banco, segurança do voto, design, fases |
 | `assets/marca/apresentacao-keroseg.pdf` | Apresentação institucional: a melhor referência do estilo visual |
 | `assets/marca/keroseg-logo-*.jpg` | Logotipos horizontal, vertical e circular (JPEG, fundo claro) |
 | `assets/referencias/` | Print da grade do Instagram @keroseg |
@@ -33,7 +34,7 @@ Só existe o protótipo `prototipo/index.html`: um HTML único, sem build, com C
 - `#keroseg`: painel mínimo da KeroSeg. Define início e fim da votação, mostra link e chave.
 - Faixa "Simular horário" no topo: demonstra antes, durante e depois do prazo. Só existe no protótipo.
 
-O visual atual (verde `#0b6b3a`, amarelo `#ffc915`, Barlow) é **provisório**: foi feito antes de existir a marca.
+A identidade da KeroSeg já foi aplicada ao protótipo (cores, logos recortadas em `assets/marca/*-recorte.png` e `keroseg-escudo.png`). O protótipo valida **fluxos e textos**; o visual dele não é a referência de qualidade do sistema real.
 
 ## Regras que não podem quebrar
 
@@ -57,19 +58,11 @@ O visual atual (verde `#0b6b3a`, amarelo `#ffc915`, Barlow) é **provisório**: 
 - Celular primeiro (390px), também no tema escuro.
 - Nada de cara de "feito por IA": sem gradiente roxo, sem emoji como ícone, sem texto de enchimento, sem cartões com borda em excesso, sem brilhos "tecnológicos" do material de marketing.
 
-## Tarefa atual: aplicar a identidade da KeroSeg ao protótipo
+## Tarefa atual: sistema real
 
-1. Trocar a paleta provisória pelas cores da KeroSeg, nos temas claro e escuro.
-2. Trocar Barlow / Barlow Condensed por Montserrat.
-3. Colocar o logotipo real: horizontal no cabeçalho, vertical na entrada da votação e no "voto registrado", escudo recortado como favicon. Pode embutir as imagens em base64 ou referenciar `../assets/marca/` (o protótipo é aberto direto do disco).
-4. Trazer os padrões da apresentação: títulos em duas cores com a barrinha verde, painel azul-marinho para os números de participação, ícones em círculo.
-5. Colocar no rodapé o contato da KeroSeg e o slogan "Mais que conformidade. Segurança para crescer."
-6. Revisar espaçamentos, hierarquia e textos de todas as telas, principalmente a votação no celular.
-7. **Não mudar regras nem fluxos**: só aparência e textos.
+Construir a versão real (Next.js + Supabase + Vercel) seguindo **`docs/prompt-sistema-real.md`**, uma fase por vez, parando no fim de cada fase para revisão. Esse documento tem a stack, o banco com RLS e as funções do voto, a direção de design, as fases e as decisões a confirmar com o dono do projeto.
 
-Para conferir: abrir `prototipo/index.html` no navegador, testar as três telas em 390px e 1280px, temas claro e escuro, e usar "Simular horário" para ver antes, durante e depois do prazo. Comparar com a apresentação em PDF: a plataforma deve parecer da mesma empresa.
-
-Se as skills de design (por exemplo `frontend-design`) estiverem instaladas, use-as no polimento visual.
+Se as skills de design estiverem instaladas (`impeccable`, `emil:emil-design-eng`), use-as na direção e no acabamento da interface.
 
 ## Fluxo de trabalho
 
@@ -82,5 +75,4 @@ Se as skills de design (por exemplo `frontend-design`) estiverem instaladas, use
 
 ## Depois (não fazer agora)
 
-- Próximas etapas do cliente: painéis completos do RH e da KeroSeg, cadastro de empresas, funcionários e candidatos. Ele vai pedir aos poucos.
-- Sistema real: Next.js + Supabase (Postgres com RLS separando cada empresa) + Vercel, reaproveitando as telas do protótipo. O modelo de dados está em `docs/requisitos.md`. A contagem de votos só pode ser lida depois do prazo, garantida no banco, e o horário do voto é conferido no servidor.
+- Próximas etapas do cliente: painéis completos do RH e da KeroSeg e o que mais ele pedir. Ele vai pedir aos poucos.
