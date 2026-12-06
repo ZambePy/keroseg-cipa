@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Building2, Eye, EyeOff, ShieldCheck, Smartphone, Timer, Users } from "lucide-react";
+import { ArrowRight, Building2, Eye, EyeOff, Mail, Phone, ShieldCheck, Smartphone, Timer, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/marca/logo";
-import { RodapeKeroseg } from "@/components/marca/rodape-keroseg";
-import { CelularDemo } from "@/components/inicio/celular-demo";
-import { IntroMarca } from "@/components/inicio/intro-marca";
 import { FundoMarca } from "@/components/marca/fundo-marca";
+import { CelularDemo } from "@/components/inicio/celular-demo";
 import { ComoFunciona } from "@/components/inicio/como-funciona";
+import { IntroMarca } from "@/components/inicio/intro-marca";
+import { DiagramaVotoSecreto } from "@/components/inicio/mini-ui";
 import { cn } from "@/lib/utils";
 
+const TITULO = "Eleição da CIPA pelo celular · KeroSeg";
+const DESCRICAO = "A KeroSeg conduz a eleição da CIPA da sua empresa: voto secreto pelo celular, prazo definido e resultado para todos no fim.";
+
 export const metadata: Metadata = {
-  title: "Eleição da CIPA pelo celular · KeroSeg",
-  description: "A KeroSeg conduz a eleição da CIPA da sua empresa: voto secreto pelo celular, prazo definido e resultado para todos no fim.",
+  title: TITULO,
+  description: DESCRICAO,
+  openGraph: { title: TITULO, description: DESCRICAO, type: "website", locale: "pt_BR", siteName: "KeroSeg CIPA" },
+  twitter: { card: "summary", title: TITULO, description: DESCRICAO },
 };
 
 /*
- * Página inicial: apresenta a plataforma para a empresa cliente e para a KeroSeg.
- * O hero é o próprio produto funcionando dentro de um celular. Sem foto de banco,
- * sem brilho; a marca entra pela estrutura (azul-marinho) e pelo verde nos destaques.
+ * Página inicial. Duas portas levam até aqui: o site da KeroSeg (o cliente clica
+ * "acessar a plataforma") e o link direto. Cada seção ocupa uma tela; o hero é
+ * o produto funcionando num celular. Um par de botões na página inteira:
+ * azul para a ação principal, branco para a secundária.
  */
 const AREAS = [
   {
@@ -28,7 +34,7 @@ const AREAS = [
     ve: "A cédula e o resultado depois do prazo",
     naoVe: "Quem votou em quem (ninguém vê)",
     href: "/v/boa-vista-2026",
-    acao: "Ver a votação de exemplo",
+    acao: "Abrir a votação de exemplo",
   },
   {
     Icone: Users,
@@ -56,32 +62,52 @@ const GARANTIAS = [
   { Icone: Eye, titulo: "Resultado para todos, no fim", texto: "A contagem só pode ser lida depois do prazo. Aí aparece para a KeroSeg, para o RH e para quem votou, no mesmo link." },
 ] as const;
 
+const SECAO = "relative mx-auto flex w-full max-w-6xl flex-col justify-center px-5 py-16 sm:px-8 lg:min-h-[100svh] lg:py-24";
+
+function TituloSecao({ id, linha1, linha2, escuro = false }: { id: string; linha1: string; linha2: string; escuro?: boolean }) {
+  return (
+    <div className="mb-10 grid gap-3 lg:mb-14">
+      <h2 id={id} className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
+        <span className="block">{linha1}</span>
+        <span className={cn("block", escuro ? "text-brand-accent" : "text-success")}>{linha2}</span>
+      </h2>
+      <span aria-hidden className={cn("h-1 w-14 rounded-full", escuro ? "bg-brand-accent" : "bg-success-mark")} />
+    </div>
+  );
+}
+
 export default function Inicio() {
   return (
     <div className="min-h-dvh bg-background">
+      <a href="#conteudo" className="sr-only z-[60] rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        Pular para o conteúdo
+      </a>
       <IntroMarca />
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-        <Logo altura={30} prioridade />
+
+      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <Link href="/" aria-label="KeroSeg, página inicial" className="inline-flex min-h-11 items-center">
+          <Logo altura={30} prioridade />
+        </Link>
         <nav aria-label="Topo" className="flex items-center gap-2">
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/v/boa-vista-2026">Votação de exemplo</Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link href="/entrar">Entrar</Link>
+          <Link href="/v/boa-vista-2026" className="hidden min-h-11 items-center px-3 text-sm font-semibold text-foreground underline-offset-4 hover:underline sm:inline-flex">
+            Votação de exemplo
+          </Link>
+          <Button asChild>
+            <Link href="/entrar">Entrar no painel</Link>
           </Button>
         </nav>
       </header>
 
-      <main>
-        {/* Hero: o produto funcionando */}
-        <section className="relative -mt-20 overflow-hidden pt-20">
-          <FundoMarca tom="claro" intensidade="forte" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-8 pb-16 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:pt-16 lg:pb-24">
+      <main id="conteudo">
+        {/* 1. Hero: o produto funcionando */}
+        <section aria-labelledby="hero" className="relative -mt-[76px] overflow-hidden pt-[76px]">
+          <FundoMarca tom="claro" intensidade="media" />
+          <div className={cn(SECAO, "grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]")}>
             <div className="grid gap-7">
-              <p className="entra text-sm font-semibold text-success" style={{ "--i": 0 } as React.CSSProperties}>
-                Eleição da CIPA · NR-5
+              <p className="entra text-sm font-bold text-success" style={{ "--i": 0 } as React.CSSProperties}>
+                Eleição da CIPA conforme a NR-5
               </p>
-              <h1 className="entra font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-[3.6rem]" style={{ "--i": 1 } as React.CSSProperties}>
+              <h1 id="hero" className="entra font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-[3.6rem]" style={{ "--i": 1 } as React.CSSProperties}>
                 A eleição da CIPA pelo celular, com voto secreto e resultado no prazo.
               </h1>
               <p className="entra max-w-[52ch] text-lg text-muted sm:text-xl" style={{ "--i": 2 } as React.CSSProperties}>
@@ -90,7 +116,7 @@ export default function Inicio() {
               <div className="entra flex flex-wrap gap-3" style={{ "--i": 3 } as React.CSSProperties}>
                 <Button asChild size="lg">
                   <Link href="/v/boa-vista-2026">
-                    Ver a votação de exemplo
+                    Abrir a votação de exemplo
                     <ArrowRight aria-hidden strokeWidth={2} />
                   </Link>
                 </Button>
@@ -98,109 +124,137 @@ export default function Inicio() {
                   <Link href="/entrar">Entrar no painel</Link>
                 </Button>
               </div>
-              <ul className="entra flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" style={{ "--i": 4 } as React.CSSProperties}>
+              <ul className="entra flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-foreground" style={{ "--i": 4 } as React.CSSProperties}>
                 <li className="flex items-center gap-1.5">
-                  <ShieldCheck aria-hidden className="size-4 text-success-mark" strokeWidth={1.75} /> Voto secreto
+                  <ShieldCheck aria-hidden className="size-4 text-success" strokeWidth={2} /> Voto secreto
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <Timer aria-hidden className="size-4 text-success-mark" strokeWidth={1.75} /> Início e fim definidos
+                  <Timer aria-hidden className="size-4 text-success" strokeWidth={2} /> Início e fim definidos
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <EyeOff aria-hidden className="size-4 text-success-mark" strokeWidth={1.75} /> Sem parcial para ninguém
+                  <EyeOff aria-hidden className="size-4 text-success" strokeWidth={2} /> Sem parcial para ninguém
                 </li>
               </ul>
             </div>
-            <div className="entra" style={{ "--i": 3 } as React.CSSProperties}>
+            <div className="entra grid justify-items-center gap-4" style={{ "--i": 3 } as React.CSSProperties}>
               <CelularDemo />
-              <p className="mt-4 text-center text-sm text-muted">Pode tocar: é a cédula de verdade, só não grava nada.</p>
+              <p className="text-sm font-medium text-muted">Pode tocar: é a cédula de verdade, só não grava nada.</p>
             </div>
           </div>
         </section>
 
-        {/* Como funciona */}
-        <section aria-labelledby="como" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="mb-12 grid gap-3">
-            <h2 id="como" className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
-              <span className="block">Como</span>
-              <span className="block text-success">funciona</span>
-            </h2>
-            <span aria-hidden className="h-1 w-14 rounded-full bg-success-mark" />
-          </div>
+        {/* 2. Como funciona a eleição */}
+        <section aria-labelledby="como" className={SECAO}>
+          <TituloSecao id="como" linha1="Como funciona" linha2="a eleição" />
           <ComoFunciona />
         </section>
 
-        {/* Três áreas */}
+        {/* 3. Três áreas */}
         <section aria-labelledby="areas" className="relative overflow-hidden bg-brand text-brand-foreground">
           <FundoMarca tom="escuro" intensidade="media" />
-          <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-            <div className="mb-12 grid gap-3">
-              <h2 id="areas" className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
-                <span className="block">Cada um vê</span>
-                <span className="block text-brand-accent">só o que precisa</span>
-              </h2>
-              <span aria-hidden className="h-1 w-14 rounded-full bg-brand-accent" />
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
+          <div className={SECAO}>
+            <TituloSecao id="areas" linha1="Três áreas," linha2="cada uma vê só o que precisa" escuro />
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
               {AREAS.map((a) => (
-                <article key={a.titulo} className="flex flex-col gap-5 rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
+                <article key={a.titulo} className="flex min-w-0 flex-col gap-5 rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
                   <div className="flex items-center gap-3">
                     <span aria-hidden className="grid size-11 place-items-center rounded-full bg-white/10">
                       <a.Icone className="size-5 text-brand-accent" strokeWidth={1.75} />
                     </span>
                     <h3 className="font-display text-xl font-bold">{a.titulo}</h3>
                   </div>
-                  <p className="text-base text-white/80">{a.descricao}</p>
-                  <dl className="grid gap-2 text-sm">
+                  <p className="text-base text-white/85">{a.descricao}</p>
+                  <dl className="grid min-w-0 gap-2 text-sm">
                     <div className="flex gap-2">
-                      <dt className="flex items-center gap-1 text-brand-accent">
+                      <dt className="flex items-center text-brand-accent">
                         <Eye aria-hidden className="size-4" strokeWidth={2} />
                         <span className="sr-only">Vê</span>
                       </dt>
-                      <dd className="text-white/85">{a.ve}</dd>
+                      <dd className="min-w-0 text-white/90">{a.ve}</dd>
                     </div>
                     <div className="flex gap-2">
-                      <dt className="flex items-center gap-1 text-white/50">
+                      <dt className="flex items-center text-white/70">
                         <EyeOff aria-hidden className="size-4" strokeWidth={2} />
                         <span className="sr-only">Não vê</span>
                       </dt>
-                      <dd className="text-white/60">{a.naoVe}</dd>
+                      <dd className="min-w-0 text-white/75">{a.naoVe}</dd>
                     </div>
                   </dl>
-                  <Link href={a.href} className={cn("pressable mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-brand hover:bg-white/90")}>
-                    {a.acao}
-                    <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
-                  </Link>
+                  <Button asChild variant="secondary" className="mt-auto whitespace-normal focus-visible:outline-white">
+                    <Link href={a.href}>
+                      {a.acao}
+                      <ArrowRight aria-hidden strokeWidth={2} />
+                    </Link>
+                  </Button>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Garantias */}
-        <section aria-labelledby="garantias" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="mb-12 grid gap-3">
-            <h2 id="garantias" className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
-              <span className="block">Feito para</span>
-              <span className="block text-success">a NR-5</span>
-            </h2>
-            <span aria-hidden className="h-1 w-14 rounded-full bg-success-mark" />
+        {/* 4. Garantias da NR-5, com o diagrama do voto secreto */}
+        <section aria-labelledby="garantias" className={SECAO}>
+          <TituloSecao id="garantias" linha1="Feito para" linha2="a NR-5" />
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+            <div className="grid gap-6">
+              {GARANTIAS.map((g) => (
+                <div key={g.titulo} className="flex gap-4">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-success-soft">
+                    <g.Icone className="size-5 text-success" strokeWidth={1.75} />
+                  </span>
+                  <div className="grid gap-1">
+                    <h3 className="font-display text-lg font-bold">{g.titulo}</h3>
+                    <p className="text-base text-muted">{g.texto}</p>
+                  </div>
+                </div>
+              ))}
+              <p className="text-sm text-muted">Empate resolvido por tempo de serviço, como manda a NR-5. Os registros da eleição ficam guardados por pelo menos 5 anos.</p>
+            </div>
+            <DiagramaVotoSecreto />
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {GARANTIAS.map((g) => (
-              <div key={g.titulo} className="grid gap-4 rounded-2xl bg-surface p-6 shadow-card dark:ring-1 dark:ring-border">
-                <span aria-hidden className="grid size-11 place-items-center rounded-full bg-success-soft">
-                  <g.Icone className="size-5 text-success" strokeWidth={1.75} />
-                </span>
-                <h3 className="font-display text-lg font-bold">{g.titulo}</h3>
-                <p className="text-base text-muted">{g.texto}</p>
+        </section>
+
+        {/* 5. Fechamento: a eleição da sua empresa */}
+        <section aria-labelledby="contato" className="relative overflow-hidden bg-brand text-brand-foreground">
+          <FundoMarca tom="escuro" intensidade="forte" pontos={false} />
+          <div className={cn(SECAO, "lg:min-h-[70svh]")}>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+              <div className="grid gap-5">
+                <h2 id="contato" className="font-display text-3xl font-extrabold leading-tight sm:text-5xl">
+                  A eleição da CIPA da sua empresa, <span className="text-brand-accent">sem urna e sem papel.</span>
+                </h2>
+                <p className="max-w-[50ch] text-lg text-white/85">A KeroSeg cuida de tudo: cadastro, período, link para os funcionários e resultado. Você só acompanha.</p>
+                <div className="flex flex-wrap gap-3">
+                  <Button asChild size="lg" className="bg-white text-brand hover:bg-white/90 focus-visible:outline-white">
+                    <a href="mailto:comercial@keroseg.com.br?subject=Eleição da CIPA">
+                      <Mail aria-hidden strokeWidth={2} />
+                      Falar com a KeroSeg
+                    </a>
+                  </Button>
+                  <Button asChild variant="ghost" size="lg" className="text-white hover:bg-white/10 focus-visible:outline-white">
+                    <Link href="/entrar">Já sou cliente: entrar</Link>
+                  </Button>
+                </div>
               </div>
-            ))}
+              <dl className="grid gap-3 text-base text-white/85 lg:justify-items-end lg:text-right">
+                <div className="flex items-center gap-2 lg:flex-row-reverse">
+                  <Phone aria-hidden className="size-4 text-brand-accent" strokeWidth={2} />
+                  <dd>(11) 92502-9640 · WhatsApp</dd>
+                </div>
+                <div className="flex items-center gap-2 lg:flex-row-reverse">
+                  <Mail aria-hidden className="size-4 text-brand-accent" strokeWidth={2} />
+                  <dd>comercial@keroseg.com.br</dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <p className="mt-8 text-sm text-muted">Empate resolvido por tempo de serviço, como manda a NR-5. Os registros da eleição ficam guardados por pelo menos 5 anos.</p>
         </section>
       </main>
 
-      <RodapeKeroseg completo className="border-t border-border px-5 py-10" />
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:px-8">
+        <Logo altura={24} />
+        <p>KeroSeg Segurança do Trabalho · Mais que conformidade. Segurança para crescer.</p>
+      </footer>
     </div>
   );
 }

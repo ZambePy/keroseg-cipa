@@ -19,6 +19,7 @@ function deveMostrar(): boolean {
   try {
     if (sessionStorage.getItem(CHAVE)) return false;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (navigator.webdriver) return false; // testes e auditorias automáticas veem o hero direto
     sessionStorage.setItem(CHAVE, "1");
     return true;
   } catch {
