@@ -78,7 +78,7 @@ function TituloSecao({ id, linha1, linha2, escuro = false }: { id: string; linha
 
 export default function Inicio() {
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="min-h-dvh">
       <a href="#conteudo" className="sr-only z-[60] rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Pular para o conteúdo
       </a>
@@ -100,8 +100,7 @@ export default function Inicio() {
 
       <main id="conteudo">
         {/* 1. Hero: o produto funcionando */}
-        <section aria-labelledby="hero" className="relative -mt-[76px] overflow-hidden pt-[76px]">
-          <FundoMarca tom="claro" intensidade="media" />
+        <section aria-labelledby="hero" className="relative -mt-[76px] pt-[76px]">
           <div className={cn(SECAO, "grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]")}>
             <div className="grid gap-7">
               <p className="entra text-sm font-bold text-success" style={{ "--i": 0 } as React.CSSProperties}>

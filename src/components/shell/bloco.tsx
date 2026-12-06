@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 export const blocoVariants = cva("relative flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6", {
   variants: {
     tom: {
-      claro: "bg-surface text-foreground shadow-card dark:ring-1 dark:ring-border",
-      escuro: "bg-brand text-brand-foreground shadow-card",
+      claro: "bg-surface/90 text-foreground shadow-card dark:ring-1 dark:ring-border",
+      escuro: "bg-brand text-brand-foreground shadow-card dark:bg-primary-soft dark:ring-1 dark:ring-primary/30",
       marca: "bg-primary text-primary-foreground shadow-card",
       suave: "bg-primary-soft text-foreground",
     },

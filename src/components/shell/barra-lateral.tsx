@@ -39,7 +39,7 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
     <nav
       aria-label="Principal"
       className={cn(
-        "fixed inset-x-3 bottom-3 z-20 flex h-16 items-center justify-around rounded-3xl bg-brand px-2 text-brand-foreground shadow-dialog",
+        "fixed inset-x-3 bottom-3 z-20 flex h-16 items-center justify-around rounded-3xl bg-brand px-2 text-brand-foreground shadow-dialog dark:ring-1 dark:ring-white/10",
         "lg:inset-auto lg:top-3 lg:bottom-3 lg:left-3 lg:h-auto lg:w-[84px] lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:py-5",
       )}
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}

@@ -32,7 +32,7 @@ export default async function PaginaVotacao({ params }: PageProps<"/v/[token]">)
   const sessao = sessaoId ? sessaoValida(sessaoId) : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="flex min-h-dvh flex-col">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pt-4 pb-8 sm:max-w-lg sm:pt-8">
         <CabecalhoEleicao empresa={empresa.razaoSocial} eleicao={el} estado={estado} />
 

@@ -10,7 +10,7 @@
 :root {
   color-scheme: light;
 
-  --background: #f3f4f7;
+  --background: #edf1f8; /* azulado de leve: a aurora dá a cor, não um branco liso */
   --surface: #ffffff;
   --surface-sunken: #eef1f5;
   --foreground: #081e4e;

@@ -54,7 +54,7 @@ export default async function PaginaEntrar({ searchParams }: PageProps<"/entrar"
         <p className="relative text-sm text-white/60">KeroSeg Segurança do Trabalho · Mais que conformidade. Segurança para crescer.</p>
       </aside>
 
-      <main className="relative flex flex-col px-5 py-6 sm:px-10 sm:py-10">
+      <main className="relative flex flex-col bg-background/80 px-5 py-6 sm:px-10 sm:py-10">
         <div className="flex items-center justify-between">
           <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground">
             <ArrowLeft aria-hidden className="size-4" strokeWidth={2} />
