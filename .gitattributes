@@ -1,0 +1,7 @@
+# Normaliza fim de linha e protege os binários de qualquer conversão
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.woff2 binary
+*.ico binary
