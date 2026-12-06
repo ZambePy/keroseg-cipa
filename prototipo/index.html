@@ -3,50 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KeroSeg Eleição CIPA</title>
+<title>KeroSeg · Eleição da CIPA</title>
+<link rel="icon" href="../assets/marca/keroseg-escudo.png">
+<meta name="theme-color" content="#001C44">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sério e direto, como um sistema de segurança do trabalho; nada de enfeite.
-   IDEA: a sinalização de SST (cruz verde da CIPA, placas verde e amarelo) e a cédula de votação.
-   PICTURE: o próprio sistema (cédula, medidor de participação, lista de quem falta) é a imagem.
-   COLOUR and TYPE: verde segurança dominante, branco, amarelo de sinalização como acento; Barlow Condensed nos títulos, Barlow no texto.
-   LAYOUT: faixa verde no topo; votação em coluna estreita pensada para celular; painéis em duas colunas que empilham no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#13201a,#e6eee8);--mute:light-dark(#566960,#9bb0a4);--line:light-dark(#dbe5df,#24342c);--soft:light-dark(#f0f6f2,#121d18);--g:light-dark(#0b6b3a,#2fae6a);--gd:#08502b;--y:#ffc915;--red:light-dark(#b42318,#ff7a6e);--card:light-dark(#ffffff,#101a16)}
+/* VOICE: a mesma da apresentação da KeroSeg: organizada, confiante, sem enfeite. É uma ferramenta de conformidade, não um panfleto.
+   IDEA: o escudo da marca aplicado à urna. A tela de quem vota é a cédula; a tela do RH é o quadro de presença.
+   COLOUR: fundo claro #F7F7F7, cartões brancos, azul-marinho dominante, verde como segunda cor, laranja só no foco e no aviso.
+   TYPE: Montserrat em toda parte. Títulos de página em caixa alta, duas linhas em duas cores, com a barrinha verde embaixo.
+   LAYOUT: votação em coluna estreita de celular; painéis em duas colunas que empilham. Os números de participação ficam no painel azul-marinho da apresentação. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F7F7F7,#061430);
+  --card:light-dark(#FFFFFF,#0E2347);
+  --soft:light-dark(#EDF1F6,#13294E);
+  --ink:light-dark(#081E4E,#EAF0F8);
+  --mute:light-dark(#5B6B87,#9FB3CE);
+  --line:light-dark(#DCE3EC,#1F3C68);
+  --navy:#001C44;
+  --blue:light-dark(#014289,#1C6FC4);
+  --link:light-dark(#014289,#7CB8F2);
+  --green:light-dark(#2E7D1F,#55C244);
+  --okbtn:light-dark(#2E7D1F,#2F8A20);
+  --green2:#3DA531;
+  --lime:#84CD10;
+  --orange:#FCA405;
+  --red:light-dark(#B42318,#FF8A7E);
+  --sh:0 1px 2px rgba(0,28,68,.05),0 8px 24px rgba(0,28,68,.07);
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px}h3{font-size:21px}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0 0 .5em;text-wrap:balance;color:var(--ink)}
+h2{font-size:clamp(21px,2.6vw,26px)}h3{font-size:18px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}
 .mute{color:var(--mute)}.small{font-size:14px}
-button,input,select{font:inherit;font-size:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
-.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.y{background:var(--y);color:#1b1500}.btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button,input,select{font:inherit;font-size:16px;font-family:inherit}
+
+/* título de página: duas linhas, azul-marinho + verde, barrinha verde embaixo (padrão da apresentação) */
+.t2{font-size:clamp(27px,4.2vw,42px);font-weight:800;line-height:1.04;letter-spacing:-.015em;text-transform:uppercase;margin:0 0 20px;padding-bottom:18px;position:relative}
+.t2 span{color:var(--ink)}
+.t2 em{display:block;font-style:normal;color:var(--green)}
+.t2::after{content:"";position:absolute;left:0;bottom:0;width:58px;height:4px;border-radius:2px;background:var(--green2)}
+.t2.mid{text-align:center}.t2.mid::after{left:50%;transform:translateX(-50%)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.ok{background:var(--okbtn);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{filter:none;background:var(--soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.wide{width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ícone de traço dentro de círculo branco */
+.circ{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy);box-shadow:0 2px 10px rgba(0,28,68,.14);flex:none}
+.circ.g{color:var(--green2)}
+.circ svg{display:block}
+
+/* painel azul-marinho dos números, com a faixa verde na borda esquerda */
+.np{background:var(--navy);color:#fff;border-radius:16px;padding:22px;border-left:5px solid var(--green2)}
+.np h3{color:#fff;margin:0 0 10px}
+.np .mute{color:rgba(255,255,255,.68)}
+.np .big{font-size:clamp(40px,6vw,56px);font-weight:800;line-height:1;color:var(--lime);letter-spacing:-.02em}
+
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.pill.ok{background:light-dark(#E3F3DE,#17351A);color:var(--green)}
+.pill.warn{background:light-dark(#FFF1D6,#3A2B08);color:light-dark(#8A5A00,#FFBE45)}
+.pill.end{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--gd);color:#fff}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.logo b{font:700 26px/1 "Barlow Condensed",sans-serif}.logo span{display:block;font-size:13px;opacity:.8}
-.nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
-.nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500}
-.nav a[aria-current=page]{background:var(--y);color:#1b1500}
-.nav a:not([aria-current=page]):hover{background:rgba(255,255,255,.1)}
-.demo{background:var(--y);color:#1b1500;font-size:14px;padding:6px max(5vw,16px)}
+.top{background:light-dark(#fff,#0A2148);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--navy) 0%,#014289 40%,#3DA531 78%,#84CD10 100%)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px max(5vw,18px) 15px}
+.logo{display:flex;align-items:center;text-decoration:none;border-radius:10px}
+.logo img{display:block;height:38px;width:auto}
+.plate{background:#fff;border-radius:10px;padding:5px 9px}
+.nav{display:flex;flex-wrap:wrap;gap:3px;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:600;font-size:15px}
+.nav a[aria-current=page]{background:var(--blue);color:#fff}
+.nav a:not([aria-current=page]):hover{background:var(--soft)}
+.demo{background:var(--soft);color:var(--mute);font-size:13px;padding:8px max(5vw,18px);border-bottom:1px dashed var(--line)}
 .demo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
-.demo select{font-size:14px;min-height:32px;border-radius:6px;border:1px solid #0003;background:#fff;color:#1b1500;padding:0 6px}
+.demo select{font-size:13px;min-height:32px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px}
+@media(max-width:560px){.logo img{height:32px}.nav a{padding:8px 11px;font-size:14px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="KeroSeg, início">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M15 7h10v8h8v10h-8v8H15v-8H7V15h8z" fill="#0b6b3a"/></svg>
-      <div><b>KeroSeg</b><span>Eleição da CIPA</span></div>
+    <a class="logo plate" href="#inicio" aria-label="KeroSeg, início">
+      <img src="../assets/marca/keroseg-logo-horizontal-recorte.png" alt="KeroSeg Segurança do Trabalho">
     </a>
     <nav class="nav">
       <a href="#inicio">Início</a>
@@ -63,118 +115,165 @@ button,input,select{font:inherit;font-size:16px}
 </div></div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{font-size:18px;max-width:58ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero .lede{font-size:17px;max-width:54ch;color:var(--mute);margin:0}
 .roles{display:grid;gap:12px}
-.role{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none}
-.role:hover{outline:2px solid var(--g)}
-.role i{width:52px;height:52px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#fff;font:700 22px "Barlow Condensed";font-style:normal}
-.role:nth-child(2) i{background:var(--y);color:#1b1500}.role:nth-child(3) i{background:var(--ink);color:var(--bg)}
-.role b{display:block;font-size:18px}.role .arr{font-size:22px;color:var(--g)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;margin-top:40px;padding-top:28px;border-top:1.5px solid var(--line)}
-.rules b{display:block;font-size:17px;margin-bottom:2px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.role{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:center;padding:18px;border-radius:14px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-decoration:none}
+.role:hover{box-shadow:var(--sh),0 0 0 2px var(--link)}
+.role b{display:block;font-size:17px;font-weight:700}
+.role span{color:var(--mute);font-size:14px;line-height:1.45}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 32px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.rules>div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start}
+.rules b{display:block;font-size:16px;margin-bottom:2px}
+.rules span{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.rules svg{margin-top:4px;color:var(--green2);flex:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
 </style>
 <main>
 <section data-view="inicio" class="band"><div class="wrap">
   <div class="hero">
     <div>
-      <h1>Eleição da CIPA pelo celular, com voto secreto e prazo definido</h1>
-      <p class="mute">A empresa manda o link para os funcionários. Cada um entra com CPF e data de nascimento, vota uma vez e pronto. Durante a votação, o RH acompanha só quem já votou e quem falta. O resultado aparece para todos quando o prazo acaba.</p>
+      <h1 class="t2"><span>Eleição da CIPA</span><em>pelo celular</em></h1>
+      <p class="lede">A empresa manda o link para os funcionários. Cada um entra com CPF e data de nascimento, vota uma vez e pronto. Durante a votação, o RH acompanha só quem já votou e quem falta. O resultado aparece para todos quando o prazo acaba.</p>
     </div>
     <div class="roles">
-      <a class="role" href="#votar-e1" data-nav="votar"><i>✓</i><div><b>Votar</b><span class="mute small">A tela que o funcionário abre pelo link da empresa</span></div><span class="arr">→</span></a>
-      <a class="role" href="#empresa"><i>RH</i><div><b>Acesso da empresa</b><span class="mute small">RH ou segurança do trabalho acompanham quem falta votar</span></div><span class="arr">→</span></a>
-      <a class="role" href="#keroseg"><i>K</i><div><b>Painel KeroSeg</b><span class="mute small">Define o período de votação e entrega o link e o acesso</span></div><span class="arr">→</span></a>
+      <a class="role" href="#votar-e1" data-nav="votar">
+        <span class="circ g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 8.5-4.1-.9-7-4.3-7-8.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+        <div><b>Votar</b><span>A tela que o funcionário abre pelo link da empresa</span></div>
+      </a>
+      <a class="role" href="#empresa">
+        <span class="circ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16.5 6.2a3 3 0 0 1 0 5.6M18 19c-.2-1.6-.7-2.9-1.5-3.8"/></svg></span>
+        <div><b>Acesso da empresa</b><span>RH ou segurança do trabalho acompanham quem falta votar</span></div>
+      </a>
+      <a class="role" href="#keroseg">
+        <span class="circ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="12" r="3.5"/><path d="M13 12h7.5M18 12v3.2M15.8 12v2.2"/></svg></span>
+        <div><b>Painel KeroSeg</b><span>Define o período de votação e entrega o link e o acesso</span></div>
+      </a>
     </div>
   </div>
   <div class="rules">
-    <div><b>Uma pessoa, um voto</b><span class="mute">Depois de votar, o CPF não entra de novo.</span></div>
-    <div><b>Voto secreto</b><span class="mute">O sistema registra que a pessoa votou, mas nunca em quem.</span></div>
-    <div><b>Prazo com início e fim</b><span class="mute">Fora do período, a tela avisa e não aceita voto.</span></div>
-    <div><b>Resultado só no fim</b><span class="mute">Ninguém vê a contagem antes do prazo acabar, nem o RH.</span></div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Uma pessoa, um voto</b><span>Depois de votar, o CPF não entra de novo.</span></div></div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Voto secreto</b><span>O sistema registra que a pessoa votou, mas nunca em quem.</span></div></div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Prazo com início e fim</b><span>Fora do período, a tela avisa e não aceita voto.</span></div></div>
+    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><div><b>Resultado só no fim</b><span>Ninguém vê a contagem antes do prazo acabar, nem o RH.</span></div></div>
   </div>
 </div></section>
 
 <style>
-.vote{max-width:540px;margin:0 auto}
-.ehead{display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--soft);margin-bottom:22px}
-.ehead .mk{width:48px;height:48px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font:700 20px "Barlow Condensed";flex:none}
-.ehead b{display:block;font-size:18px;line-height:1.2}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--mute)}
-.pill.ok{background:light-dark(#dff3e7,#173826);color:var(--g)}.pill.warn{background:light-dark(#fff3c4,#3a3110);color:light-dark(#7a5b00,#ffd95a)}.pill.end{background:var(--ink);color:var(--bg)}
-form.f{display:grid;gap:12px}
-.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
-.fld input,.fld select{width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.fld input:focus,.fld select:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px light-dark(#0b6b3a33,#2fae6a44)}
-.err{color:var(--red);font-size:15px;min-height:1em}
-.ballot{display:grid;gap:10px;margin:18px 0}
-.opt{display:grid;grid-template-columns:60px minmax(0,1fr) 28px;gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;text-align:left;color:var(--ink);border:0;width:100%}
-.av{width:52px;height:52px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 20px "Barlow Condensed";flex:none}
-.opt .av{width:60px;height:60px;font-size:24px}
-.opt b{display:block;font:700 26px/1.05 "Barlow Condensed"}
-.opt .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
-.opt[aria-checked=true]{box-shadow:0 0 0 3px var(--g);background:light-dark(#eef8f2,#122a1d)}
-.opt[aria-checked=true] .ck{background:var(--g);box-shadow:inset 0 0 0 6px light-dark(#eef8f2,#122a1d)}
-.opt.branco .av{background:var(--soft);color:var(--mute)}
-.confirm{text-align:center;padding:28px 20px;border-radius:14px;background:var(--soft)}
-.confirm .av{width:88px;height:88px;font-size:34px;margin:0 auto 12px}
-.notice{text-align:center;padding:28px 20px}.notice svg{display:block;margin:0 auto 14px}
-.comp{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:8px;background:var(--soft);font-family:ui-monospace,Menlo,monospace}
-.hint{margin-top:22px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:14px}
-.hint button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer;border-top:1px solid var(--line)}
+.vote{max-width:520px;margin:0 auto}
+.vlogo{display:block;margin:0 auto 24px;width:160px;height:auto;background:#fff;border-radius:14px;padding:10px 16px}
+.vlogo.sm{width:128px;margin-bottom:20px;padding:8px 12px}
+.ehead{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);box-shadow:var(--sh);margin-bottom:26px}
+.ehead .mk{width:46px;height:46px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;letter-spacing:.02em}
+.ehead b{display:block;font-size:17px;line-height:1.25}
+.ehead .small{line-height:1.4;display:block}
+form.f{display:grid;gap:14px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.fld input,.fld select{width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.fld input:focus,.fld select:focus{border-color:var(--link);outline:none;box-shadow:0 0 0 3px light-dark(#01428926,#7CB8F23d)}
+.err{color:var(--red);font-size:15px;min-height:1em;font-weight:500}
+.ballot{display:grid;gap:10px;margin:20px 0}
+.opt{display:grid;grid-template-columns:56px minmax(0,1fr) 26px;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;text-align:left;color:var(--ink);border:0;width:100%}
+.av{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.opt b{display:block;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.opt .small{display:block;line-height:1.4}
+.opt .ck{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.opt[aria-checked=true]{box-shadow:0 0 0 2.5px var(--link);background:light-dark(#F0F6FC,#102B52)}
+.opt[aria-checked=true] .ck{background:var(--link);box-shadow:inset 0 0 0 6px light-dark(#F0F6FC,#102B52)}
+.opt.branco .av{background:var(--soft);color:var(--mute);font-size:24px}
+.confirm{text-align:center;padding:26px 20px;border-radius:16px;background:var(--navy);color:#fff;border-left:5px solid var(--green2)}
+.confirm .av{width:84px;height:84px;font-size:30px;margin:0 auto 14px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.confirm h2{color:#fff;margin:0}
+.confirm .mute{color:rgba(255,255,255,.72)}
+.notice{text-align:center;padding:10px 0 20px}
+.done{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:30px 22px 28px;text-align:center}
+.done .mark{width:84px;height:84px;border-radius:50%;background:var(--green2);display:grid;place-items:center;margin:0 auto 16px}
+.comp{display:inline-block;margin-top:6px;padding:11px 18px;border-radius:10px;background:var(--soft);font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.04em}
+.hint{margin-top:24px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.5}
+.hint button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;color:var(--ink);cursor:pointer;border-top:1px solid var(--line);font-size:14px}
 .hint button:first-of-type{border-top:0}
-.stepper{display:flex;gap:6px;margin-bottom:18px}.stepper i{height:5px;flex:1;border-radius:99px;background:var(--line)}.stepper i.on{background:var(--g)}
+.stepper{display:flex;gap:6px;margin-bottom:20px}
+.stepper i{height:5px;flex:1;border-radius:99px;background:var(--line)}
+.stepper i.on{background:var(--green2)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .btn{flex:1 1 auto}
+@media(max-width:430px){.vote .t2{font-size:26px}.opt{grid-template-columns:48px minmax(0,1fr) 24px;gap:12px}.av{width:48px;height:48px;font-size:17px}.opt b{font-size:18px}}
 </style>
 <section data-view="votar" class="band" hidden><div class="vote" id="vVotar"></div></section>
 
 <style>
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
-.panel{background:var(--soft);border-radius:12px;padding:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 .rhhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:6px}
 .rhhead h2{margin:0}.rhhead .btn{margin-left:auto}
-.period{color:var(--mute);margin:0 0 22px}
-.bigpct{font:700 clamp(44px,6vw,64px)/1 "Barlow Condensed"}
-.meter{position:relative;height:16px;border-radius:99px;background:light-dark(#e3ebe6,#1f2c26);margin:12px 0 6px;overflow:hidden}
-.meter>i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--g);transition:width .5s}
-.bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
-.bars .bar{height:12px;border-radius:99px;background:light-dark(#e3ebe6,#1f2c26);overflow:hidden}.bars .bar i{display:block;height:100%;background:var(--g)}
+.period{color:var(--mute);margin:0 0 24px;font-size:15px}
+.meter{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.16);margin:14px 0 0;overflow:hidden}
+.meter>i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--lime);transition:width .5s}
+.bars .r{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.bars .bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--green2)}
 .bars .r>span:last-child{text-align:right;white-space:nowrap}
-.rank .r{grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em}
-.rank .r b{font-family:"Barlow Condensed";font-size:20px}
-.seg{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--soft);flex-wrap:wrap}
-.seg button{border:0;background:none;padding:8px 12px;min-height:36px;border-radius:7px;cursor:pointer;color:var(--mute);font-weight:600}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.np .bars .bar{background:rgba(255,255,255,.16)}
+.np .bars .bar i{background:var(--lime)}
+.rank{margin-top:22px}
+.rank .r{grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank .r:last-child{border-bottom:0}
+.rank .r b{font-size:18px;font-weight:800}
+.rank .r>span:first-child b,.rank .r>span:first-child .small{display:block;line-height:1.3}
+.rank .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:5px}
+.rank .meta .small{line-height:1.3}
+.rank .r>span:last-child b{font-size:17px;display:inline}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:11px;background:var(--soft);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 13px;min-height:36px;border-radius:8px;cursor:pointer;color:var(--mute);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,28,68,.14)}
 .t{width:100%;border-collapse:collapse;font-size:15px}
-.t th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:10px;border-bottom:1.5px solid var(--line)}
-.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}.nw{white-space:nowrap}
-.linkbtn{background:none;border:0;color:var(--g);font-weight:600;cursor:pointer;padding:6px;min-height:36px;text-decoration:none;white-space:nowrap}
-.lock{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:var(--soft);margin-bottom:18px}
-.lock svg{flex:none;margin-top:2px}
+.t th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px;border-bottom:1.5px solid var(--line);text-transform:none}
+.t td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.nw{white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--link);font-weight:600;cursor:pointer;padding:6px;min-height:36px;text-decoration:none;white-space:nowrap;font-size:15px}
+.linkbtn:hover{text-decoration:underline}
+.lock{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--card);box-shadow:var(--sh);margin-bottom:22px}
+.lock b{display:block;line-height:1.35}
 .key{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
-.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:4px 0 22px}
-.figs div b{display:block;font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed"}.figs div span{color:var(--mute);font-size:14px}
-.ecard{padding:20px;border-radius:12px;box-shadow:0 0 0 1.5px var(--line);background:var(--card);margin-bottom:16px}
-.ecard .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin-top:14px}
-.ecard dt{font-size:14px;color:var(--mute)}.ecard dd{margin:2px 0 0}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:16px}
-@media(max-width:860px){.cols{grid-template-columns:1fr}}
-@media(max-width:600px){.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}.bars .r,.rank .r{grid-template-columns:minmax(0,1fr) 5em}.bars .bar{grid-column:1/-1;grid-row:2}.row2{grid-template-columns:1fr}}
+.figs{display:flex;flex-wrap:wrap;gap:16px 44px}
+.figs div b{display:block;font-size:clamp(32px,4.4vw,42px);font-weight:800;line-height:1.05;color:var(--lime);letter-spacing:-.02em}
+.figs div span{color:rgba(255,255,255,.68);font-size:14px}
+.ecard{padding:22px;border-radius:16px;box-shadow:var(--sh);background:var(--card);margin-bottom:18px}
+.ecard .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px 26px;margin-top:16px}
+.ecard dt{font-size:13px;color:var(--mute);margin-bottom:2px}
+.ecard dd{margin:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.t{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bars .r,.rank .r{grid-template-columns:minmax(0,1fr) 5em}.bars .bar{grid-column:1/-1;grid-row:2}.row2{grid-template-columns:1fr}}
 </style>
 <section data-view="empresa" class="band" hidden><div class="wrap" id="vEmpresa"></div></section>
 <section data-view="keroseg" class="band" hidden><div class="wrap" id="vKeroseg"></div></section>
 </main>
 
 <style>
-footer{border-top:1.5px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:500;transition:transform .25s,opacity .25s;z-index:9;max-width:calc(100vw - 32px);opacity:0;visibility:hidden}
+footer{border-top:1px solid var(--line);background:light-dark(#fff,#0A2148);padding:28px max(5vw,18px) 24px;font-size:14px}
+footer .wrap{display:grid;gap:20px}
+.fcontact{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
+.fcontact a,.fcontact span.i{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.fcontact a:hover{color:var(--link)}
+.fdot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.fdot.n{background:var(--navy)}.fdot.g{background:var(--green2)}
+.slogan{font-weight:700;color:var(--ink)}
+.slogan em{font-style:normal;color:var(--green)}
+.fnote{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--navy);color:#fff;padding:13px 20px;border-radius:11px;font-weight:600;font-size:15px;transition:transform .25s,opacity .25s;z-index:9;max-width:calc(100vw - 32px);opacity:0;visibility:hidden}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 </style>
 <footer><div class="wrap">
-  <span>Os dados deste protótipo ficam só neste navegador. No sistema real, ficam num banco de dados com acesso separado por empresa.</span>
-  <button class="linkbtn" data-act="reset">Restaurar dados de exemplo</button>
+  <div class="fcontact">
+    <a href="tel:+5511925029640"><span class="fdot g"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.6 1.6 0 0 1-1.8 1.6 17.6 17.6 0 0 1-7.7-2.7 17.3 17.3 0 0 1-5.3-5.3A17.6 17.6 0 0 1 3.5 5.4 1.6 1.6 0 0 1 5.1 3.6h2.6a1.7 1.7 0 0 1 1.7 1.4c.1.9.3 1.7.6 2.5a1.7 1.7 0 0 1-.4 1.8l-1 1a14 14 0 0 0 5.3 5.3l1-1a1.7 1.7 0 0 1 1.8-.4c.8.3 1.6.5 2.5.6a1.7 1.7 0 0 1 1.4 1.7z"/></svg></span>(11) 92502-9640</a>
+    <a href="mailto:comercial@keroseg.com.br"><span class="fdot n"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span>comercial@keroseg.com.br</a>
+    <a href="https://www.keroseg.com.br"><span class="fdot g"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9h17.6M3.2 15h17.6M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg></span>www.keroseg.com.br</a>
+  </div>
+  <p class="slogan" style="margin:0">Mais que conformidade. <em>Segurança para crescer.</em></p>
+  <div class="fnote">
+    <span>Os dados deste protótipo ficam só neste navegador. No sistema real, ficam num banco de dados com acesso separado por empresa.</span>
+    <button class="linkbtn" data-act="reset">Restaurar dados de exemplo</button>
+  </div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -200,6 +299,10 @@ const ini=n=>{const p=String(n).trim().split(/\s+/);return((p[0]||'?')[0]+(p.len
 const maskCPF=v=>{v=dig(v).slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2')};
 const maskCNPJ=v=>{v=dig(v).slice(0,14);return v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
 const maskData=v=>{v=dig(v).slice(0,8);return v.replace(/(\d{2})(\d)/,'$1/$2').replace(/(\d{2})\/(\d{2})(\d)/,'$1/$2/$3')};
+
+/* título de página no padrão da marca: primeira linha azul-marinho, segunda verde */
+const t2=(a,b,mid)=>`<h1 class="t2${mid?' mid':''}"><span>${a}</span><em>${b}</em></h1>`;
+const logoV=c=>`<img class="vlogo${c?' '+c:''}" src="../assets/marca/keroseg-logo-vertical-recorte.png" alt="KeroSeg Segurança do Trabalho">`;
 
 function seed(){
   const E=[{id:'e1',razao:'Metalúrgica Boa Vista Ltda.',cnpj:cnpjDV('482917360001'),chave:'KS-7Q4M-2XPA'},
@@ -235,7 +338,7 @@ function status(l){
 }
 const stPill=s=>({agendada:'<span class="pill warn">Ainda não começou</span>',aberta:'<span class="pill ok">Votação aberta</span>',encerrada:'<span class="pill end">Encerrada</span>'})[s];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
-const lockIco='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const lockIco='<span class="circ"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>';
 
 function apurar(l){
   const V=S.votos.filter(v=>v.eleicaoId===l.id);
@@ -245,45 +348,45 @@ function apurar(l){
 }
 function resultadoHTML(l){
   const{r,total,branco}=apurar(l),max=Math.max(1,...r.map(x=>x.n));
-  return`<div class="figs"><div><b>${total}</b><span>votos</span></div><div><b>${Math.round(pct(l)*100)}%</b><span>participação</span></div><div><b>${branco}</b><span>em branco</span></div></div>
-  <div class="bars rank">${r.map(x=>`<div class="r"><span><b>${esc(x.c.apelido)}</b><br><span class="small mute">${esc(x.f.nome)}${x.papel?` · <span class="pill ok">${x.papel}</span>`:''}${x.emp&&x.papel?' · desempate por tempo de serviço':''}</span></span><div class="bar"><i style="width:${x.n/max*100}%"></i></div><span><b>${x.n}</b> voto${x.n===1?'':'s'}</span></div>`).join('')}</div>`;
+  return`<div class="np"><div class="figs"><div><b>${total}</b><span>votos</span></div><div><b>${Math.round(pct(l)*100)}%</b><span>participação</span></div><div><b>${branco}</b><span>em branco</span></div></div></div>
+  <div class="bars rank">${r.map(x=>`<div class="r"><span><b>${esc(x.c.apelido)}</b><span class="small mute">${esc(x.f.nome)}</span>${x.papel?`<span class="meta"><span class="pill ok">${x.papel}</span>${x.emp?'<span class="small mute">desempate por tempo de serviço</span>':''}</span>`:''}</span><div class="bar"><i style="width:${x.n/max*100}%"></i></div><span><b>${x.n}</b> voto${x.n===1?'':'s'}</span></div>`).join('')}</div>`;
 }
 
 /* ---------- Votar (link da empresa) ---------- */
 function rVotar(eid){
   const box=$('#vVotar'),e=emp(eid);
-  if(!e){box.innerHTML='<h1>Link inválido</h1><p class="mute">Confira o link enviado pela sua empresa.</p>';return}
+  if(!e){box.innerHTML=logoV()+t2('Link','inválido',1)+'<p class="mute">Confira o link enviado pela sua empresa.</p>';return}
   const l=elDe(e.id),st=status(l),V=U.vot;
-  const head=`<div class="ehead"><span class="mk">${esc(ini(e.razao))}</span><div><b>${esc(e.razao)}</b><span class="small mute">Eleição da CIPA · ${st==='agendada'?`começa em ${fDH(l.inicio)}`:st==='aberta'?`aberta até ${fDH(l.fim)}`:`encerrada em ${fDH(l.fim)}`}</span></div></div>`;
+  const head=`<div class="ehead"><span class="mk">${esc(ini(e.razao))}</span><div><b>${esc(e.razao)}</b><span class="small mute">Eleição da CIPA</span><span class="small mute">${st==='agendada'?`Começa em ${fDH(l.inicio)}`:st==='aberta'?`Aberta até ${fDH(l.fim)}`:`Encerrada em ${fDH(l.fim)}`}</span></div></div>`;
   const step=n=>`<div class="stepper">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
   if(V.step==='fim'){
     const f=fun(V.funcId);
-    box.innerHTML=head+`<div class="notice"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="#0b6b3a"/><path d="M26 45l12 12 24-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1>Voto registrado</h1><p class="mute">Obrigado, ${esc(f.nome.split(' ')[0])}. Seu comprovante:</p><div class="comp">${esc(V.comp)}</div>
-    <p class="mute small" style="max-width:42ch;margin:16px auto">O comprovante mostra que você votou, não em quem. O resultado aparece aqui neste link depois de ${esc(fDH(l.fim))}.</p>
-    <button class="btn" data-act="sairVoto">Sair</button></div>`;return;
+    box.innerHTML=head+`<div class="done">${logoV('sm')}<div class="mark"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    ${t2('Voto','registrado',1)}<p class="mute">Pronto, ${esc(f.nome.split(' ')[0])}. Guarde seu comprovante:</p><div class="comp">${esc(V.comp)}</div>
+    <p class="mute small" style="max-width:40ch;margin:18px auto 22px">O comprovante mostra que você votou, não em quem. O resultado aparece aqui neste link depois de ${esc(fDH(l.fim))}.</p>
+    <button class="btn ghost" data-act="sairVoto">Sair</button></div>`;return;
   }
-  if(st==='agendada'){box.innerHTML=head+`<div class="notice"><h1>A votação ainda não começou</h1><p class="mute">Volte a partir de ${esc(fDH(l.inicio))}. Você vai poder votar até ${esc(fDH(l.fim))}.</p></div>`;return}
-  if(st==='encerrada'){U.vot=novoVot();box.innerHTML=head+`<h1>O período de votação acabou</h1><p class="mute">A votação terminou em ${esc(fDH(l.fim))} e não aceita mais votos. Veja o resultado:</p>`+resultadoHTML(l);return}
+  if(st==='agendada'){box.innerHTML=head+`<div class="notice">${t2('A votação ainda','não começou',1)}<p class="mute">Volte a partir de ${esc(fDH(l.inicio))}. Você vai poder votar até ${esc(fDH(l.fim))}.</p></div>`;return}
+  if(st==='encerrada'){U.vot=novoVot();box.innerHTML=head+t2('O período de','votação acabou')+`<p class="mute">A votação terminou em ${esc(fDH(l.fim))} e não aceita mais votos. Veja o resultado:</p>`+resultadoHTML(l);return}
   const f=V.funcId&&fun(V.funcId),C=candsDe(e.id);
   if(V.step==='login'){
     const livres=funcsDe(e.id).filter(x=>!votou(l,x.id)).slice(0,3);
-    box.innerHTML=head+step(1)+`<h1>Entre para votar</h1><p class="mute">Seu voto é secreto: a empresa só fica sabendo que você votou, nunca em quem.</p>
+    box.innerHTML=logoV()+head+step(1)+t2('Entre para','votar')+`<p class="mute">Seu voto é secreto: a empresa só fica sabendo que você votou, nunca em quem.</p>
     <form class="f" id="fVotoLogin" novalidate>
       <div class="fld"><label for="vCpf">CPF</label><input id="vCpf" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" autocomplete="off"></div>
       <div class="fld"><label for="vNasc">Data de nascimento</label><input id="vNasc" inputmode="numeric" data-mask="data" placeholder="dd/mm/aaaa" autocomplete="off"></div>
-      <div class="err" id="vErr" role="alert">${esc(V.err)}</div><button class="btn" type="submit">Entrar</button></form>
+      <div class="err" id="vErr" role="alert">${esc(V.err)}</div><button class="btn wide" type="submit">Entrar</button></form>
     ${livres.length?`<div class="hint">Para testar, entre como um funcionário que ainda não votou:${livres.map(x=>`<button data-act="preVoto" data-id="${esc(x.id)}"><b>${esc(x.nome)}</b><br><span class="mute">CPF ${esc(fCPF(x.cpf))} · nascimento ${esc(fData(x.nasc))}</span></button>`).join('')}</div>`:''}`;
   }else if(V.step==='cedula'){
-    box.innerHTML=head+step(2)+`<h1>Olá, ${esc(f.nome.split(' ')[0])}</h1><p class="mute">Escolha seu candidato para a CIPA. Você só pode votar uma vez.</p>
-    <div class="ballot" role="radiogroup" aria-label="Candidatos">${C.map(c=>{const cf=fun(c.funcId);return`<button class="opt" role="radio" aria-checked="${V.escolha===c.id}" data-act="escolher" data-id="${esc(c.id)}"><span class="av">${esc(ini(cf.nome))}</span><span><b>${esc(c.apelido)}</b><span class="small">${esc(cf.nome)}</span><br><span class="small mute">${esc(cf.setor)}</span></span><span class="ck"></span></button>`}).join('')}
+    box.innerHTML=head+step(2)+t2('Escolha seu','candidato')+`<p class="mute">Olá, ${esc(f.nome.split(' ')[0])}. Esta é a cédula da CIPA. Você só pode votar uma vez.</p>
+    <div class="ballot" role="radiogroup" aria-label="Candidatos">${C.map(c=>{const cf=fun(c.funcId);return`<button class="opt" role="radio" aria-checked="${V.escolha===c.id}" data-act="escolher" data-id="${esc(c.id)}"><span class="av">${esc(ini(cf.nome))}</span><span><b>${esc(c.apelido)}</b><span class="small">${esc(cf.nome)}</span><span class="small mute">${esc(cf.setor)}</span></span><span class="ck"></span></button>`}).join('')}
     <button class="opt branco" role="radio" aria-checked="${V.escolha===null}" data-act="escolher" data-id=""><span class="av">–</span><span><b>Votar em branco</b><span class="small mute">Não escolher nenhum candidato</span></span><span class="ck"></span></button></div>
     <div class="acts"><button class="btn" data-act="continuar" ${V.escolha===undefined?'disabled':''}>Continuar</button><button class="btn ghost" data-act="sairVoto">Cancelar</button></div>`;
   }else{
     const c=C.find(x=>x.id===V.escolha),cf=c&&fun(c.funcId);
-    box.innerHTML=head+step(3)+`<h1>Confirme seu voto</h1><div class="confirm">${c?`<div class="av">${esc(ini(cf.nome))}</div><h2 style="margin:0">${esc(c.apelido)}</h2><p class="mute" style="margin:4px 0 0">${esc(cf.nome)}</p>`:'<h2 style="margin:0">Voto em branco</h2>'}</div>
-    <p class="mute small">Depois de confirmar, não dá para mudar o voto.</p>
-    <div class="acts"><button class="btn y" data-act="confirmar">Confirmar voto</button><button class="btn ghost" data-act="voltar">Voltar</button></div>`;
+    box.innerHTML=head+step(3)+t2('Confirme','seu voto')+`<div class="confirm">${c?`<div class="av">${esc(ini(cf.nome))}</div><h2>${esc(c.apelido)}</h2><p class="mute" style="margin:4px 0 0">${esc(cf.nome)}</p>`:'<h2>Voto em branco</h2>'}</div>
+    <p class="mute small" style="margin:16px 0">Depois de confirmar, não dá para mudar o voto.</p>
+    <div class="acts"><button class="btn ok" data-act="confirmar">Confirmar voto</button><button class="btn ghost" data-act="voltar">Voltar</button></div>`;
   }
 }
 
@@ -302,14 +405,14 @@ function andamentoHTML(l){
   const F=funcsDe(l.empresaId),n=partDe(l).length,p=pct(l),setores=[...new Set(F.map(f=>f.setor))].sort();
   const lista=F.filter(f=>U.filtro==='todos'||(U.filtro==='sim')===!!votou(l,f.id)).sort((a,b)=>a.nome.localeCompare(b.nome));
   return`<div class="cols"><div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px"><div class="seg">${[['nao','Faltam votar'],['sim','Já votaram'],['todos','Todos']].map(([k,t])=>`<button aria-pressed="${U.filtro===k}" data-act="filtro" data-k="${k}">${t}</button>`).join('')}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><div class="seg">${[['nao','Faltam votar'],['sim','Já votaram'],['todos','Todos']].map(([k,t])=>`<button aria-pressed="${U.filtro===k}" data-act="filtro" data-k="${k}">${t}</button>`).join('')}</div>
     <button class="linkbtn" data-act="copiarFaltam" data-el="${esc(l.id)}">Copiar lista de quem falta</button></div>
     <table class="t stack"><thead><tr><th>Nome</th><th>Setor</th><th>Função</th><th>Situação</th></tr></thead><tbody>
-    ${lista.map(f=>{const v=votou(l,f.id);return`<tr><td>${esc(f.nome)}</td><td>${esc(f.setor)}</td><td>${esc(f.funcao)}</td><td>${v?`<span class="pill ok">Votou em ${esc(fData(v.dia))}</span>`:'<span class="pill">Ainda não votou</span>'}</td></tr>`}).join('')||`<tr><td colspan="4" class="mute">${U.filtro==='nao'?'Todo mundo já votou.':'Ninguém nesta lista.'}</td></tr>`}
+    ${lista.map(f=>{const v=votou(l,f.id);return`<tr><td data-l="Nome">${esc(f.nome)}</td><td data-l="Setor">${esc(f.setor)}</td><td data-l="Função">${esc(f.funcao)}</td><td data-l="Situação">${v?`<span class="pill ok">Votou em ${esc(fData(v.dia))}</span>`:'<span class="pill">Ainda não votou</span>'}</td></tr>`}).join('')||`<tr><td colspan="4" class="mute">${U.filtro==='nao'?'Todo mundo já votou.':'Ninguém nesta lista.'}</td></tr>`}
     </tbody></table></div>
-    <div class="panel"><h3>Participação</h3><div class="bigpct">${Math.round(p*100)}%</div><div class="mute">${n} de ${F.length} funcionários votaram</div>
+    <div class="np"><h3>Participação</h3><div class="big">${Math.round(p*100)}%</div><div class="mute small">${n} de ${F.length} funcionários votaram</div>
       <div class="meter" role="img" aria-label="Participação ${Math.round(p*100)}%"><i style="width:${p*100}%"></i></div>
-      <h3 style="margin-top:22px">Por setor</h3><div class="bars">${setores.map(s=>{const fs=F.filter(f=>f.setor===s),k=fs.filter(f=>votou(l,f.id)).length;return`<div class="r"><span>${esc(s)}</span><div class="bar"><i style="width:${k/fs.length*100}%"></i></div><span>${k} de ${fs.length}</span></div>`}).join('')}</div></div></div>`;
+      <h3 style="margin-top:26px">Por setor</h3><div class="bars">${setores.map(s=>{const fs=F.filter(f=>f.setor===s),k=fs.filter(f=>votou(l,f.id)).length;return`<div class="r"><span>${esc(s)}</span><div class="bar"><i style="width:${k/fs.length*100}%"></i></div><span>${k} de ${fs.length}</span></div>`}).join('')}</div></div></div>`;
 }
 
 /* ---------- Acesso da empresa (RH / segurança do trabalho) ---------- */
@@ -317,23 +420,23 @@ function rEmpresa(){
   const box=$('#vEmpresa');
   if(!U.rh){
     const e=S.empresas[0];
-    box.innerHTML=`<div style="max-width:460px"><h1>Acesso da empresa</h1><p class="mute">Para o RH ou a segurança do trabalho acompanharem a votação. Use o CNPJ e a chave de acesso enviada pela KeroSeg.</p>
+    box.innerHTML=`<div style="max-width:440px">${t2('Acesso da','empresa')}<p class="mute">Para o RH ou a segurança do trabalho acompanharem a votação. Use o CNPJ e a chave de acesso enviada pela KeroSeg.</p>
     <form class="f" id="fLoginRh" novalidate><div class="fld"><label for="lCnpj">CNPJ</label><input id="lCnpj" inputmode="numeric" data-mask="cnpj" placeholder="00.000.000/0000-00"></div>
     <div class="fld"><label for="lChave">Chave de acesso</label><input id="lChave" autocomplete="off" placeholder="KS-XXXX-XXXX" style="text-transform:uppercase"></div>
-    <div class="err" id="lErr" role="alert"></div><button class="btn" type="submit">Entrar</button></form>
+    <div class="err" id="lErr" role="alert"></div><button class="btn wide" type="submit">Entrar</button></form>
     <div class="hint">Para testar: <b>${esc(e.razao)}</b>, CNPJ ${esc(fCNPJ(e.cnpj))}, chave ${esc(e.chave)}.<button data-act="preRh">Preencher com esses dados</button></div></div>`;
     return;
   }
   const e=emp(U.rh),l=elDe(e.id),st=status(l);
   box.innerHTML=`<div class="rhhead"><h2>${esc(e.razao)}</h2>${stPill(st)}<button class="btn ghost" data-act="sairRh">Sair</button></div>
   <p class="period">Votação de ${esc(fDH(l.inicio))} até ${esc(fDH(l.fim))}</p>
-  ${st==='encerrada'?`<h3>Resultado</h3>${resultadoHTML(l)}<h3 style="margin-top:36px">Quem votou</h3>`:`<div class="lock">${lockIco}<div><b>O resultado só aparece depois de ${esc(fDH(l.fim))}</b><br><span class="mute small">Até lá, esta tela mostra só quem já votou e quem falta. Ninguém vê a contagem de votos antes do fim do prazo.</span></div></div>`}
+  ${st==='encerrada'?`<h3>Resultado</h3>${resultadoHTML(l)}<h3 style="margin-top:40px">Quem votou</h3>`:`<div class="lock">${lockIco}<div><b>O resultado só aparece depois de ${esc(fDH(l.fim))}</b><span class="mute small">Até lá, esta tela mostra só quem já votou e quem falta. Ninguém vê a contagem de votos antes do fim do prazo.</span></div></div>`}
   ${andamentoHTML(l)}`;
 }
 
 /* ---------- Painel KeroSeg ---------- */
 function rKeroseg(){
-  $('#vKeroseg').innerHTML=`<h1>Painel KeroSeg</h1><p class="mute" style="max-width:66ch">Aqui a KeroSeg define o período de votação de cada empresa e entrega o link de votação e a chave de acesso do RH. O cadastro de empresas, funcionários e candidatos entra numa próxima etapa.</p>`+
+  $('#vKeroseg').innerHTML=t2('Painel','KeroSeg')+`<p class="mute" style="max-width:64ch">Aqui a KeroSeg define o período de votação de cada empresa e entrega o link de votação e a chave de acesso do RH. O cadastro de empresas, funcionários e candidatos entra numa próxima etapa.</p>`+
   S.empresas.map(e=>{const l=elDe(e.id),st=status(l),link=`keroseg.com.br/cipa/${e.id}`;return`<div class="ecard">
     <div class="rhhead"><h3 style="margin:0">${esc(e.razao)}</h3>${stPill(st)}</div>
     <dl class="grid"><div><dt>CNPJ</dt><dd>${esc(fCNPJ(e.cnpj))}</dd></div>
@@ -345,7 +448,7 @@ function rKeroseg(){
       <div class="fld"><label for="fim-${esc(l.id)}">Fim da votação</label><input id="fim-${esc(l.id)}" type="datetime-local" value="${esc(l.fim)}"></div>
       <button class="btn" type="submit">Salvar período</button></form>
     <div class="err" id="perr-${esc(l.id)}" role="alert"></div>
-    ${st==='encerrada'?`<details style="margin-top:8px"><summary class="linkbtn" style="display:inline-block">Ver resultado</summary><div style="margin-top:12px">${resultadoHTML(l)}</div></details>`:''}
+    ${st==='encerrada'?`<details style="margin-top:12px"><summary class="linkbtn" style="display:inline-block">Ver resultado</summary><div style="margin-top:14px">${resultadoHTML(l)}</div></details>`:''}
   </div>`}).join('');
 }
 
