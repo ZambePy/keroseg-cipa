@@ -45,6 +45,22 @@ Em `confirmarVoto` (`src/app/(publico)/v/[token]/actions.ts`) **não** mexer em 
 
 Avisos que ficam de propósito: `overused-font` (Montserrat e Inter vêm da identidade da KeroSeg); `section-height`/`split-pair` do taste-skill (regras de site de marketing, não de ferramenta); `spill` nas manchas da aurora (decorativas, atrás de tudo).
 
+## Fundo aurora em todas as telas (dono, 06/12)
+
+O dono não gostou do fundo branco: pediu "um fundo meio aurora, com uma cor que dê mais destaque", em todas as telas. O que mudou:
+
+- `src/components/tema/script-tema.ts`: o **escuro é o padrão**; `keroseg-tema` = `claro` ou `sistema` troca. `<html data-theme="dark">` no servidor.
+- `src/app/layout.tsx`: `<FundoMarca tom="auto" intensidade="forte" className="fixed -z-10" />` no `<body>`, atrás de tudo. `tom="auto"` segue o tema com `dark:`.
+- Página inicial, `CascaPainel` e `/v/[token]` perderam o `bg-background` para a aurora aparecer; o hero perdeu a aurora própria (agora é a global). `Bloco` claro ficou `bg-surface/90` (a aurora passa de leve) e o bloco escuro, no tema escuro, usa `primary-soft` com anel para não sumir no fundo. A coluna do formulário em `/entrar` tem `bg-background/80` para o formulário ficar calmo ao lado da aurora forte do painel esquerdo.
+- Tema claro: `--background` passou a `#EDF1F8` (azulado) e a aurora clara ficou mais forte.
+- `scripts/shots.mjs` e `tour.mjs` (fora do repo) forçam o tema por `localStorage`, já que `colorScheme` não decide mais.
+
+Verificado: lint, typecheck, 18 unitários, 24 e2e, build. Screenshots em 390 e 1440 nos dois temas sem overflow nem erro no console. O teste das setas da cédula no projeto "celular" ganhou um `toPass` porque na primeira compilação do dev server a página ainda está hidratando.
+
+## Skills no computador do dono
+
+Instaladas (06/12) em `C:\Users\gabri\.claude\skills` e `~\.agents\skills` pelos scripts `instalar-skills.ps1/.cmd` da raiz: `impeccable` (hooks), `design-taste-frontend` e o pacote `emilkowalski/skills`. O instalador avisou que o scanner marca a `taste-skill` como risco (baixa fotos e lê páginas externas); o dono foi avisado. Os scripts ficam na raiz como ferramenta de setup.
+
 ## Próximo passo
 
 Fase 1: `supabase init`, migrations com as tabelas, RLS e funções de `docs/prompt-sistema-real.md`, `seed.sql` gerado de `src/lib/dados/seed.ts`, testes das regras no banco. Preparar os comandos; o dono aplica.

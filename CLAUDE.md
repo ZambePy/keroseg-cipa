@@ -49,6 +49,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `src/proxy.ts` protege `/painel` e `/admin` pelo cookie de papel.
 - `src/components/ui/` base no padrão shadcn, customizada; `src/components/shell/` casca do painel (barra lateral, pílulas, blocos do grid); `src/components/votacao/`, `painel/`, `resultado/`, `inicio/`, `marca/`.
 - `src/styles/globals.css` tokens, tema claro/escuro e as utilidades de movimento (`entra`, `liftable`, `pressable`, `desenha`).
+- **Fundo:** o tema **escuro é o padrão** (azul-marinho da marca) e `src/app/layout.tsx` põe uma aurora fixa (`FundoMarca tom="auto"`) atrás de todas as telas; página inicial, painéis e votação não têm fundo próprio para ela aparecer. "claro" e "sistema" ficam disponíveis pelo seletor de tema (`localStorage keroseg-tema`).
 
 ## Regras que não podem quebrar
 
@@ -63,11 +64,11 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 
 ## Identidade visual (resumo; detalhes em `docs/identidade-visual.md`)
 
-- **Base:** fundo claro `#F7F7F7`, cartões brancos, azul-marinho `#001C44` / `#081E4E` dominante, verde como segunda cor. Laranja `#FCA405` só como acento raro.
+- **Base (decisão do dono, 06/12):** tema escuro por padrão: azul-marinho `#061430` com a aurora da marca (azul KeroSeg, verde do logo, verde-limão) atrás de tudo, cartões `#0E2347`. O tema claro (`#EDF1F8` azulado, cartões brancos) continua existindo, também com a aurora. Nada de fundo branco liso. Laranja `#FCA405` só como acento raro.
 - **Botões e links:** azul KeroSeg `#014289`. Confirmar voto: verde `#2E7D1F`. Sucesso / "já votou": verde `#3DA531` em detalhes, `#2E7D1F` em texto.
 - **Fonte:** Montserrat (títulos 700–800, texto 400–600). Títulos curtos em caixa alta, em duas cores (linha azul + linha verde) com a barrinha verde embaixo, como na apresentação.
 - **Elementos da empresa:** ícones de traço em círculos brancos, painéis azul-marinho arredondados com borda verde à esquerda, uma faixa diagonal azul + verde como detalhe. Com moderação: é uma ferramenta, não um post de Instagram.
-- **Logo:** sempre a imagem, nunca recriado com fonte. JPEG com fundo claro: no tema escuro, dentro de uma área clara.
+- **Logo:** sempre a imagem, nunca recriado com fonte, sempre com fundo transparente; sobre fundo escuro, a versão `-escuro.png`.
 - **Textos:** português do Brasil, frases curtas, tom direto e confiante da empresa ("Seu voto é secreto.", "Pronto, seu voto foi registrado."). Sem jargão na tela de quem vota.
 - Celular primeiro (390px), também no tema escuro.
 - Nada de cara de "feito por IA": sem gradiente roxo, sem emoji como ícone, sem texto de enchimento, sem cartões com borda em excesso, sem brilhos "tecnológicos" do material de marketing.
