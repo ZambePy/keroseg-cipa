@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeroSeg Eleição CIPA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sério e direto, como um sistema de segurança do trabalho; nada de enfeite.
+   IDEA: a sinalização de SST — a cruz verde da CIPA, placas verde e amarelo, cédula de votação.
+   PICTURE: o próprio sistema (painéis, cédula, medidor de participação) é a imagem.
+   COLOUR and TYPE: verde segurança dominante, branco, amarelo de sinalização como acento; Barlow Condensed nos títulos, Barlow no texto.
+   LAYOUT: faixa verde no topo com navegação; cada perfil numa tela; votação em coluna estreita, pensada para celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#13201a,#e6eee8);--mute:light-dark(#566960,#9bb0a4);--line:light-dark(#dbe5df,#24342c);--soft:light-dark(#f0f6f2,#121d18);--g:light-dark(#0b6b3a,#2fae6a);--gd:#08502b;--y:#ffc915;--red:light-dark(#b42318,#ff7a6e);--card:light-dark(#ffffff,#101a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px}h3{font-size:21px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,input,select{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.y{background:var(--y);color:#1b1500}.btn.danger{background:var(--red);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--gd);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo b{font:700 26px/1 "Barlow Condensed",sans-serif}.logo span{display:block;font-size:13px;opacity:.8}
+.nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500}
+.nav a[aria-current=page]{background:var(--y);color:#1b1500}
+.nav a:not([aria-current=page]):hover{background:rgba(255,255,255,.1)}
+.demo{background:var(--y);color:#1b1500;font-size:14px;text-align:center;padding:6px 16px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="KeroSeg, início">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M15 7h10v8h8v10h-8v8H15v-8H7V15h8z" fill="#0b6b3a"/></svg>
+      <div><b>KeroSeg</b><span>Eleição da CIPA</span></div>
+    </a>
+    <nav class="nav">
+      <a href="#inicio">Início</a>
+      <a href="#keroseg">Painel KeroSeg</a>
+      <a href="#rh">RH da empresa</a>
+      <a href="#votar">Votar</a>
+    </nav>
+  </div>
+</header>
+<div class="demo">Protótipo para validação, com empresas e funcionários fictícios</div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;max-width:58ch}
+.roles{display:grid;gap:12px}
+.role{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none}
+.role:hover{outline:2px solid var(--g)}
+.role i{width:52px;height:52px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#fff;font:700 22px "Barlow Condensed";font-style:normal}
+.role:nth-child(2) i{background:var(--y);color:#1b1500}.role:nth-child(3) i{background:var(--ink);color:var(--bg)}
+.role b{display:block;font-size:18px}.role .arr{font-size:22px;color:var(--g)}
+.anon{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+.tbl{border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.tbl header{background:var(--g);color:#fff;padding:8px 12px;font-weight:600}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td,.tbl th{padding:7px 12px;border-top:1px solid var(--line);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.tbl th{font-weight:600;color:var(--mute)}
+.gap{text-align:center;color:var(--red);font-weight:600;font-size:14px}
+.gap svg{display:block;margin:0 auto 4px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.anon{grid-template-columns:1fr}.gap svg{transform:rotate(90deg)}}
+</style>
+<main>
+<section data-view="inicio" class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Eleição da CIPA sem papel, com voto secreto e de acordo com a NR-5</h1>
+      <p class="mute">A KeroSeg cadastra a empresa, o RH cadastra funcionários e candidatos, e cada funcionário vota pelo celular com CPF e data de nascimento. O RH acompanha quem já votou e quanto falta para a participação mínima, mas ninguém consegue ver em quem cada pessoa votou.</p>
+    </div>
+    <div class="roles">
+      <a class="role" href="#keroseg"><i>K</i><div><b>Painel KeroSeg</b><span class="mute small">Cadastrar empresas clientes e gerar as chaves de acesso</span></div><span class="arr">→</span></a>
+      <a class="role" href="#rh"><i>RH</i><div><b>RH da empresa</b><span class="mute small">Funcionários, candidatos, acompanhamento e apuração</span></div><span class="arr">→</span></a>
+      <a class="role" href="#votar"><i>✓</i><div><b>Funcionário</b><span class="mute small">Entrar com CPF e data de nascimento e votar</span></div><span class="arr">→</span></a>
+    </div>
+  </div>
+  <h2 style="margin-top:48px">Como o voto fica secreto</h2>
+  <p class="mute" style="max-width:70ch">Votar grava duas coisas ao mesmo tempo, em lugares separados: a presença do funcionário e um voto sem dono. As duas tabelas não têm nenhuma coluna em comum, nem o horário. Os votos ficam embaralhados, então nem quem tem acesso ao banco de dados consegue ligar uma pessoa ao voto dela.</p>
+  <div class="anon" id="anonHome"></div>
+</div></section>
+
+<style>
+.figs{display:flex;flex-wrap:wrap;gap:12px 48px;margin:8px 0 28px}
+.figs div b{display:block;font:700 clamp(32px,4vw,44px)/1 "Barlow Condensed"}
+.figs div span{color:var(--mute);font-size:14px}
+.t{width:100%;border-collapse:collapse;font-size:15px}
+.t th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:10px;border-bottom:1.5px solid var(--line)}
+.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t td.n,.t th.n{text-align:right}.nw{white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.pill.ok{background:light-dark(#dff3e7,#173826);color:var(--g)}.pill.warn{background:light-dark(#fff3c4,#3a3110);color:light-dark(#7a5b00,#ffd95a)}.pill.bad{background:light-dark(#fde4e1,#3d1a17);color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:var(--soft);border-radius:12px;padding:20px}
+form.f{display:grid;gap:12px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.fld input,.fld select{width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.fld input:focus,.fld select:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px light-dark(#0b6b3a33,#2fae6a44)}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.key{font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--g);font-weight:600;cursor:pointer;padding:6px;min-height:36px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.t{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}.row2{grid-template-columns:1fr}}
+</style>
+<section data-view="keroseg" class="band" hidden><div class="wrap" id="vKeroseg"></div></section>
+
+<style>
+.rhhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:18px}
+.rhhead h2{margin:0}.rhhead .btn{margin-left:auto}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1.5px solid var(--line);margin-bottom:24px}
+.tabs button{flex:none;background:none;border:0;padding:12px 16px;min-height:44px;color:var(--mute);font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g)}
+.status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px;border-radius:12px;background:var(--gd);color:#fff;margin-bottom:24px}
+.status b{font:700 26px/1.1 "Barlow Condensed"}.status p{margin:2px 0 0;opacity:.85}
+.status.draft{background:var(--soft);color:var(--ink)}.status.draft p{color:var(--mute);opacity:1}
+.status.low{background:light-dark(#fff3c4,#3a3110);color:var(--ink)}
+.meter{position:relative;height:18px;border-radius:99px;background:light-dark(#e3ebe6,#1f2c26);margin:10px 0 6px}
+.meter>i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--g);transition:width .5s}
+.meter>em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px}
+.meter-l{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);gap:8px}
+.bigpct{font:700 clamp(44px,6vw,64px)/1 "Barlow Condensed"}
+.bars .r{display:grid;grid-template-columns:8em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.bars .bar{height:12px;border-radius:99px;background:light-dark(#e3ebe6,#1f2c26);overflow:hidden}.bars .bar i{display:block;height:100%;background:var(--g)}
+.bars .r span:last-child{text-align:right;white-space:nowrap}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--soft);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 12px;min-height:36px;border-radius:7px;cursor:pointer;color:var(--mute);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.lock{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:var(--soft);margin-bottom:18px}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cand{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);align-items:center}
+.av{width:52px;height:52px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 20px "Barlow Condensed"}
+.cand b{font:700 22px/1.1 "Barlow Condensed";display:block}
+.cand .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.rank .r{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6em}
+.rank .r b{font-family:"Barlow Condensed";font-size:20px}
+@media(max-width:600px){.bars .r,.rank .r{grid-template-columns:minmax(0,1fr) 4.5em}.bars .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section data-view="rh" class="band" hidden><div class="wrap" id="vRh"></div></section>
+
+<style>
+.vote{max-width:520px;margin:0 auto}
+.ballot{display:grid;gap:10px;margin:18px 0}
+.opt{display:grid;grid-template-columns:60px minmax(0,1fr) 28px;gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;text-align:left;color:var(--ink);border:0;width:100%}
+.opt .av{width:60px;height:60px;font-size:24px}
+.opt b{display:block;font:700 26px/1.05 "Barlow Condensed"}
+.opt .ck{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.opt[aria-checked=true]{box-shadow:0 0 0 3px var(--g);background:light-dark(#eef8f2,#122a1d)}
+.opt[aria-checked=true] .ck{background:var(--g);box-shadow:inset 0 0 0 6px light-dark(#eef8f2,#122a1d)}
+.opt.branco .av{background:var(--soft);color:var(--mute)}
+.confirm{text-align:center;padding:28px 20px;border-radius:14px;background:var(--soft)}
+.confirm .av{width:88px;height:88px;font-size:34px;margin:0 auto 12px}
+.done{text-align:center}.done svg{margin:8px auto 12px;display:block}
+.comp{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:8px;background:var(--soft);font-family:ui-monospace,Menlo,monospace}
+.hint{margin-top:22px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:14px}
+.hint button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer;border-top:1px solid var(--line)}
+.hint button:first-of-type{border-top:0}
+.stepper{display:flex;gap:6px;margin-bottom:18px}.stepper i{height:5px;flex:1;border-radius:99px;background:var(--line)}.stepper i.on{background:var(--g)}
+</style>
+<section data-view="votar" class="band" hidden><div class="vote" id="vVotar"></div></section>
+</main>
+
+<style>
+footer{border-top:1.5px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:500;transition:transform .25s,opacity .25s;z-index:9;max-width:calc(100vw - 32px);opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+</style>
+<footer><div class="wrap">
+  <span>Os dados deste protótipo ficam só neste navegador. No sistema real, ficam num banco de dados com acesso separado por empresa.</span>
+  <button class="linkbtn" data-act="reset">Restaurar dados de exemplo</button>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const KEY='keroseg-cipa-demo-v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dig=v=>String(v||'').replace(/\D/g,'');
+const uid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fData=s=>s?s.split('-').reverse().join('/'):'';
+const parseBR=s=>{const m=String(s).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return null;const d=new Date(+m[3],m[2]-1,+m[1]);return d.getDate()===+m[1]&&d.getMonth()===m[2]-1?`${m[3]}-${m[2]}-${m[1]}`:null};
+const cpfDV=b=>{let s=0;for(let i=0;i<9;i++)s+=+b[i]*(10-i);const d1=(s*10)%11%10;s=0;for(let i=0;i<9;i++)s+=+b[i]*(11-i);s+=d1*2;return b+d1+((s*10)%11%10)};
+const validCPF=c=>{c=dig(c);return c.length===11&&!/^(\d)\1+$/.test(c)&&cpfDV(c.slice(0,9))===c};
+const cnpjDV=b=>{const w1=[5,4,3,2,9,8,7,6,5,4,3,2],w2=[6,...w1];const d=(x,w)=>{const s=x.split('').reduce((a,n,i)=>a+n*w[i],0)%11;return s<2?0:11-s};const d1=d(b,w1);return b+d1+d(b+d1,w2)};
+const validCNPJ=c=>{c=dig(c);return c.length===14&&!/^(\d)\1+$/.test(c)&&cnpjDV(c.slice(0,12))===c};
+const fCPF=c=>dig(c).replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');
+const mCPF=c=>'***.'+fCPF(c).slice(4,11)+'-**';
+const fCNPJ=c=>dig(c).replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5');
+const novaChave=()=>'KS-'+[0,0].map(()=>Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('')).join('-');
+const ini=n=>{const p=String(n).trim().split(/\s+/);return((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()};
+const maskCPF=v=>{v=dig(v).slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2')};
+const maskCNPJ=v=>{v=dig(v).slice(0,14);return v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
+const maskData=v=>{v=dig(v).slice(0,8);return v.replace(/(\d{2})(\d)/,'$1/$2').replace(/(\d{2})\/(\d{2})(\d)/,'$1/$2/$3')};
+
+function seed(){
+  const t=today();
+  const E=[{id:'e1',razao:'Metalúrgica Boa Vista Ltda.',cnpj:cnpjDV('482917360001'),chave:'KS-7Q4M-2XPA',criada:'2026-11-10'},
+           {id:'e2',razao:'Transportes Rio Claro S.A.',cnpj:cnpjDV('193746520001'),chave:'KS-H8RT-5WNC',criada:'2026-11-28'}];
+  const P1=[['Sérgio Aparecido Lima','1979-03-14','Produção','Operador de prensa','2009-02-02'],['Maria Aparecida Santos','1984-07-22','Administrativo','Assistente de RH','2012-05-14'],['Rodrigo Alves Pereira','1991-11-03','Manutenção','Mecânico industrial','2016-08-01'],['Edinaldo Souza Rocha','1975-01-30','Produção','Soldador','2005-03-21'],['Josias Ferreira Nunes','1988-09-09','Logística','Conferente','2014-10-06'],['Juliana Mendes Costa','1995-04-17','Administrativo','Analista financeira','2021-01-11'],['Antônio Carlos Batista','1969-12-05','Produção','Líder de turno','2001-06-18'],['Fernanda Oliveira Prado','1993-02-26','Logística','Operadora de empilhadeira','2019-04-01'],['Wellington Ribeiro Dias','1990-06-12','Manutenção','Eletricista','2017-09-04'],['Patrícia Gomes Vieira','1987-08-08','Produção','Inspetora de qualidade','2013-11-25'],['Cláudio Martins Freitas','1982-10-19','Logística','Motorista','2010-07-12'],['Renata Lopes Teixeira','1998-05-01','Administrativo','Recepcionista','2023-02-06'],['Marcos Vinícius Araújo','1996-03-28','Produção','Operador de torno','2022-08-15'],['Luiz Henrique Barros','1980-01-15','Manutenção','Técnico de segurança','2011-03-07']];
+  const P2=[['Adriano José Cunha','1986-04-04','Frota','Motorista carreteiro','2015-05-05'],['Simone Ramos Pires','1992-12-12','Administrativo','Assistente de tráfego','2020-03-02'],['Gilberto Fonseca Leal','1977-07-07','Oficina','Mecânico diesel','2008-09-15'],['Tatiane Duarte Melo','1994-09-21','Frota','Motorista','2018-01-22'],['Paulo Roberto Sales','1983-02-14','Oficina','Borracheiro','2012-06-11']];
+  const mk=(P,e,o)=>P.map((p,i)=>({id:e+'f'+i,empresaId:e,cpf:cpfDV(String(214365870+(i+o)*104729).slice(0,9)),nome:p[0],nasc:p[1],setor:p[2],funcao:p[3],admissao:p[4]}));
+  const F=[...mk(P1,'e1',0),...mk(P2,'e2',20)];
+  const C=[['e1f0','Cacheta','aprovado'],['e1f1','Cida','aprovado'],['e1f2','Digão','aprovado'],['e1f3','Nado','aprovado'],['e2f2','Gil','aprovado'],['e2f0','Baiano','pendente']].map(([f,a,s],i)=>({id:'c'+i,empresaId:f.slice(0,2),funcId:f,apelido:a,status:s}));
+  const L=[{id:'el1',empresaId:'e1',status:'aberta',titulares:2,dia:1,abertaEm:t},{id:'el2',empresaId:'e2',status:'rascunho',titulares:1,dia:1}];
+  const voted=['e1f1','e1f3','e1f4','e1f6','e1f10','e1f13'],choice=['c0','c1','c0','c2','c0',null];
+  const S={empresas:E,funcionarios:F,candidatos:C,eleicoes:L,participacao:voted.map(f=>({eleicaoId:'el1',funcId:f,dia:t})),votos:[],log:[]};
+  choice.forEach(c=>S.votos.splice(Math.floor(Math.random()*(S.votos.length+1)),0,{id:uid(),eleicaoId:'el1',candidatoId:c}));
+  S.log=[{d:'2026-11-10',q:'KeroSeg',o:'Empresa Metalúrgica Boa Vista cadastrada'},{d:'2026-11-12',q:'RH',o:'14 funcionários cadastrados'},{d:'2026-11-20',q:'RH',o:'4 candidaturas validadas'},{d:t,q:'RH',o:'Votação aberta (1º dia)'}];
+  return S;
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.empresas)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const U={rh:null,tab:'geral',filtro:'todos',vot:{step:'login',empresaId:'e1',funcId:null,escolha:undefined,comp:null,err:''}};
+
+const emp=id=>S.empresas.find(e=>e.id===id);
+const fun=id=>S.funcionarios.find(f=>f.id===id);
+const elDe=eid=>S.eleicoes.find(l=>l.empresaId===eid);
+const funcsDe=eid=>S.funcionarios.filter(f=>f.empresaId===eid);
+const candsDe=eid=>S.candidatos.filter(c=>c.empresaId===eid);
+const partDe=l=>S.participacao.filter(p=>p.eleicaoId===l.id);
+const votou=(l,f)=>S.participacao.find(p=>p.eleicaoId===l.id&&p.funcId===f);
+const minimo=d=>d===1?.5:d===2?1/3:0;
+const minTxt=d=>d===1?'50%':d===2?'1/3':'qualquer número';
+const log=(q,o)=>S.log.unshift({d:today(),q,o});
+const statusTxt={rascunho:['Preparando','pill'],aberta:['Votação aberta','pill ok'],insuficiente:['Participação insuficiente','pill warn'],encerrada:['Apurada','pill ok']};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function pct(l){const tot=funcsDe(l.empresaId).length;return tot?partDe(l).length/tot:0}
+
+function anonTables(l){
+  const ps=partDe(l).slice(0,4),vs=S.votos.filter(v=>v.eleicaoId===l.id).slice(0,4);
+  const cn=id=>{const c=S.candidatos.find(x=>x.id===id);return c?c.apelido:'Branco'};
+  return `<div class="tbl"><header>participação</header><table><tr><th>Funcionário</th><th>CPF</th><th>Votou em</th></tr>${ps.map(p=>{const f=fun(p.funcId);return`<tr><td>${esc(f.nome.split(' ')[0])}</td><td>${esc(mCPF(f.cpf))}</td><td>${esc(fData(p.dia))}</td></tr>`}).join('')}</table></div>
+  <div class="gap"><svg width="60" height="24" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h20M38 12h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M26 4l8 16M34 4l-8 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>sem ligação</div>
+  <div class="tbl"><header>votos (embaralhados)</header><table><tr><th>ID aleatório</th><th>Candidato</th></tr>${vs.map(v=>`<tr><td class="key">${esc(v.id.slice(0,13))}…</td><td>${esc(cn(v.candidatoId))}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- Painel KeroSeg ---------- */
+function rKeroseg(){
+  const E=S.empresas,abertas=S.eleicoes.filter(l=>l.status==='aberta').length;
+  $('#vKeroseg').innerHTML=`<h1>Empresas clientes</h1><p class="mute">A KeroSeg cadastra cada empresa pelo CNPJ e entrega a chave de acesso ao RH. Cada empresa só enxerga os próprios dados.</p>
+  <div class="figs"><div><b>${E.length}</b><span>empresas</span></div><div><b>${abertas}</b><span>votações abertas agora</span></div><div><b>${S.funcionarios.length}</b><span>funcionários cadastrados</span></div></div>
+  <div class="cols"><div><table class="t stack"><thead><tr><th>Empresa</th><th>CNPJ</th><th>Chave de acesso</th><th>Eleição</th><th class="n">Participação</th><th></th></tr></thead><tbody>
+  ${E.map(e=>{const l=elDe(e.id),s=l?statusTxt[l.status]:['Sem eleição','pill'];return`<tr><td><b>${esc(e.razao)}</b><br><span class="mute small">desde ${esc(fData(e.criada))}</span></td><td class="nw">${esc(fCNPJ(e.cnpj))}</td><td><span class="key">${esc(e.chave)}</span> <button class="linkbtn" data-act="copiar" data-v="${esc(e.chave)}">Copiar</button></td><td><span class="${s[1]}">${s[0]}</span></td><td class="n">${l?Math.round(pct(l)*100)+'%':'–'}</td><td><button class="linkbtn" data-act="entrarRh" data-id="${esc(e.id)}">Abrir painel do RH</button></td></tr>`}).join('')}
+  </tbody></table></div>
+  <div class="panel"><h3>Nova empresa</h3><form class="f" id="fEmpresa" novalidate>
+    <div class="fld"><label for="eRazao">Razão social</label><input id="eRazao" autocomplete="off" required></div>
+    <div class="fld"><label for="eCnpj">CNPJ</label><input id="eCnpj" inputmode="numeric" data-mask="cnpj" placeholder="00.000.000/0000-00" required></div>
+    <div class="fld"><label for="eTit">Vagas de titular na CIPA</label><input id="eTit" type="number" min="1" max="20" value="1"></div>
+    <div class="err" id="eErr"></div>
+    <button class="btn" type="submit">Cadastrar e gerar chave</button>
+    <p class="mute small" style="margin:0">A chave é gerada na hora e vai para o RH da empresa. No sistema real, também dá para revogar e gerar outra.</p>
+  </form></div></div>`;
+}
+
+/* ---------- RH ---------- */
+function rRh(){
+  const box=$('#vRh');
+  if(!U.rh){
+    const e=S.empresas[0];
+    box.innerHTML=`<div style="max-width:460px"><h1>Entrar como RH</h1><p class="mute">Use o CNPJ da empresa e a chave de acesso enviada pela KeroSeg.</p>
+    <form class="f" id="fLoginRh" novalidate><div class="fld"><label for="lCnpj">CNPJ</label><input id="lCnpj" inputmode="numeric" data-mask="cnpj" placeholder="00.000.000/0000-00"></div>
+    <div class="fld"><label for="lChave">Chave de acesso</label><input id="lChave" autocomplete="off" placeholder="KS-XXXX-XXXX" style="text-transform:uppercase"></div>
+    <div class="err" id="lErr"></div><button class="btn" type="submit">Entrar</button></form>
+    <div class="hint">Para testar: <b>${esc(e.razao)}</b>, CNPJ ${esc(fCNPJ(e.cnpj))}, chave ${esc(e.chave)}.<button data-act="preRh">Preencher com esses dados</button></div></div>`;
+    return;
+  }
+  const e=emp(U.rh),l=elDe(e.id),s=statusTxt[l.status];
+  const tabs=[['geral','Acompanhamento'],['func','Funcionários'],['cand','Candidatos'],['res','Resultado']];
+  box.innerHTML=`<div class="rhhead"><h2>${esc(e.razao)}</h2><span class="${s[1]}">${s[0]}</span><button class="btn ghost" data-act="sairRh">Sair</button></div>
+  <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${U.tab===k}" data-act="tab" data-k="${k}">${t}</button>`).join('')}</div><div id="rhBody"></div>`;
+  ({geral:tGeral,func:tFunc,cand:tCand,res:tRes})[U.tab](e,l);
+}
+
+function tGeral(e,l){
+  const F=funcsDe(e.id),tot=F.length,n=partDe(l).length,p=pct(l),min=minimo(l.dia);
+  const aprov=candsDe(e.id).filter(c=>c.status==='aprovado').length,pend=candsDe(e.id).filter(c=>c.status==='pendente').length;
+  let st='';
+  if(l.status==='rascunho')st=`<div class="status draft"><div><b>A votação ainda não começou</b><p>${aprov} candidato(s) validado(s)${pend?`, ${pend} aguardando validação`:''}. Ao abrir, o cadastro de funcionários e candidatos fica travado.</p></div><button class="btn" data-act="abrir" ${aprov&&!pend?'':'disabled'}>Abrir votação</button></div>${pend?'<p class="err">Valide ou recuse as candidaturas pendentes antes de abrir.</p>':''}`;
+  else if(l.status==='aberta')st=`<div class="status"><div><b>Votação aberta, ${l.dia}º dia</b><p>Mínimo para apurar hoje: ${minTxt(l.dia)} dos funcionários.</p></div><button class="btn y" data-act="encerrar">Encerrar e apurar</button></div>`;
+  else if(l.status==='insuficiente')st=`<div class="status low"><div><b>Participação abaixo de ${minTxt(l.dia)}</b><p>Pela NR-5, os votos não são apurados. A votação continua no dia seguinte e os votos já dados são mantidos.</p></div><button class="btn" data-act="prorrogar">Abrir ${l.dia+1}º dia de votação</button></div>`;
+  else st=`<div class="status"><div><b>Votação encerrada e apurada</b><p>O resultado está na aba Resultado.</p></div><button class="btn y" data-act="tab" data-k="res">Ver resultado</button></div>`;
+  const setores=[...new Set(F.map(f=>f.setor))].sort();
+  const lista=F.filter(f=>U.filtro==='todos'||(U.filtro==='sim')===!!votou(l,f.id)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  $('#rhBody').innerHTML=st+`<div class="cols"><div>
+    <h3>Quem já votou</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px"><div class="seg">${[['todos','Todos'],['sim','Já votaram'],['nao','Faltam votar']].map(([k,t])=>`<button aria-pressed="${U.filtro===k}" data-act="filtro" data-k="${k}">${t}</button>`).join('')}</div>
+    <button class="linkbtn" data-act="copiarFaltam">Copiar lista de quem falta</button></div>
+    <table class="t stack"><thead><tr><th>Nome</th><th>Setor</th><th>Função</th><th>CPF</th><th>Situação</th></tr></thead><tbody>
+    ${lista.map(f=>{const v=votou(l,f.id);return`<tr><td>${esc(f.nome)}</td><td>${esc(f.setor)}</td><td>${esc(f.funcao)}</td><td class="nw">${esc(mCPF(f.cpf))}</td><td>${v?`<span class="pill ok">Votou em ${esc(fData(v.dia))}</span>`:'<span class="pill">Ainda não votou</span>'}</td></tr>`}).join('')||'<tr><td colspan="5" class="mute">Ninguém nesta lista.</td></tr>'}
+    </tbody></table></div>
+    <div><div class="panel"><h3>Participação</h3><div class="bigpct">${Math.round(p*100)}%</div><div class="mute">${n} de ${tot} funcionários votaram</div>
+      <div class="meter" role="img" aria-label="Participação ${Math.round(p*100)}%, mínimo ${minTxt(l.dia)}"><i style="width:${p*100}%"></i>${min?`<em style="left:calc(${min*100}% - 1px)"></em>`:''}</div>
+      <div class="meter-l"><span>0%</span><span>${min?`mínimo hoje: ${minTxt(l.dia)}`:'sem mínimo no 3º dia'}</span><span>100%</span></div>
+      <p class="small mute">${min&&p<min?`Faltam ${Math.ceil(min*tot)-n} voto(s) para atingir o mínimo.`:min?'Mínimo atingido.':''}</p>
+      <h3 style="margin-top:20px">Por setor</h3><div class="bars">${setores.map(s=>{const fs=F.filter(f=>f.setor===s),k=fs.filter(f=>votou(l,f.id)).length;return`<div class="r"><span>${esc(s)}</span><div class="bar"><i style="width:${k/fs.length*100}%"></i></div><span>${k} de ${fs.length}</span></div>`}).join('')}</div>
+      <p class="small mute">Mostra só quem votou em cada setor, nunca em quem.</p></div>
+    <div class="panel" style="margin-top:16px"><h3>Histórico</h3>${S.log.slice(0,6).map(x=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)"><b>${esc(fData(x.d))}</b> · ${esc(x.q)} · ${esc(x.o)}</div>`).join('')}</div></div></div>`;
+}
+
+function tFunc(e,l){
+  const F=funcsDe(e.id).sort((a,b)=>a.nome.localeCompare(b.nome)),livre=l.status==='rascunho';
+  const setores=[...new Set(F.map(f=>f.setor))];
+  $('#rhBody').innerHTML=`${livre?'':`<div class="lock"><span aria-hidden="true">🔒</span><div><b>Cadastro travado</b><br><span class="mute small">A votação já começou. Ninguém pode incluir, alterar ou excluir funcionários até o fim da eleição.</span></div></div>`}
+  <div class="cols"><div><p class="mute" style="margin-top:0">${F.length} funcionários</p><table class="t stack"><thead><tr><th>Nome</th><th>CPF</th><th>Setor</th><th>Função</th><th>Admissão</th><th></th></tr></thead><tbody>
+  ${F.map(f=>`<tr><td>${esc(f.nome)}</td><td class="nw">${esc(fCPF(f.cpf))}</td><td>${esc(f.setor)}</td><td>${esc(f.funcao)}</td><td class="nw">${esc(fData(f.admissao))}</td><td>${livre?`<button class="linkbtn" data-act="remFunc" data-id="${esc(f.id)}">Excluir</button>`:''}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="panel"><h3>Novo funcionário</h3><form class="f" id="fFunc" novalidate><fieldset style="border:0;padding:0;margin:0;display:grid;gap:12px" ${livre?'':'disabled'}>
+    <div class="fld"><label for="nNome">Nome completo</label><input id="nNome" autocomplete="off"></div>
+    <div class="row2"><div class="fld"><label for="nCpf">CPF</label><input id="nCpf" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00"></div>
+    <div class="fld"><label for="nNasc">Nascimento</label><input id="nNasc" inputmode="numeric" data-mask="data" placeholder="dd/mm/aaaa"></div></div>
+    <div class="row2"><div class="fld"><label for="nSetor">Setor</label><input id="nSetor" list="dlSetor" autocomplete="off"><datalist id="dlSetor">${setores.map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div>
+    <div class="fld"><label for="nFuncao">Função</label><input id="nFuncao" autocomplete="off"></div></div>
+    <div class="fld"><label for="nAdm">Data de admissão</label><input id="nAdm" inputmode="numeric" data-mask="data" placeholder="dd/mm/aaaa"></div>
+    <div class="err" id="nErr"></div><button class="btn" type="submit">Cadastrar funcionário</button>
+    <p class="mute small" style="margin:0">A data de admissão serve para o desempate: pela NR-5, fica com a vaga quem tem mais tempo de serviço.</p></fieldset></form></div></div>`;
+}
+
+function tCand(e,l){
+  const C=candsDe(e.id),livre=l.status==='rascunho',usados=new Set(C.filter(c=>c.status!=='recusado').map(c=>c.funcId));
+  const opts=funcsDe(e.id).filter(f=>!usados.has(f.id)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const card=c=>{const f=fun(c.funcId),st={aprovado:['Validado','pill ok'],pendente:['Aguardando validação','pill warn'],recusado:['Recusado','pill bad']}[c.status];
+    return`<div class="cand"><div class="av">${esc(ini(f.nome))}</div><div><b>${esc(c.apelido)}</b><span class="small">${esc(f.nome)}</span><br><span class="mute small">${esc(f.setor)} · ${esc(f.funcao)}</span></div>
+    <div class="acts"><span class="${st[1]}">${st[0]}</span>${livre&&c.status==='pendente'?`<button class="btn" style="min-height:36px" data-act="validar" data-id="${esc(c.id)}">Validar</button><button class="btn ghost" style="min-height:36px" data-act="recusar" data-id="${esc(c.id)}">Recusar</button>`:''}${livre&&c.status==='aprovado'?`<button class="linkbtn" data-act="recusar" data-id="${esc(c.id)}">Retirar</button>`:''}</div></div>`};
+  $('#rhBody').innerHTML=`${livre?'':`<div class="lock"><span aria-hidden="true">🔒</span><div><b>Candidaturas encerradas</b><br><span class="mute small">Com a votação aberta, a lista de candidatos não muda mais.</span></div></div>`}
+  <div class="cols"><div><p class="mute" style="margin-top:0">Só os candidatos validados aparecem na cédula. O apelido aparece em destaque, porque é como os colegas conhecem a pessoa.</p><div class="cands">${C.map(card).join('')||'<p class="mute">Nenhuma candidatura ainda.</p>'}</div></div>
+  <div class="panel"><h3>Inscrever candidato</h3><form class="f" id="fCand" novalidate><fieldset style="border:0;padding:0;margin:0;display:grid;gap:12px" ${livre?'':'disabled'}>
+    <div class="fld"><label for="cFunc">Funcionário</label><select id="cFunc"><option value="">Escolha…</option>${opts.map(f=>`<option value="${esc(f.id)}">${esc(f.nome)} (${esc(f.setor)})</option>`).join('')}</select></div>
+    <div class="fld"><label for="cApel">Apelido (como aparece na cédula)</label><input id="cApel" maxlength="24" autocomplete="off" placeholder="Ex.: Cacheta"></div>
+    <div class="err" id="cErr"></div><button class="btn" type="submit">Inscrever</button>
+    <p class="mute small" style="margin:0">A candidatura entra como pendente e precisa ser validada antes de aparecer na votação.</p></fieldset></form></div></div>`;
+}
+
+function apurar(l){
+  const V=S.votos.filter(v=>v.eleicaoId===l.id),C=candsDe(l.empresaId).filter(c=>c.status==='aprovado');
+  const r=C.map(c=>({c,f:fun(c.funcId),n:V.filter(v=>v.candidatoId===c.id).length})).sort((a,b)=>b.n-a.n||a.f.admissao.localeCompare(b.f.admissao));
+  r.forEach((x,i)=>{x.emp=r.some((y,j)=>j!==i&&y.n===x.n);x.papel=i<l.titulares?'Titular':i<l.titulares*2?'Suplente':''});
+  return{r,total:V.length,branco:V.filter(v=>v.candidatoId===null).length};
+}
+function tRes(e,l){
+  const exp=`<h3 style="margin-top:36px">Como o sistema guarda os votos desta eleição</h3><p class="mute small" style="max-width:70ch">Estas são as primeiras linhas das duas tabelas, do jeito que estão gravadas. A ordem dos votos é aleatória e eles não guardam horário nem CPF.</p><div class="anon">${anonTables(l)}</div>`;
+  if(l.status!=='encerrada'){$('#rhBody').innerHTML=`<div class="lock"><span aria-hidden="true">🗳️</span><div><b>A apuração ainda não está liberada</b><br><span class="mute small">O resultado só aparece depois que a votação é encerrada com a participação mínima da NR-5. Até lá, nem o RH vê a contagem.</span></div></div>`+exp;return}
+  const{r,total,branco}=apurar(l),max=Math.max(1,...r.map(x=>x.n));
+  $('#rhBody').innerHTML=`<div class="figs"><div><b>${total}</b><span>votos</span></div><div><b>${Math.round(pct(l)*100)}%</b><span>participação</span></div><div><b>${branco}</b><span>em branco</span></div><div><b>${l.titulares}</b><span>vaga(s) de titular</span></div></div>
+  <div class="cols"><div class="bars rank">${r.map(x=>`<div class="r"><span><b>${esc(x.c.apelido)}</b><br><span class="small mute">${esc(x.f.nome)}${x.papel?` · <span class="pill ok">${x.papel}</span>`:''}${x.emp?' · desempate por tempo de serviço':''}</span></span><div class="bar"><i style="width:${x.n/max*100}%"></i></div><span><b>${x.n}</b> voto${x.n===1?'':'s'}</span></div>`).join('')}</div>
+  <div class="panel"><h3>Para a ata</h3><p class="small mute">Copia o resultado em texto, para colar na ata da eleição.</p><button class="btn" data-act="copiarAta">Copiar resultado</button></div></div>`+exp;
+}
+
+/* ---------- Votação ---------- */
+function rVotar(){
+  const V=U.vot,box=$('#vVotar'),e=emp(V.empresaId),l=e&&elDe(e.id);
+  const step=n=>`<div class="stepper">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+  if(V.step==='login'){
+    const livres=e?funcsDe(e.id).filter(f=>!votou(l,f.id)).slice(0,3):[];
+    box.innerHTML=step(1)+`<h1>Eleição da CIPA</h1><p class="mute">Entre com seu CPF e sua data de nascimento. Seu voto é secreto: a empresa só fica sabendo que você votou.</p>
+    <form class="f" id="fVotoLogin" novalidate>
+      <div class="fld"><label for="vEmp">Empresa</label><select id="vEmp">${S.empresas.map(x=>`<option value="${esc(x.id)}" ${x.id===V.empresaId?'selected':''}>${esc(x.razao)}</option>`).join('')}</select></div>
+      <div class="fld"><label for="vCpf">CPF</label><input id="vCpf" inputmode="numeric" data-mask="cpf" placeholder="000.000.000-00" autocomplete="off"></div>
+      <div class="fld"><label for="vNasc">Data de nascimento</label><input id="vNasc" inputmode="numeric" data-mask="data" placeholder="dd/mm/aaaa" autocomplete="off"></div>
+      <div class="err" id="vErr">${esc(V.err)}</div><button class="btn" type="submit">Entrar para votar</button>
+      <p class="mute small" style="margin:0">No sistema real, cada empresa tem o próprio link e o funcionário não escolhe a empresa.</p></form>
+    ${livres.length?`<div class="hint">Para testar, entre como um funcionário que ainda não votou:${livres.map(f=>`<button data-act="preVoto" data-id="${esc(f.id)}"><b>${esc(f.nome)}</b><br><span class="mute">CPF ${esc(fCPF(f.cpf))} · nascimento ${esc(fData(f.nasc))}</span></button>`).join('')}</div>`:''}`;
+    return;
+  }
+  const f=fun(V.funcId),C=candsDe(e.id).filter(c=>c.status==='aprovado');
+  if(V.step==='cedula'){
+    box.innerHTML=step(2)+`<h1>Olá, ${esc(f.nome.split(' ')[0])}</h1><p class="mute">Escolha um candidato para a CIPA. Você pode votar uma vez só.</p>
+    <div class="ballot" role="radiogroup" aria-label="Candidatos">${C.map(c=>{const cf=fun(c.funcId);return`<button class="opt" role="radio" aria-checked="${V.escolha===c.id}" data-act="escolher" data-id="${esc(c.id)}"><span class="av">${esc(ini(cf.nome))}</span><span><b>${esc(c.apelido)}</b><span class="small">${esc(cf.nome)}</span><br><span class="small mute">${esc(cf.setor)} · ${esc(cf.funcao)}</span></span><span class="ck"></span></button>`}).join('')}
+    <button class="opt branco" role="radio" aria-checked="${V.escolha===null}" data-act="escolher" data-id=""><span class="av">–</span><span><b>Votar em branco</b><span class="small mute">Não escolher nenhum candidato</span></span><span class="ck"></span></button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="continuar" ${V.escolha===undefined?'disabled':''}>Continuar</button><button class="btn ghost" data-act="sairVoto">Cancelar</button></div>`;
+  }else if(V.step==='confirmar'){
+    const c=C.find(x=>x.id===V.escolha),cf=c&&fun(c.funcId);
+    box.innerHTML=step(3)+`<h1>Confirme seu voto</h1><div class="confirm">${c?`<div class="av">${esc(ini(cf.nome))}</div><h2 style="margin:0">${esc(c.apelido)}</h2><p class="mute" style="margin:4px 0 0">${esc(cf.nome)}</p>`:`<h2 style="margin:0">Voto em branco</h2>`}</div>
+    <p class="mute small">Depois de confirmar, não dá para mudar o voto.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn y" data-act="confirmar">Confirmar voto</button><button class="btn ghost" data-act="voltar">Voltar</button></div>`;
+  }else{
+    box.innerHTML=`<div class="done"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="#0b6b3a"/><path d="M26 45l12 12 24-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Voto registrado</h1><p class="mute">Obrigado, ${esc(f.nome.split(' ')[0])}. Seu comprovante de votação:</p><div class="comp">${esc(V.comp)}</div>
+    <p class="mute small" style="max-width:40ch;margin:16px auto">O comprovante mostra que você votou, não em quem. O código não tem ligação com o voto.</p>
+    <button class="btn" data-act="sairVoto">Próximo eleitor</button></div>`;
+  }
+}
+
+/* transação: marca a presença e grava o voto anônimo juntos, ou nenhum dos dois */
+function registrarVoto(l,funcId,candId){
+  if(l.status!=='aberta')throw new Error('A votação não está aberta.');
+  if(votou(l,funcId))throw new Error('Este CPF já votou.');
+  const novaPart=[...S.participacao,{eleicaoId:l.id,funcId,dia:today()}];
+  const novosVotos=[...S.votos];novosVotos.splice(Math.floor(Math.random()*(novosVotos.length+1)),0,{id:uid(),eleicaoId:l.id,candidatoId:candId});
+  S.participacao=novaPart;S.votos=novosVotos;save();
+  return'CIPA-'+uid().slice(0,8).toUpperCase();
+}
+
+/* ---------- roteamento e eventos ---------- */
+const views=['inicio','keroseg','rh','votar'];
+function render(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('.nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='inicio')$('#anonHome').innerHTML=anonTables(S.eleicoes[0]);
+  if(v==='keroseg')rKeroseg();if(v==='rh')rRh();if(v==='votar')rVotar();
+}
+const copy=(txt,msg)=>{try{navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}};
+
+document.addEventListener('input',ev=>{const m=ev.target.dataset.mask;if(!m)return;ev.target.value=(m==='cpf'?maskCPF:m==='cnpj'?maskCNPJ:maskData)(ev.target.value)});
+document.addEventListener('change',ev=>{if(ev.target.id==='vEmp'){U.vot.empresaId=ev.target.value;U.vot.err='';rVotar()}});
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='reset'){S=seed();save();U.rh=null;U.vot={step:'login',empresaId:'e1',funcId:null,escolha:undefined,comp:null,err:''};render();toast('Dados de exemplo restaurados')}
+  else if(a==='copiar')copy(b.dataset.v,'Chave copiada');
+  else if(a==='entrarRh'){U.rh=id;U.tab='geral';location.hash='rh';render()}
+  else if(a==='preRh'){const e=S.empresas[0];$('#lCnpj').value=fCNPJ(e.cnpj);$('#lChave').value=e.chave}
+  else if(a==='sairRh'){U.rh=null;render()}
+  else if(a==='tab'){U.tab=b.dataset.k;rRh()}
+  else if(a==='filtro'){U.filtro=b.dataset.k;rRh()}
+  else if(a==='abrir'){const l=elDe(U.rh);l.status='aberta';l.dia=1;l.abertaEm=today();log('RH','Votação aberta (1º dia)');save();rRh();toast('Votação aberta')}
+  else if(a==='encerrar'){const l=elDe(U.rh),ok=pct(l)>=minimo(l.dia);l.status=ok?'encerrada':'insuficiente';log('RH',ok?'Votação encerrada e apurada':`Participação abaixo do mínimo no ${l.dia}º dia`);save();rRh();toast(ok?'Votação apurada':'Participação insuficiente')}
+  else if(a==='prorrogar'){const l=elDe(U.rh);l.dia=Math.min(3,l.dia+1);l.status='aberta';log('RH',`Votação prorrogada (${l.dia}º dia)`);save();rRh()}
+  else if(a==='copiarFaltam'){const l=elDe(U.rh);copy(funcsDe(U.rh).filter(f=>!votou(l,f.id)).map(f=>`${f.nome} (${f.setor})`).join('\n')||'Todos já votaram','Lista copiada')}
+  else if(a==='remFunc'){S.funcionarios=S.funcionarios.filter(f=>f.id!==id);S.candidatos=S.candidatos.filter(c=>c.funcId!==id);save();rRh();toast('Funcionário excluído')}
+  else if(a==='validar'||a==='recusar'){const c=S.candidatos.find(x=>x.id===id);c.status=a==='validar'?'aprovado':'recusado';log('RH',`Candidatura de ${c.apelido} ${a==='validar'?'validada':'recusada'}`);save();rRh()}
+  else if(a==='copiarAta'){const l=elDe(U.rh),e=emp(U.rh),{r,total,branco}=apurar(l);copy(`Resultado da eleição da CIPA - ${e.razao}\nParticipação: ${partDe(l).length} de ${funcsDe(e.id).length} funcionários (${Math.round(pct(l)*100)}%)\nTotal de votos: ${total} (${branco} em branco)\n`+r.map((x,i)=>`${i+1}. ${x.f.nome} ("${x.c.apelido}") - ${x.n} voto(s)${x.papel?' - '+x.papel:''}`).join('\n'),'Resultado copiado')}
+  else if(a==='preVoto'){const f=fun(id);$('#vCpf').value=fCPF(f.cpf);$('#vNasc').value=fData(f.nasc)}
+  else if(a==='escolher'){U.vot.escolha=id||null;rVotar()}
+  else if(a==='continuar'&&U.vot.escolha!==undefined){U.vot.step='confirmar';rVotar()}
+  else if(a==='voltar'){U.vot.step='cedula';rVotar()}
+  else if(a==='confirmar'){try{U.vot.comp=registrarVoto(elDe(U.vot.empresaId),U.vot.funcId,U.vot.escolha);U.vot.step='fim'}catch(e){U.vot.step='login';U.vot.err=e.message}rVotar();scrollTo(0,0)}
+  else if(a==='sairVoto'){U.vot={step:'login',empresaId:U.vot.empresaId,funcId:null,escolha:undefined,comp:null,err:''};rVotar()}
+});
+
+document.addEventListener('submit',ev=>{
+  ev.preventDefault();const id=ev.target.id,val=s=>($(s).value||'').trim();
+  if(id==='fEmpresa'){
+    const razao=val('#eRazao'),cnpj=dig(val('#eCnpj')),tit=Math.max(1,Math.min(20,+val('#eTit')||1)),err=$('#eErr');
+    if(!razao)return err.textContent='Informe a razão social.';
+    if(!validCNPJ(cnpj))return err.textContent='CNPJ inválido. Confira os números.';
+    if(S.empresas.some(e=>e.cnpj===cnpj))return err.textContent='Esta empresa já está cadastrada.';
+    const e={id:'e'+uid().slice(0,6),razao,cnpj,chave:novaChave(),criada:today()};
+    S.empresas.push(e);S.eleicoes.push({id:'el'+uid().slice(0,6),empresaId:e.id,status:'rascunho',titulares:tit,dia:1});
+    log('KeroSeg',`Empresa ${razao} cadastrada`);save();rKeroseg();toast('Empresa cadastrada. Chave: '+e.chave);
+  }else if(id==='fLoginRh'){
+    const cnpj=dig(val('#lCnpj')),ch=val('#lChave').toUpperCase(),e=S.empresas.find(x=>x.cnpj===cnpj&&x.chave===ch);
+    if(!e)return $('#lErr').textContent='CNPJ ou chave de acesso não conferem.';
+    U.rh=e.id;U.tab='geral';rRh();
+  }else if(id==='fFunc'){
+    const err=$('#nErr'),nome=val('#nNome'),cpf=dig(val('#nCpf')),nasc=parseBR(val('#nNasc')),setor=val('#nSetor'),funcao=val('#nFuncao'),adm=parseBR(val('#nAdm'));
+    if(nome.split(/\s+/).length<2)return err.textContent='Informe o nome completo.';
+    if(!validCPF(cpf))return err.textContent='CPF inválido. Confira os números.';
+    if(funcsDe(U.rh).some(f=>f.cpf===cpf))return err.textContent='Já existe um funcionário com este CPF.';
+    if(!nasc||nasc>today())return err.textContent='Data de nascimento inválida.';
+    if(!setor||!funcao)return err.textContent='Informe setor e função.';
+    if(!adm||adm>today())return err.textContent='Data de admissão inválida.';
+    S.funcionarios.push({id:'f'+uid().slice(0,8),empresaId:U.rh,cpf,nome,nasc,setor,funcao,admissao:adm});
+    log('RH',`Funcionário ${nome} cadastrado`);save();rRh();toast('Funcionário cadastrado');
+  }else if(id==='fCand'){
+    const err=$('#cErr'),fid=val('#cFunc'),ap=val('#cApel');
+    if(!fid)return err.textContent='Escolha o funcionário.';
+    if(!ap)return err.textContent='Informe o apelido.';
+    S.candidatos.push({id:'c'+uid().slice(0,8),empresaId:U.rh,funcId:fid,apelido:ap,status:'pendente'});
+    log('RH',`Candidatura de ${ap} inscrita`);save();rRh();toast('Candidatura inscrita, aguardando validação');
+  }else if(id==='fVotoLogin'){
+    const V=U.vot,e=emp(V.empresaId),l=elDe(e.id),cpf=dig(val('#vCpf')),nasc=parseBR(val('#vNasc'));
+    const f=funcsDe(e.id).find(x=>x.cpf===cpf&&x.nasc===nasc);
+    V.err='';
+    if(!f)V.err='CPF ou data de nascimento não conferem. Confira os dados ou procure o RH.';
+    else if(l.status!=='aberta')V.err=l.status==='rascunho'?'A votação desta empresa ainda não começou.':l.status==='insuficiente'?'A votação está pausada até o próximo dia de votação.':'A votação desta empresa já foi encerrada.';
+    else if(votou(l,f.id))V.err=`Este CPF já votou em ${fData(votou(l,f.id).dia)}.`;
+    else{V.funcId=f.id;V.escolha=undefined;V.step='cedula'}
+    rVotar();
+  }
+});
+addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
