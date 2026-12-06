@@ -34,6 +34,17 @@ Em `confirmarVoto` (`src/app/(publico)/v/[token]/actions.ts`) **não** mexer em 
 - `pnpm test`: 18 unitários (CPF, CNPJ, datas, status).
 - `pnpm test:e2e`: 24 de ponta a ponta (fluxo do eleitor completo, voto duplo, erro genérico, agendada, encerrada, link inválido, RH sem contagem, RH não entra no admin, redirecionamentos, KeroSeg vê resultado). Os votos ficam em memória: depois de 8 execuções do teste de voto sem reiniciar `pnpm dev`, ele é pulado com aviso.
 
+## Duas portas de entrada (dono, 06/12)
+
+1. **Site principal da KeroSeg**: o cliente que tem empresa clica "acessar a plataforma" e cai em `/entrar` (ou direto no painel, se já estiver logado). O site pode mandar `?voltar=/painel`; `entrarComoDemo` só aceita caminhos internos permitidos para o papel. Na Fase 3 isso vira SSO/convite do Supabase Auth e o site da KeroSeg passa a linkar `https://cipa.keroseg.com.br/entrar`.
+2. **Link direto** (`/v/[token]` para o eleitor; `/entrar` para RH e KeroSeg): abre na hora, sem passar pelo site.
+
+## Skills de design usadas na revisão
+
+`pbakaus/impeccable` (detector `npx impeccable detect <url>`), `Leonxlnx/taste-skill` (`consistency.mjs`) e `emilkowalski/skills` (revisão de movimento). O que foi corrigido com elas: contraste do texto secundário (`--muted` mais escuro, placeholders legíveis), foco visível em campos e em links sobre azul-marinho, alvos de 44 px e cabeçalho em 320 px, passos do "como funciona" sempre visíveis, uma seção por tela na página inicial com um visual do próprio produto em cada uma, um par de botões só, fechamento com contato, skip link e Open Graph. A intro não aparece para navegadores automatizados (`navigator.webdriver`), para testes e auditorias verem o hero direto.
+
+Avisos que ficam de propósito: `overused-font` (Montserrat e Inter vêm da identidade da KeroSeg); `section-height`/`split-pair` do taste-skill (regras de site de marketing, não de ferramenta); `spill` nas manchas da aurora (decorativas, atrás de tudo).
+
 ## Próximo passo
 
 Fase 1: `supabase init`, migrations com as tabelas, RLS e funções de `docs/prompt-sistema-real.md`, `seed.sql` gerado de `src/lib/dados/seed.ts`, testes das regras no banco. Preparar os comandos; o dono aplica.
