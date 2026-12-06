@@ -14,7 +14,7 @@
   --surface: #ffffff;
   --surface-sunken: #eef1f5;
   --foreground: #081e4e;
-  --muted: #5b6b87;
+  --muted: #4b5b78; /* 6,2:1 sobre #F7F7F7; aguenta a aurora por trás */
   --border: #dce3ec;
   --input: #7a8ba8; /* borda de campo: 3,45:1 sobre branco (WCAG 1.4.11) */
 

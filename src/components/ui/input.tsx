@@ -9,11 +9,11 @@ export function Input({ className, type = "text", ...props }: ComponentProps<"in
       type={type}
       className={cn(
         "h-12 w-full min-w-0 rounded-lg border border-input bg-surface px-3.5 text-base text-foreground",
-        "tabular placeholder:text-muted/70",
+        "tabular placeholder:text-muted",
         "transition-[border-color,box-shadow] duration-150 ease-out",
         "hover:border-muted",
-        "focus-visible:border-primary focus-visible:shadow-[0_0_0_3px_var(--primary-soft)] focus-visible:outline-none",
-        "aria-invalid:border-danger aria-invalid:focus-visible:shadow-[0_0_0_3px_var(--danger-soft)]",
+        "focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-primary/35",
+        "aria-invalid:border-danger aria-invalid:focus-visible:outline-danger/35",
         "disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:opacity-60",
         className,
       )}

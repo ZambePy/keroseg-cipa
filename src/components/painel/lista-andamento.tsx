@@ -71,7 +71,7 @@ export function ListaAndamento({ linhas, setores }: { linhas: LinhaAndamento[]; 
           value={setor}
           onChange={(e) => setSetor(e.target.value)}
           aria-label="Filtrar por setor"
-          className="h-11 rounded-lg border border-input bg-surface px-3 text-base text-foreground focus-visible:border-primary focus-visible:outline-none"
+          className="h-11 rounded-lg border border-input bg-surface px-3 text-base text-foreground focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-primary/35"
         >
           <option value="">Todos os setores</option>
           {setores.map((s) => (
