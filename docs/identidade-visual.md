@@ -20,6 +20,16 @@ Na apresentação, a versão mais usada é a horizontal **com a frase "SEGURANÇ
 - no tema escuro, colocar o logo dentro de uma área clara, nunca direto sobre o fundo escuro;
 - em tamanho pequeno (favicon), usar só o escudo recortado.
 
+**Recortes já prontos** (gerados dos JPEGs originais: margem removida e fundo normalizado para branco puro; é o que o protótipo usa):
+
+| Arquivo | O que é | Onde usar |
+|---|---|---|
+| `keroseg-logo-horizontal-recorte.png` | Escudo + nome, sem margem (900×287) | Cabeçalho |
+| `keroseg-logo-vertical-recorte.png` | Escudo + nome + assinatura, sem margem (640×608) | Entrada da votação, "voto registrado" |
+| `keroseg-escudo.png` | Só o escudo, quadrado (256×256) | Favicon, ícone de app |
+
+Como o fundo deles é branco opaco, use sempre sobre superfície branca ou clara. No tema escuro, o protótipo os coloca numa plaquinha branca arredondada. Quando o cliente mandar SVG ou PNG transparente, esses recortes podem ser descartados.
+
 ## Cores
 
 Tiradas dos pixels do logo e da apresentação:
