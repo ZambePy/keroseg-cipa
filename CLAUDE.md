@@ -8,7 +8,7 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 
 ## Quem é quem
 
-- **KeroSeg** (o cliente): consultoria de Saúde e Segurança do Trabalho, fundada em 2018, diretor Cleiton Aguiar. Faz PGR, eSocial, treinamentos, PCMSO, perícias e ergonomia para empresas. A plataforma é mais um serviço que ela oferece. Detalhes em `docs/empresa.md`.
+- **KeroSeg** (o cliente): consultoria de Saúde e Segurança do Trabalho, fundada em 2018, diretor Tales Almeida. Faz PGR, eSocial, treinamentos, PCMSO, perícias e ergonomia para empresas. A plataforma é mais um serviço que ela oferece. Detalhes em `docs/empresa.md`.
 - **Empresas clientes da KeroSeg**: indústrias, transportadoras, obras. O RH ou o técnico de segurança delas acompanha a votação.
 - **Funcionários das empresas clientes**: quem vota. Muitos são operadores, motoristas, soldadores; usam o celular e não têm paciência para telas complicadas.
 - **Dono deste repositório**: desenvolve a plataforma para a KeroSeg (o cliente é irmão dele). O cliente pede as funções **aos poucos**, por etapas.
@@ -27,14 +27,28 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 
 ## Estado atual
 
-Só existe o protótipo `prototipo/index.html`: um HTML único, sem build, com CSS e JS embutidos e dados de exemplo no `localStorage`. Telas:
+O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src/`). Ele já é **navegável de ponta a ponta com dados de demonstração** em memória (`src/lib/dados/mock.ts`), que seguem as mesmas regras do banco que vem na Fase 1:
 
-- `#votar-e1` / `#votar-e2`: o link de votação de cada empresa (CPF + data de nascimento → cédula → confirmar → comprovante).
-- `#empresa`: acesso do RH com CNPJ + chave. Mostra só quem votou e quem falta; resultado só depois do prazo.
-- `#keroseg`: painel mínimo da KeroSeg. Define início e fim da votação, mostra link e chave.
-- Faixa "Simular horário" no topo: demonstra antes, durante e depois do prazo. Só existe no protótipo.
+| Rota | O que é |
+|---|---|
+| `/` | Apresentação da plataforma, com a cédula funcionando dentro de um celular |
+| `/entrar` | Login por e-mail (link mágico, simulado) + atalhos de demonstração para RH e KeroSeg |
+| `/v/[token]` | Votação do eleitor: entrada (CPF + nascimento), cédula, confirmação, comprovante; antes do início, depois do fim e link inválido |
+| `/painel`, `/painel/resultado` | RH: andamento (quem votou / quem falta, por setor), resultado só depois do fim |
+| `/admin`, `/admin/empresas/[id]`, `/admin/eleicoes` | KeroSeg: empresas, período (trava quando abre), link + QR code, candidatos, andamento, resultado |
+| `/design` | Sistema de design (só em desenvolvimento) |
 
-A identidade da KeroSeg já foi aplicada ao protótipo (cores, logos recortadas em `assets/marca/*-recorte.png` e `keroseg-escudo.png`). O protótipo valida **fluxos e textos**; o visual dele não é a referência de qualidade do sistema real.
+Links de demonstração: `/v/boa-vista-2026` (aberta), `/v/rio-claro-2026` (agendada), `/v/vale-verde-2026` (encerrada). Os votos de demonstração voltam ao seed quando o servidor reinicia.
+
+O protótipo `prototipo/index.html` continua como referência de fluxos e textos até a Fase 5.
+
+### Onde cada coisa está
+
+- `src/lib/dados/` tipos, seed e o repositório de demonstração (a Fase 1 troca por Supabase mantendo as mesmas funções: `iniciarVotacao`, `registrarVoto`, `andamento`, `resultado`).
+- `src/lib/sessao.ts` cookies: papel da demonstração (some na Fase 3) e sessão do eleitor (httpOnly, escopo `/v/[token]`).
+- `src/proxy.ts` protege `/painel` e `/admin` pelo cookie de papel.
+- `src/components/ui/` base no padrão shadcn, customizada; `src/components/shell/` casca do painel (barra lateral, pílulas, blocos do grid); `src/components/votacao/`, `painel/`, `resultado/`, `inicio/`, `marca/`.
+- `src/styles/globals.css` tokens, tema claro/escuro e as utilidades de movimento (`entra`, `liftable`, `pressable`, `desenha`).
 
 ## Regras que não podem quebrar
 
@@ -44,7 +58,7 @@ A identidade da KeroSeg já foi aplicada ao protótipo (cores, logos recortadas 
 4. **Resultado só depois do prazo**, e aí visível para todos (KeroSeg, RH e funcionários). Antes disso, ninguém vê contagem nem parcial, nem o RH.
 5. **O RH vê só o andamento**: quem votou, quem falta, participação geral e por setor. Nunca resultado por setor.
 6. Desempate por tempo de serviço (NR-5).
-7. A marca na tela é a da **KeroSeg**; na votação, o nome da **empresa cliente** aparece em destaque.
+7. A marca na tela é a da **KeroSeg**; na votação, o nome da **empresa cliente** aparece em destaque. O logo é sempre a imagem com fundo transparente (`public/marca/`), nunca dentro de uma plaquinha branca; sobre fundo escuro usa-se a versão `-escuro.png`.
 8. **Escopo por etapas.** Não adicionar telas nem funções que não estejam em `docs/requisitos.md` sem o dono do projeto pedir. O cliente já disse que não quer nada "sobrecarregado".
 
 ## Identidade visual (resumo; detalhes em `docs/identidade-visual.md`)
@@ -61,6 +75,10 @@ A identidade da KeroSeg já foi aplicada ao protótipo (cores, logos recortadas 
 ## Tarefa atual: sistema real
 
 Construir a versão real (Next.js + Supabase + Vercel) seguindo **`docs/prompt-sistema-real.md`**, uma fase por vez, parando no fim de cada fase para revisão. Esse documento tem a stack, o banco com RLS e as funções do voto, a direção de design, as fases e as decisões a confirmar com o dono do projeto.
+
+A Fase 0 entregou as telas inteiras com dados de demonstração (ver "Estado atual"), a pedido do dono. A **Fase 1** cria o banco no Supabase local e troca `src/lib/dados/mock.ts` por consultas reais, sem mudar as telas. Decisões já tomadas pelo dono: resultado **público pelo link**; participação mínima da NR-5 **mostrada pelo sistema e decidida pela KeroSeg**; banco de desenvolvimento no **Supabase local** (Docker).
+
+Referência visual aprovada pelo dono: grid "bento" com cartões brancos sem borda e cantos de 20 px, barra lateral azul-marinho arredondada com o item ativo encaixado, abas em pílula, um bloco escuro e um bloco azul por tela, número grande com rótulo pequeno, tudo entrando com uma sequência curta ao carregar.
 
 Se as skills de design estiverem instaladas (`impeccable`, `emil:emil-design-eng`), use-as na direção e no acabamento da interface.
 

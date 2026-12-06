@@ -1,0 +1,39 @@
+# Handoff · Fase 0 ampliada (06/12/2026)
+
+## O que existe agora
+
+Plataforma navegável de ponta a ponta com dados de demonstração em memória. Ver a tabela de rotas em `CLAUDE.md` ("Estado atual").
+
+Entregue além do plano original da Fase 0, a pedido do dono:
+- página inicial de apresentação com a cédula ao vivo num celular;
+- login com link mágico (simulado) e atalhos de demonstração;
+- as três áreas (eleitor, RH, KeroSeg) funcionando sobre `src/lib/dados/mock.ts`.
+
+## Decisões do dono já registradas
+
+1. Resultado para o eleitor: **público pelo link** ("como um formulário anônimo, respeitando a NR-5").
+2. Participação mínima da NR-5: **o sistema mostra, a KeroSeg decide** (entra na Fase 1 como campo da eleição + aviso no painel; ainda sem bloquear nada).
+3. Banco de desenvolvimento: **Supabase local** (Docker Desktop).
+4. Nome de demonstração da KeroSeg: **Tales Almeida** (trocado de Cleiton Aguiar em todo o app e nos docs).
+5. Logo **sempre transparente**, sem plaquinha branca. Para fundo escuro existe `public/marca/keroseg-logo-*-escuro.png` (letras clareadas), provisório até o cliente mandar SVG.
+
+Pendentes (perguntar antes da fase): login do RH por e-mail convidado vs CNPJ + chave (Fase 3); cadastro mínimo vs importação por script (Fase 4); domínio e titularidade das contas (Fase 6).
+
+## Como o mock espelha o banco
+
+`src/lib/dados/mock.ts` tem as mesmas funções que viram RPC no Postgres: `iniciarVotacao`, `registrarVoto`, `andamento`, `resultado`, `definirPeriodo`. Regras já aplicadas: participação e voto separados e gravados juntos; voto sem horário, inserido em posição aleatória; período pelo relógio do servidor; resultado só depois do fim; limite de 5 falhas por CPF e 20 por IP em 15 min; sessão de voto de uso único com 15 min.
+
+Na Fase 1, `src/lib/dados/index.ts` deve escolher o repositório (mock se `NEXT_PUBLIC_SUPABASE_URL` vazio, Supabase caso contrário) e as páginas passam a importar daí. `MODO_DEMO` (`src/lib/demo.ts`) desliga sozinho os atalhos de demonstração.
+
+## Armadilha conhecida
+
+Em `confirmarVoto` (`src/app/(publico)/v/[token]/actions.ts`) **não** mexer em cookie nem chamar `revalidatePath`: qualquer um dos dois re-renderiza a página e a tela "Voto registrado" (estado do cliente) some. A sessão é consumida no servidor; ao recarregar, a página volta sozinha para a entrada.
+
+## Testes
+
+- `pnpm test`: 18 unitários (CPF, CNPJ, datas, status).
+- `pnpm test:e2e`: 24 de ponta a ponta (fluxo do eleitor completo, voto duplo, erro genérico, agendada, encerrada, link inválido, RH sem contagem, RH não entra no admin, redirecionamentos, KeroSeg vê resultado). Os votos ficam em memória: depois de 8 execuções do teste de voto sem reiniciar `pnpm dev`, ele é pulado com aviso.
+
+## Próximo passo
+
+Fase 1: `supabase init`, migrations com as tabelas, RLS e funções de `docs/prompt-sistema-real.md`, `seed.sql` gerado de `src/lib/dados/seed.ts`, testes das regras no banco. Preparar os comandos; o dono aplica.

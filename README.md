@@ -8,7 +8,7 @@ O sistema real (Next.js + Supabase + Vercel) está sendo construído por fases, 
 
 | Fase | O que é | Status |
 |---|---|---|
-| 0. Preparação | App Next.js, tokens da marca, tema claro/escuro, componentes base, página `/design` | Pronta para revisão |
+| 0. Preparação | App Next.js, tokens da marca, tema claro/escuro, componentes e **todas as telas com dados de demonstração** | Pronta para revisão |
 | 1. Banco | Migrations, RLS, funções do voto, seed, testes das regras | A fazer |
 | 2. Votação | `/v/[token]`: fluxo completo do eleitor | A fazer |
 | 3. Painel do RH | Andamento, busca, filtro, resultado depois do prazo | A fazer |
@@ -36,10 +36,15 @@ Copy-Item .env.example .env.local
 pnpm dev
 ```
 
-Páginas de agora:
+Páginas (com dados de demonstração, sem banco):
 
-- `http://localhost:3000/` página inicial provisória.
-- `http://localhost:3000/design` sistema de design (só em desenvolvimento; em produção responde 404).
+- `/` apresentação da plataforma, com a cédula funcionando num celular.
+- `/entrar` login; na demonstração há atalhos "RH da empresa" e "KeroSeg".
+- `/v/boa-vista-2026` votação aberta · `/v/rio-claro-2026` agendada · `/v/vale-verde-2026` encerrada.
+- `/painel` RH · `/admin` KeroSeg.
+- `/design` sistema de design (só em desenvolvimento).
+
+Os votos de demonstração ficam na memória do servidor e voltam ao início a cada `pnpm dev`.
 
 ## Comandos
 
@@ -69,11 +74,17 @@ Ficam em `.env.local` (nunca vai para o git). Modelo em [`.env.example`](.env.ex
 
 ```
 src/
-  app/                 rotas (App Router); fontes em app/fonts
+  app/(publico)/       página inicial e votação /v/[token]
+  app/(auth)/entrar/   login
+  app/(app)/           painel do RH e admin da KeroSeg (casca com barra lateral)
+  app/design/          sistema de design (só dev)
   components/ui/       componentes base (padrão shadcn/ui, customizados para a marca)
-  components/          componentes do produto (cédula, participação, logo, título da marca...)
-  lib/                 CPF/CNPJ, datas, status da eleição, utilitários
-  styles/globals.css   tokens da marca e tema claro/escuro
+  components/shell/    barra lateral, cabeçalho, pílulas, blocos do grid
+  components/votacao/  fluxo do eleitor · painel/ andamento, período, link + QR · inicio/ página inicial
+  lib/dados/           tipos, seed e repositório de demonstração (vira Supabase na Fase 1)
+  lib/                 CPF/CNPJ, datas, formatação, sessão, validação (Zod)
+  proxy.ts             protege /painel e /admin
+  styles/globals.css   tokens da marca, tema claro/escuro e utilidades de movimento
 supabase/migrations/   SQL versionado (Fase 1)
 tests/unit/            Vitest
 tests/e2e/             Playwright

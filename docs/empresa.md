@@ -9,7 +9,7 @@ Fontes: apresentação institucional (`assets/marca/apresentacao-keroseg.pdf`) e
 - Bio do Instagram: "Transformamos SST em valor para empresas · Saúde e Segurança do Trabalho · Gestão estratégica em SST · eSocial • Laudos • Treinamentos • Ergonomia".
 - Slogan: **"Mais que conformidade. Segurança para crescer."**
 - Frase de abertura da apresentação: "Soluções inteligentes para ambientes mais seguros."
-- Diretor: **Cleiton Aguiar**, engenheiro eletricista, engenheiro de segurança do trabalho, tecnólogo em automação industrial e técnico em eletroeletrônica.
+- Diretor: **Tales Almeida** (nome informado pelo dono do projeto; a apresentação em PDF traz outro nome).
 - Equipe com enfermeira especializada em Segurança do Trabalho e time multidisciplinar.
 - Contato: (11) 92502-9640 (também WhatsApp) · comercial@keroseg.com.br · www.keroseg.com.br
 
