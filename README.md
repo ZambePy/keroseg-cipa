@@ -25,4 +25,8 @@ Os dados do protótipo ficam no `localStorage` do navegador. Não existe back-en
 ## Documentação
 
 - [`docs/requisitos.md`](docs/requisitos.md): o que o cliente pediu, as regras da NR-5 e o modelo de dados.
+- [`docs/empresa.md`](docs/empresa.md): quem é a KeroSeg, serviços e tom de voz.
+- [`docs/identidade-visual.md`](docs/identidade-visual.md): logotipos, cores, fontes e padrões visuais da KeroSeg.
+- `assets/marca/`: logotipos e apresentação institucional da KeroSeg.
+- `assets/referencias/`: referências do Instagram.
 - [`CLAUDE.md`](CLAUDE.md): contexto e regras para quem for mexer no código (incluindo o Claude Code).
