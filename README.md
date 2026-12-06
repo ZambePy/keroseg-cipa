@@ -6,7 +6,7 @@ Plataforma B2B da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empre
 
 | Fase | O que é | Status |
 |---|---|---|
-| 1. Protótipo | Telas navegáveis com dados de exemplo, num único HTML (`prototipo/index.html`) | Pronto para validar com o cliente |
+| 1. Protótipo | Votação por link, prazo, acesso do RH só ao andamento e resultado depois do prazo, num único HTML (`prototipo/index.html`) | Etapa 1 pronta para validar |
 | 2. Polimento | Espaçamentos, títulos, textos e acessibilidade do protótipo | Próximo passo |
 | 3. Sistema real | Next.js + Supabase (Postgres, RLS) + Vercel, reaproveitando as telas | Depois da aprovação |
 
@@ -14,9 +14,10 @@ Plataforma B2B da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empre
 
 Abra `prototipo/index.html` no navegador. Não precisa instalar nada.
 
-- **Painel KeroSeg** (`#keroseg`): cadastra empresas e gera a chave de acesso.
-- **RH da empresa** (`#rh`): login com CNPJ e chave. O botão "Preencher" coloca os dados de teste.
-- **Votar** (`#votar`): login com CPF e data de nascimento. A lista "Para testar" preenche um funcionário que ainda não votou.
+- **Votar** (`#votar-e1`, `#votar-e2`): o link de cada empresa. Login com CPF e data de nascimento. A lista "Para testar" preenche um funcionário que ainda não votou.
+- **Acesso da empresa** (`#empresa`): RH ou segurança do trabalho, com CNPJ e chave. Mostra só quem votou e quem falta; o resultado aparece depois do prazo. O botão "Preencher" coloca os dados de teste.
+- **Painel KeroSeg** (`#keroseg`): define o início e o fim da votação de cada empresa e mostra o link e a chave de acesso.
+- **Simular horário** (faixa amarela no topo): mostra como fica antes do início, durante a votação e depois do prazo.
 - **Restaurar dados de exemplo**: no rodapé, volta tudo ao estado inicial.
 
 Os dados do protótipo ficam no `localStorage` do navegador. Não existe back-end ainda.

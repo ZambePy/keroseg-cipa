@@ -11,10 +11,13 @@ Hoje o projeto é só o protótipo `prototipo/index.html`: um HTML único, sem b
 ## Regras que não podem quebrar
 
 1. **Voto secreto.** Nada pode ligar um funcionário ao voto dele. `participacao` e `votos` ficam separados, sem coluna em comum, sem horário no voto, com ID aleatório e ordem embaralhada. A gravação dos dois acontece junta (`registrarVoto`).
-2. **Sem resultado por setor.** Só a participação por setor.
-3. **Cadastro travado** depois que a votação abre.
-4. **Regras da NR-5:** mínimo de 50% / 1/3 / qualquer número por dia, desempate por tempo de serviço.
-5. O produto sai **em nome da KeroSeg**.
+2. **Uma pessoa, um voto.** Login com CPF + data de nascimento; quem já votou não vota de novo.
+3. **Prazo.** Cada votação tem início e fim. Fora do período, não aceita voto e mostra a mensagem certa.
+4. **Resultado só depois do prazo**, e aí visível para todos (KeroSeg, RH e funcionários). Antes disso, ninguém vê contagem nem parcial, nem o RH.
+5. **O RH vê só o andamento**: quem votou, quem falta, participação geral e por setor. Nunca resultado por setor.
+6. Desempate por tempo de serviço (NR-5).
+7. O produto sai **em nome da KeroSeg**.
+8. **Escopo por etapas.** O cliente pede aos poucos. Não adicionar telas ou funções que não estejam em `docs/requisitos.md` sem o dono do projeto pedir.
 
 ## Estilo
 
