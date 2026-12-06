@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* Tema escuro controlado por data-theme no <html> (definido antes da pintura, ver layout.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   Tokens semânticos da KeroSeg (docs/prompt-sistema-real.md, "Tokens").
+   Nunca usar hex solto nos componentes: só estas variáveis.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  --background: #f7f7f7;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f5;
+  --foreground: #081e4e;
+  --muted: #5b6b87;
+  --border: #dce3ec;
+  --input: #7a8ba8; /* borda de campo: 3,45:1 sobre branco (WCAG 1.4.11) */
+
+  --brand: #001c44; /* estrutura: blocos de destaque */
+  --brand-foreground: #ffffff;
+  --brand-accent: #84cd10; /* verde-limão: só sobre --brand */
+
+  --primary: #014289;
+  --primary-foreground: #ffffff;
+  --primary-hover: #013670;
+  --primary-soft: #e6eef8;
+
+  --success: #2e7d1f;
+  --success-foreground: #ffffff;
+  --success-hover: #256818;
+  --success-soft: #e7f3e4;
+  --success-mark: #3da531; /* verde do logo: detalhes, barras, check */
+
+  --warning: #fca405;
+  --warning-foreground: #081e4e;
+  --warning-soft: #fff4dc;
+  --warning-text: #7a4b00;
+
+  --danger: #b42318;
+  --danger-foreground: #ffffff;
+  --danger-soft: #fcebea;
+
+  --ring: #014289;
+  --overlay: rgb(0 28 68 / 0.45);
+
+  --shadow-card: 0 1px 2px rgb(0 28 68 / 0.06), 0 4px 16px -4px rgb(0 28 68 / 0.08);
+  --shadow-dialog: 0 2px 6px rgb(0 28 68 / 0.08), 0 24px 48px -12px rgb(0 28 68 / 0.24);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #061430;
+  --surface: #0e2347;
+  --surface-sunken: #0a1b3a;
+  --foreground: #eaf0f8;
+  --muted: #9fb3ce;
+  --border: #1f3c68;
+  --input: #5677a8;
+
+  --brand: #102b57;
+  --brand-foreground: #ffffff;
+  --brand-accent: #84cd10;
+
+  /* O plano sugeria #3B82D6; com texto branco ou sobre o fundo escuro ele
+     fica abaixo de 4,5:1. #6FA8EB com texto azul-marinho dá 7,4:1. */
+  --primary: #6fa8eb;
+  --primary-foreground: #061430;
+  --primary-hover: #8bbaf0;
+  --primary-soft: #13305e;
+
+  --success: #55c244;
+  --success-foreground: #061430;
+  --success-hover: #6dd05d;
+  --success-soft: #123a2a;
+  --success-mark: #55c244;
+
+  --warning: #fca405;
+  --warning-foreground: #081e4e;
+  --warning-soft: #3a2e10;
+  --warning-text: #fcc14d;
+
+  --danger: #ff8a7e;
+  --danger-foreground: #061430;
+  --danger-soft: #3d1a22;
+
+  --ring: #6fa8eb;
+  --overlay: rgb(2 8 22 / 0.7);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -4px rgb(0 0 0 / 0.35);
+  --shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 48px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-hover: var(--success-hover);
+  --color-success-soft: var(--success-soft);
+  --color-success-mark: var(--success-mark);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-dialog: var(--shadow-dialog);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+/* Escala tipográfica do plano: 14 / 16 / 18 / 24 / 32 / 48 */
+@theme {
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.43;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.15;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.05;
+  --radius-lg: 0.5rem; /* campos e botões */
+  --radius-2xl: 1rem; /* cartões e painéis */
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Foco sempre visível para teclado, nunca para toque/clique. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--foreground);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botões e cartões pressionáveis: retorno imediato ao toque. */
+@utility pressable {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+}
+
+/* Check do "Voto registrado" (components/check-animado.tsx) */
+@keyframes check-surge {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes check-traco {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Passos da votação: deslize curto + fade, 200 ms. */
+@keyframes passo-entra {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
