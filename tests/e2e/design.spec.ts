@@ -28,10 +28,13 @@ test.describe("página /design", () => {
 
     // O Radix marca a opção quando o foco chega com a seta ainda pressionada;
     // segurar 80 ms imita uma pessoa (o press() do Playwright solta rápido demais).
-    await page.keyboard.down("ArrowDown");
-    await page.waitForTimeout(80);
-    await page.keyboard.up("ArrowDown");
-    await expect(cedula.getByRole("radio", { name: /Cida/ })).toBeChecked();
+    // Na primeira compilação do dev server a página ainda hidrata; por isso o toPass.
+    await expect(async () => {
+      await page.keyboard.down("ArrowDown");
+      await page.waitForTimeout(80);
+      await page.keyboard.up("ArrowDown");
+      await expect(cedula.getByRole("radio", { name: /Cida/ })).toBeChecked({ timeout: 800 });
+    }).toPass({ timeout: 8000 });
   });
 
   test("CPF inválido mostra o erro no campo", async ({ page }) => {
