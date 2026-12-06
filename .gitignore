@@ -1,11 +1,39 @@
+# dependências
 node_modules/
+.pnp
+.pnp.*
+
+# Next.js
 .next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# testes
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# variáveis de ambiente (só o exemplo vai para o git)
 .env
 .env.*
 !.env.example
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# deploy
+.vercel/
+
+# sistema e logs
 .DS_Store
 Thumbs.db
-.vercel/
+*.pem
+npm-debug.log*
+pnpm-debug.log*
 
 # configurações pessoais do Claude Code
 .claude/settings.local.json
