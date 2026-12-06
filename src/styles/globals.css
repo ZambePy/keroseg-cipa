@@ -10,7 +10,7 @@
 :root {
   color-scheme: light;
 
-  --background: #f7f7f7;
+  --background: #f3f4f7;
   --surface: #ffffff;
   --surface-sunken: #eef1f5;
   --foreground: #081e4e;
@@ -45,7 +45,8 @@
   --ring: #014289;
   --overlay: rgb(0 28 68 / 0.45);
 
-  --shadow-card: 0 1px 2px rgb(0 28 68 / 0.06), 0 4px 16px -4px rgb(0 28 68 / 0.08);
+  --shadow-card: 0 1px 1px rgb(0 28 68 / 0.03), 0 2px 10px -2px rgb(0 28 68 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(0 28 68 / 0.05), 0 12px 28px -8px rgb(0 28 68 / 0.14);
   --shadow-dialog: 0 2px 6px rgb(0 28 68 / 0.08), 0 24px 48px -12px rgb(0 28 68 / 0.24);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -92,7 +93,8 @@
   --ring: #6fa8eb;
   --overlay: rgb(2 8 22 / 0.7);
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px -4px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 2px 10px -2px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 28px -8px rgb(0 0 0 / 0.5);
   --shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 48px -12px rgb(0 0 0 / 0.6);
 }
 
@@ -130,6 +132,7 @@
   --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
   --shadow-dialog: var(--shadow-dialog);
 
   --ease-out: var(--ease-out);
@@ -150,8 +153,10 @@
   --text-3xl--line-height: 1.15;
   --text-5xl: 3rem;
   --text-5xl--line-height: 1.05;
-  --radius-lg: 0.5rem; /* campos e botões */
-  --radius-2xl: 1rem; /* cartões e painéis */
+  --radius-lg: 0.625rem; /* campos e botões */
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem; /* cartões e painéis */
+  --radius-3xl: 1.75rem; /* casca: barra lateral, blocos grandes */
 }
 
 @layer base {
@@ -212,6 +217,50 @@
   transition-timing-function: var(--ease-out);
   &:active:not(:disabled):not([aria-disabled="true"]) {
     transform: scale(0.97);
+  }
+}
+
+/* Cartão que leva a algum lugar: sobe 2 px no hover (só com mouse). */
+@utility liftable {
+  transition-property: transform, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+}
+
+/* Entrada orquestrada: o container define --i por filho (style) e o filho entra com atraso. */
+@utility entra {
+  animation: entra 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Traço que se desenha (SVG com pathLength=1). */
+@utility desenha {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: desenha 700ms var(--ease-in-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+@keyframes desenha {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
