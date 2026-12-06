@@ -40,12 +40,12 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
       aria-label="Principal"
       className={cn(
         "fixed inset-x-3 bottom-3 z-20 flex h-16 items-center justify-around rounded-3xl bg-brand px-2 text-brand-foreground shadow-dialog",
-        "lg:inset-auto lg:top-3 lg:bottom-3 lg:left-3 lg:h-auto lg:w-[76px] lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:py-4",
+        "lg:inset-auto lg:top-3 lg:bottom-3 lg:left-3 lg:h-auto lg:w-[84px] lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:py-5",
       )}
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
     >
-      <Link href="/" className="hidden rounded-xl p-1 lg:mb-4 lg:block" aria-label="Página inicial">
-        <Logo versao="escudo" altura={36} />
+      <Link href="/" className="pressable hidden rounded-xl p-1 lg:mb-5 lg:block" aria-label="Página inicial">
+        <Logo versao="escudo" altura={56} />
       </Link>
 
       <ul className="flex flex-1 items-center justify-around gap-1 lg:w-full lg:flex-col lg:justify-start lg:gap-1">
@@ -59,7 +59,7 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
                 className={cn(
                   "pressable group relative flex h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold",
                   "text-white/70 hover:text-white",
-                  "lg:mx-auto lg:h-14 lg:w-14",
+                  "lg:mx-auto lg:h-14 lg:w-16",
                   ativo && "text-white",
                 )}
               >

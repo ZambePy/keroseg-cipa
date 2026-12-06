@@ -7,7 +7,7 @@ export function CascaPainel({ papel, acaoSair, children }: { papel: Papel; acaoS
   return (
     <div className="min-h-dvh bg-background">
       <BarraLateral papel={papel} acaoSair={acaoSair} />
-      <main className="mx-auto max-w-[1400px] px-4 pt-5 pb-28 sm:px-6 lg:pl-[108px] lg:pr-8 lg:pt-6 lg:pb-10">
+      <main className="mx-auto max-w-[1400px] px-4 pt-5 pb-28 sm:px-6 lg:pl-[116px] lg:pr-8 lg:pt-6 lg:pb-10">
         {children}
       </main>
     </div>

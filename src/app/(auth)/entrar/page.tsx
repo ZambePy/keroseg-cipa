@@ -6,6 +6,7 @@ import { MODO_DEMO } from "@/lib/demo";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { Logo } from "@/components/marca/logo";
 import { FaixaDiagonal } from "@/components/marca/faixa-diagonal";
+import { FundoMarca } from "@/components/marca/fundo-marca";
 import { FormularioLogin } from "@/components/auth/formulario-login";
 import { entrarComoDemo, pedirLinkMagico } from "./actions";
 
@@ -23,10 +24,11 @@ export default async function PaginaEntrar() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="relative hidden overflow-hidden bg-brand p-10 text-brand-foreground lg:flex lg:flex-col lg:justify-between">
+        <FundoMarca tom="escuro" intensidade="media" />
         <FaixaDiagonal lado="direita" className="absolute top-0 right-0 h-40 w-56 opacity-90" />
-        <Logo altura={40} fundo="escuro" prioridade />
+        <Logo altura={44} fundo="escuro" prioridade className="relative" />
 
-        <div className="grid max-w-md gap-6">
+        <div className="relative grid max-w-md gap-6">
           <h2 className="font-display text-4xl font-extrabold leading-[1.1]">
             A eleição da CIPA, <span className="text-brand-accent">sem urna, sem papel</span> e sem dúvida.
           </h2>
@@ -43,7 +45,7 @@ export default async function PaginaEntrar() {
           </ul>
         </div>
 
-        <p className="text-sm text-white/60">KeroSeg Segurança do Trabalho · Mais que conformidade. Segurança para crescer.</p>
+        <p className="relative text-sm text-white/60">KeroSeg Segurança do Trabalho · Mais que conformidade. Segurança para crescer.</p>
       </aside>
 
       <main className="relative flex flex-col px-5 py-6 sm:px-10 sm:py-10">
