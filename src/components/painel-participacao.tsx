@@ -55,6 +55,7 @@ export function PainelParticipacao({ votaram, total, className }: PainelParticip
         className,
       )}
     >
+      <div aria-hidden className="malha-pontos absolute top-4 right-4 h-20 w-28 text-white/15" style={{ maskImage: "linear-gradient(225deg, black, transparent 85%)" }} />
       <p className="text-sm font-semibold uppercase tracking-wide text-brand-foreground/75">Participação</p>
       <p className="mt-1 font-display text-5xl font-extrabold tabular" aria-hidden>
         {exibido}

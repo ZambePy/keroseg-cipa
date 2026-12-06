@@ -264,6 +264,55 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   Efeitos de fundo (components/marca/fundo-marca.tsx): aurora nas cores
+   da marca, malha de pontos da apresentação e granulado leve.
+   Só transform/opacity; parados com prefers-reduced-motion.
+   ------------------------------------------------------------------ */
+@keyframes aurora-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(8%, -6%, 0) scale(1.12); }
+  66% { transform: translate3d(-5%, 7%, 0) scale(0.95); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes aurora-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-9%, 5%, 0) scale(1.08); }
+  66% { transform: translate3d(6%, -8%, 0) scale(1.15); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes aurora-3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(5%, 9%, 0) scale(1.1); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@utility malha-pontos {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+@utility granulado {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Intro da marca (components/inicio/intro-marca.tsx) */
+@keyframes intro-logo {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes intro-sai {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes intro-cortina {
+  to { transform: translateY(-100%); }
+}
+@keyframes desenha-barra {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Check do "Voto registrado" (components/check-animado.tsx) */
 @keyframes check-surge {
   from {
