@@ -17,7 +17,13 @@ export const dynamic = "force-dynamic";
  * Login da KeroSeg e do RH. Metade esquerda: painel azul-marinho com a
  * proposta da plataforma. Metade direita: o formulário. No celular, só o formulário.
  */
-export default async function PaginaEntrar() {
+/*
+ * Duas portas levam aqui: o botão "acessar a plataforma" no site da KeroSeg
+ * (que pode mandar ?voltar=/painel) e o link direto. Quem já está logado passa direto.
+ */
+export default async function PaginaEntrar({ searchParams }: PageProps<"/entrar">) {
+  const { voltar } = await searchParams;
+  const destino = typeof voltar === "string" ? voltar : null;
   const sessao = await lerSessaoPainel();
   if (sessao) redirect(sessao.papel === "keroseg" ? "/admin" : "/painel");
 
@@ -50,7 +56,7 @@ export default async function PaginaEntrar() {
 
       <main className="relative flex flex-col px-5 py-6 sm:px-10 sm:py-10">
         <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground">
+          <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground">
             <ArrowLeft aria-hidden className="size-4" strokeWidth={2} />
             Início
           </Link>
@@ -71,13 +77,13 @@ export default async function PaginaEntrar() {
             <div className="grid gap-3 rounded-2xl border border-dashed border-input p-4">
               <p className="text-sm font-semibold text-muted">Demonstração: entrar sem e-mail</p>
               <div className="grid gap-2 sm:grid-cols-2">
-                <form action={entrarComoDemo.bind(null, "rh")}>
+                <form action={entrarComoDemo.bind(null, "rh", destino)}>
                   <button type="submit" className="pressable grid w-full gap-0.5 rounded-xl bg-surface p-3 text-left shadow-card hover:shadow-lift">
                     <span className="font-semibold">RH da empresa</span>
                     <span className="text-sm text-muted">Metalúrgica Boa Vista</span>
                   </button>
                 </form>
-                <form action={entrarComoDemo.bind(null, "keroseg")}>
+                <form action={entrarComoDemo.bind(null, "keroseg", destino)}>
                   <button type="submit" className="pressable grid w-full gap-0.5 rounded-xl bg-surface p-3 text-left shadow-card hover:shadow-lift">
                     <span className="font-semibold">KeroSeg</span>
                     <span className="text-sm text-muted">Painel de todas as empresas</span>

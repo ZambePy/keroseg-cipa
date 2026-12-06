@@ -20,9 +20,17 @@ export async function pedirLinkMagico(_anterior: EstadoLogin, dados: FormData): 
   return { enviado: parse.data.email };
 }
 
-export async function entrarComoDemo(papel: Papel): Promise<void> {
+/** Só caminhos internos; nunca redireciona para outro site. */
+function destinoSeguro(voltar: string | null, papel: Papel): string {
+  const padrao = papel === "keroseg" ? "/admin" : "/painel";
+  if (!voltar || !voltar.startsWith("/") || voltar.startsWith("//")) return padrao;
+  const permitido = papel === "keroseg" ? "/admin" : "/painel";
+  return voltar.startsWith(permitido) ? voltar : padrao;
+}
+
+export async function entrarComoDemo(papel: Papel, voltar: string | null): Promise<void> {
   await entrarDemo(papel);
-  redirect(papel === "keroseg" ? "/admin" : "/painel");
+  redirect(destinoSeguro(voltar, papel));
 }
 
 export async function sair(): Promise<void> {
