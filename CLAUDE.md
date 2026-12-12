@@ -32,7 +32,7 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 
 | Rota | O que é |
 |---|---|
-| `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, galpão interativo com as placas de risco (`galpao.tsx`), serviços, diagnóstico rápido, como funciona, custo de ficar irregular, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
+| `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, galpão interativo com as placas de risco (`galpao.tsx`), serviços, "Equipe o trabalhador" (jogo dos EPIs por serviço, `equipe-o-trabalhador.tsx`, regras em `src/lib/site/epi.ts`, sem API; conteúdo da NR-6 a revisar pela KeroSeg), diagnóstico rápido, como funciona, custo de ficar irregular, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
 | `/setores`, `/treinamentos`, `/prazos`, `/glossario`, `/parceiros`, `/conteudo`, `/conteudo/[slug]` | Páginas internas do site (pedido do dono, 12/12). Textos em `src/lib/site/conteudo.ts`; o conteúdo normativo ainda precisa da revisão da KeroSeg |
 | `/cipa` | Apresentação da plataforma, com a cédula funcionando dentro de um celular; usa a casca do site (`CascaSite`) |
 | `/entrar` | Login por e-mail (link mágico, simulado) + atalhos de demonstração para RH e KeroSeg |

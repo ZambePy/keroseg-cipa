@@ -5,6 +5,7 @@ import { ComoFunciona } from "@/components/site/como-funciona";
 import { Diagnostico } from "@/components/site/diagnostico";
 import { Duvidas } from "@/components/site/duvidas";
 import { Empresa } from "@/components/site/empresa";
+import { EquipeOTrabalhador } from "@/components/site/equipe-o-trabalhador";
 import { Galpao } from "@/components/site/galpao";
 import { Hero } from "@/components/site/hero";
 import { Orcamento } from "@/components/site/orcamento";
@@ -31,6 +32,7 @@ export default function Inicio() {
       <Hero />
       <Galpao />
       <Servicos />
+      <EquipeOTrabalhador />
       <Diagnostico />
       <ComoFunciona />
       <Riscos />
