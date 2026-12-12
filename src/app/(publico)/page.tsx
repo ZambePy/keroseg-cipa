@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { robotsSite } from "@/lib/site/meta";
 import { CascaSite } from "@/components/site/casca-site";
 import { ComoFunciona } from "@/components/site/como-funciona";
 import { Diagnostico } from "@/components/site/diagnostico";
@@ -18,8 +19,7 @@ const DESCRICAO =
 export const metadata: Metadata = {
   title: { absolute: TITULO },
   description: DESCRICAO,
-  /* O resto da plataforma continua fora dos buscadores (layout raiz); só o site aparece. */
-  robots: { index: true, follow: true },
+  robots: robotsSite(),
   openGraph: { title: TITULO, description: DESCRICAO, type: "website", locale: "pt_BR", siteName: "KeroSeg" },
   twitter: { card: "summary", title: TITULO, description: DESCRICAO },
 };
