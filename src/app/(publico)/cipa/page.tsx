@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, Building2, Eye, EyeOff, Mail, Phone, ShieldCheck, Smartphone, Timer, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/marca/logo";
-import { FundoMarca } from "@/components/marca/fundo-marca";
 import { CelularDemo } from "@/components/inicio/celular-demo";
 import { ComoFunciona } from "@/components/inicio/como-funciona";
 import { IntroMarca } from "@/components/inicio/intro-marca";
@@ -150,7 +149,6 @@ export default function Inicio() {
 
         {/* 3. Três áreas */}
         <section aria-labelledby="areas" className="relative overflow-hidden bg-brand text-brand-foreground">
-          <FundoMarca tom="escuro" intensidade="media" />
           <div className={SECAO}>
             <TituloSecao id="areas" linha1="Três áreas," linha2="cada uma vê só o que precisa" escuro />
             <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
@@ -215,7 +213,6 @@ export default function Inicio() {
 
         {/* 5. Fechamento: a eleição da sua empresa */}
         <section aria-labelledby="contato" className="relative overflow-hidden bg-brand text-brand-foreground">
-          <FundoMarca tom="escuro" intensidade="forte" pontos={false} />
           <div className={cn(SECAO, "lg:min-h-[70svh]")}>
             <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
               <div className="grid gap-5">

@@ -6,7 +6,6 @@ import { MODO_DEMO } from "@/lib/demo";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { Logo } from "@/components/marca/logo";
 import { FaixaDiagonal } from "@/components/marca/faixa-diagonal";
-import { FundoMarca } from "@/components/marca/fundo-marca";
 import { FormularioLogin } from "@/components/auth/formulario-login";
 import { entrarComoDemo, pedirLinkMagico } from "./actions";
 
@@ -30,7 +29,6 @@ export default async function PaginaEntrar({ searchParams }: PageProps<"/entrar"
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="relative hidden overflow-hidden bg-brand p-10 text-brand-foreground lg:flex lg:flex-col lg:justify-between">
-        <FundoMarca tom="escuro" intensidade="media" />
         <FaixaDiagonal lado="direita" className="absolute top-0 right-0 h-40 w-56 opacity-90" />
         <Logo altura={44} fundo="escuro" prioridade className="relative" />
 

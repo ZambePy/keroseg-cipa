@@ -35,8 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
       <body className="min-h-dvh">
-        {/* Fundo liso (azul-marinho da marca). A aurora ficou só nos painéis e no login:
-            (app)/layout.tsx e (auth)/layout.tsx. O site tem o FundoVivo (motion). */}
+        {/* Fundo liso (azul-marinho da marca). Sem aurora em nenhuma tela (decisão do dono, 12/12).
+            O site tem o FundoVivo (motion). */}
         {children}
         <Toaster />
       </body>

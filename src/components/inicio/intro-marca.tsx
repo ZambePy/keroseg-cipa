@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/marca/logo";
-import { FundoMarca } from "@/components/marca/fundo-marca";
 
 /*
  * Intro da marca ao abrir a plataforma: tela cheia azul-marinho, o logo da
@@ -65,7 +64,6 @@ export function IntroMarca() {
       className="fixed inset-0 z-50 grid cursor-pointer place-items-center overflow-hidden bg-brand text-brand-foreground"
       style={estado === "saindo" ? { animation: "intro-cortina 700ms var(--ease-in-out) forwards" } : undefined}
     >
-      <FundoMarca tom="escuro" intensidade="forte" />
       <div className="relative grid justify-items-center gap-6 px-6 text-center" style={{ animation: "intro-logo 900ms var(--ease-out) both" }}>
         <Logo versao="vertical" altura={220} fundo="escuro" prioridade className="max-w-[70vw] [&_img]:h-auto [&_img]:max-w-full" />
         <span aria-hidden className="block h-1 w-16 origin-left rounded-full bg-brand-accent" style={{ animation: "desenha-barra 700ms var(--ease-out) 500ms both" }} />

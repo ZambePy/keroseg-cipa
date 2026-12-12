@@ -10,7 +10,7 @@
 :root {
   color-scheme: light;
 
-  --background: #edf1f8; /* azulado de leve: a aurora dá a cor, não um branco liso */
+  --background: #edf1f8; /* azulado de leve, não um branco liso */
   --surface: #ffffff;
   --surface-sunken: #eef1f5;
   --foreground: #081e4e;
@@ -142,7 +142,7 @@
 /* Escala tipográfica do plano: 14 / 16 / 18 / 24 / 32 / 48 */
 @theme {
   /* Cores do logo, iguais nos dois temas: blocos de cor cheia do site institucional. */
-  --color-kero-azul: #014289;
+  --color-kero-azul: #163d73; /* azul da marca (#014289) amaciado para blocos grandes: pedido do dono, 12/12 */
   --color-kero-verde: #2e7d1f;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.43;
