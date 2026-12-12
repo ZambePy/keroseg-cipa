@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { Building2, Inbox, LayoutGrid, LogOut, Trophy, Vote } from "lucide-react";
+import { Building2, CircleHelp, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, Users, Vote } from "lucide-react";
+import { m } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { Papel } from "@/lib/dados/tipos";
+import { linkWhatsapp } from "@/lib/site/contato";
 import { Logo } from "@/components/marca/logo";
 
 /*
- * Barra lateral do painel: coluna azul-marinho arredondada, solta da borda,
- * com ícones. O item ativo ganha um "encaixe" claro que se funde com o conteúdo,
- * como na referência do dashboard. No celular vira uma barra no rodapé.
+ * Barra lateral do painel: coluna azul-marinho arredondada, solta da borda, com ícone e
+ * rótulo. O item ativo é uma aba da cor do fundo que encosta no conteúdo e desliza de um
+ * item para o outro (motion, layoutId). No celular vira uma barra no rodapé, que rola para o lado.
  */
 
 interface Item {
@@ -20,80 +22,100 @@ interface Item {
   Icone: LucideIcon;
 }
 
-const ITENS: Record<Papel, Item[]> = {
-  rh: [
-    { href: "/painel", rotulo: "Andamento", Icone: LayoutGrid },
-    { href: "/painel/resultado", rotulo: "Resultado", Icone: Trophy },
-  ],
-  keroseg: [
-    { href: "/admin", rotulo: "Empresas", Icone: Building2 },
-    { href: "/admin/eleicoes", rotulo: "Eleições", Icone: Vote },
-    { href: "/admin/pedidos", rotulo: "Pedidos", Icone: Inbox },
-  ],
+const ITENS: Record<Papel, { titulo: string; itens: Item[] }> = {
+  rh: {
+    titulo: "Eleição da CIPA",
+    itens: [
+      { href: "/painel", rotulo: "Visão geral", Icone: LayoutGrid },
+      { href: "/painel/etapas", rotulo: "Etapas", Icone: ListChecks },
+      { href: "/painel/divulgacao", rotulo: "Divulgação", Icone: Megaphone },
+      { href: "/painel/candidatos", rotulo: "Candidatos", Icone: Users },
+      { href: "/painel/resultado", rotulo: "Resultado", Icone: Trophy },
+      { href: "/painel/ajuda", rotulo: "Ajuda", Icone: CircleHelp },
+    ],
+  },
+  keroseg: {
+    titulo: "KeroSeg",
+    itens: [
+      { href: "/admin", rotulo: "Empresas", Icone: Building2 },
+      { href: "/admin/eleicoes", rotulo: "Eleições", Icone: Vote },
+      { href: "/admin/pedidos", rotulo: "Pedidos", Icone: Inbox },
+    ],
+  },
 };
+
+const MOLA = { type: "spring", duration: 0.4, bounce: 0.15 } as const;
 
 export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () => Promise<void> }) {
   const caminho = usePathname();
-  const itens = ITENS[papel];
+  const { titulo, itens } = ITENS[papel];
 
   return (
     <nav
       aria-label="Principal"
       className={cn(
-        "fixed inset-x-3 bottom-3 z-20 flex h-16 items-center justify-around rounded-3xl bg-brand px-2 text-brand-foreground shadow-dialog dark:ring-1 dark:ring-white/10",
-        "lg:inset-auto lg:top-3 lg:bottom-3 lg:left-3 lg:h-auto lg:w-[84px] lg:flex-col lg:justify-start lg:gap-2 lg:px-0 lg:py-5",
+        "fixed inset-x-3 bottom-3 z-20 flex h-16 items-center gap-1 rounded-3xl bg-brand px-2 text-brand-foreground shadow-dialog dark:ring-1 dark:ring-white/10 print:hidden",
+        "lg:inset-auto lg:top-3 lg:bottom-3 lg:left-3 lg:h-auto lg:w-60 lg:flex-col lg:items-stretch lg:gap-0 lg:px-0 lg:py-6",
       )}
       style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
     >
-      <Link href="/" className="pressable hidden rounded-xl p-1 lg:mb-5 lg:block" aria-label="Página inicial">
-        <Logo versao="escudo" altura={56} />
+      <Link href="/" className="pressable mx-5 mb-7 hidden w-fit rounded-lg lg:block" aria-label="Página inicial">
+        <Logo altura={40} fundo="escuro" />
       </Link>
+      <p className="mx-6 mb-2 hidden text-xs font-semibold text-white/55 lg:block">{titulo}</p>
 
-      <ul className="flex flex-1 items-center justify-around gap-1 lg:w-full lg:flex-col lg:justify-start lg:gap-1">
+      <ul className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-none lg:flex-col lg:items-stretch lg:gap-1 lg:overflow-visible lg:pl-3">
         {itens.map(({ href, rotulo, Icone }) => {
           const ativo = caminho === href || (href !== "/painel" && href !== "/admin" && caminho.startsWith(href));
           return (
-            <li key={href} className="relative lg:w-full">
+            <li key={href} className="relative shrink-0">
               <Link
                 href={href}
                 aria-current={ativo ? "page" : undefined}
                 className={cn(
-                  "pressable group relative flex h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold",
-                  "text-white/70 hover:text-white",
-                  "lg:mx-auto lg:h-14 lg:w-16",
-                  ativo && "text-white",
+                  "pressable group relative flex h-12 w-[68px] flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-colors duration-150",
+                  "lg:h-11 lg:w-auto lg:flex-row lg:justify-start lg:gap-3 lg:rounded-r-none lg:rounded-l-xl lg:px-3 lg:text-sm",
+                  ativo ? "text-white lg:text-foreground" : "text-white/70 hover:text-white",
                 )}
               >
-                {/* Encaixe: no desktop, uma aba clara sai da barra e encosta no conteúdo. */}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-0 rounded-xl transition-[background-color,transform] duration-200 ease-out",
-                    ativo ? "bg-white/12 lg:bg-background lg:text-foreground lg:rounded-r-none lg:left-2 lg:-right-3 lg:rounded-l-2xl" : "bg-transparent",
-                  )}
-                />
-                <Icone
-                  aria-hidden
-                  strokeWidth={1.75}
-                  className={cn("relative size-5 transition-transform duration-200 ease-out group-hover:scale-105", ativo && "lg:text-primary")}
-                />
-                <span className={cn("relative lg:sr-only", ativo && "lg:text-foreground")}>{rotulo}</span>
+                {ativo ? (
+                  <m.span
+                    layoutId="item-ativo"
+                    transition={MOLA}
+                    aria-hidden
+                    className="absolute inset-0 rounded-xl bg-white/12 lg:rounded-r-none lg:rounded-l-xl lg:bg-background"
+                  />
+                ) : null}
+                <Icone aria-hidden strokeWidth={1.75} className={cn("relative size-5 shrink-0", ativo && "lg:text-primary")} />
+                <span className="relative">{rotulo}</span>
               </Link>
             </li>
           );
         })}
       </ul>
 
-      <form action={acaoSair} className="lg:mt-auto lg:w-full">
-        <button
-          type="submit"
-          className="pressable flex h-12 w-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-white/70 hover:text-white lg:mx-auto lg:h-14"
-          aria-label="Sair"
-        >
-          <LogOut aria-hidden strokeWidth={1.75} className="size-5" />
-          <span className="lg:sr-only">Sair</span>
-        </button>
-      </form>
+      <div className="flex shrink-0 items-center lg:mt-auto lg:flex-col lg:items-stretch lg:gap-1 lg:px-3">
+        {papel === "rh" ? (
+          <a
+            href={linkWhatsapp("Olá, KeroSeg! Preciso de ajuda com a eleição da CIPA.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pressable hidden h-11 items-center gap-3 rounded-xl bg-white/8 px-3 text-sm font-semibold text-white hover:bg-white/14 lg:flex"
+          >
+            <MessageCircle aria-hidden strokeWidth={1.75} className="size-5 text-brand-accent" />
+            Falar com a KeroSeg
+          </a>
+        ) : null}
+        <form action={acaoSair}>
+          <button
+            type="submit"
+            className="pressable flex h-12 w-[60px] flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold text-white/70 hover:text-white lg:h-11 lg:w-full lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm"
+          >
+            <LogOut aria-hidden strokeWidth={1.75} className="size-5" />
+            Sair
+          </button>
+        </form>
+      </div>
     </nav>
   );
 }

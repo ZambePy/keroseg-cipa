@@ -337,17 +337,27 @@
   }
 }
 
-/* Régua de participação do painel (components/painel/quorum.tsx): os tracinhos acendem em sequência, uma vez. */
-@keyframes regua-acende {
-  from {
-    opacity: 0.15;
-    transform: scaleY(0.55);
+/* Cartaz da votação (painel > Divulgação): na impressão sai só ele, em folha clara. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
   }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .regua-traco {
-    animation: regua-acende 320ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 28ms + 180ms);
+  body * {
+    visibility: hidden;
+  }
+  .cartaz,
+  .cartaz * {
+    visibility: visible;
+  }
+  .cartaz {
+    position: absolute;
+    top: 12mm;
+    left: 50%;
+    max-width: 150mm;
+    width: 150mm;
+    transform: translateX(-50%);
+    box-shadow: none;
   }
 }
 
