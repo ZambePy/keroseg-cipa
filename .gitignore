@@ -40,3 +40,6 @@ pnpm-debug.log*
 
 # log do instalador de skills
 instalar-skills.log
+
+# pedidos do site guardados localmente (dados pessoais)
+.dados/

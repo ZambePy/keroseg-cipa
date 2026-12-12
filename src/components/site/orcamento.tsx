@@ -7,6 +7,7 @@ import { Field, FieldError, FieldHint } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { linkWhatsapp } from "@/lib/site/contato";
 import { FAIXAS } from "@/lib/site/diagnostico";
+import { registrarPedido } from "@/app/(publico)/acoes";
 import { EVENTO_DIAGNOSTICO, type DetalheDiagnostico } from "./diagnostico";
 import { Revela } from "./movimento";
 
@@ -21,6 +22,7 @@ const CAMPO =
  */
 export function Orcamento() {
   const [erros, setErros] = useState<{ nome?: string; empresa?: string; telefone?: string }>({});
+  const [registrado, setRegistrado] = useState(false);
   const formulario = useRef<HTMLFormElement>(null);
 
   // O diagnóstico da página preenche o tamanho da empresa e a mensagem.
@@ -60,7 +62,24 @@ export function Orcamento() {
       `Funcionários: ${valor("funcionarios")}`,
       valor("mensagem") ? `O que preciso: ${valor("mensagem")}` : "",
     ].filter(Boolean);
+    // O WhatsApp abre na hora (o navegador bloqueia janelas abertas depois de uma espera);
+    // o pedido é guardado no servidor em paralelo, para o contato não se perder.
     window.open(linkWhatsapp(linhas.join("\n")), "_blank", "noopener,noreferrer");
+    registrarPedido(
+      {
+        origem: "orcamento",
+        nome,
+        telefone,
+        campos: [
+          { rotulo: "Empresa", valor: empresa },
+          { rotulo: "Funcionários", valor: valor("funcionarios") },
+          { rotulo: "O que preciso", valor: valor("mensagem") },
+        ],
+      },
+      valor("site"),
+    )
+      .then((r) => setRegistrado(r.ok))
+      .catch(() => setRegistrado(false));
   }
 
   return (
@@ -93,6 +112,8 @@ export function Orcamento() {
 
         <Revela aoRolar atraso={0.08}>
           <form ref={formulario} onSubmit={enviar} noValidate className="grid gap-5 rounded-3xl bg-surface p-6 shadow-lift sm:p-8">
+            {/* Isca para robôs: fica fora da tela e do teclado; pessoa nenhuma preenche. */}
+            <input type="text" name="site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <div className="grid gap-5 sm:grid-cols-2">
               <Field>
                 <label htmlFor="orc-nome" className={ROTULO}>
@@ -147,7 +168,10 @@ export function Orcamento() {
                 <MessageCircle aria-hidden strokeWidth={2} />
                 Enviar pelo WhatsApp
               </Button>
-              <FieldHint>Abre o WhatsApp da KeroSeg com a mensagem pronta. É só tocar em enviar.</FieldHint>
+              <p role="status" className="min-h-5 text-sm font-semibold text-success dark:text-success-mark">
+                {registrado ? "Pedido registrado. A KeroSeg já tem o seu contato." : ""}
+              </p>
+              <FieldHint>Abre o WhatsApp da KeroSeg com a mensagem pronta. Os seus dados servem só para a KeroSeg responder a este pedido.</FieldHint>
             </div>
           </form>
         </Revela>

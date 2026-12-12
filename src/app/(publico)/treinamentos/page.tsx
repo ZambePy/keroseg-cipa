@@ -50,7 +50,7 @@ export default function PaginaTreinamentos() {
             <p className="max-w-[40ch] text-lg text-muted">Diga qual treinamento e para quantas pessoas. A KeroSeg responde com as datas e o valor.</p>
           </Revela>
           <Revela aoRolar atraso={0.08}>
-            <FormularioWhatsapp id="turma" abertura="Olá, KeroSeg! Quero uma turma de treinamento." campos={CAMPOS} />
+            <FormularioWhatsapp id="turma" origem="treinamento" abertura="Olá, KeroSeg! Quero uma turma de treinamento." campos={CAMPOS} />
           </Revela>
         </div>
       </section>

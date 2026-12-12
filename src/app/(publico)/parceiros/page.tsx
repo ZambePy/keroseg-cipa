@@ -51,7 +51,7 @@ export default function PaginaParceiros() {
             <p className="max-w-[40ch] text-lg text-muted">Deixe o contato do escritório. A KeroSeg explica como funciona a comissão e combina os detalhes com você.</p>
           </Revela>
           <Revela aoRolar atraso={0.08}>
-            <FormularioWhatsapp id="parceria" abertura="Olá, KeroSeg! Sou de um escritório de contabilidade e quero ser parceiro." campos={CAMPOS} />
+            <FormularioWhatsapp id="parceria" origem="parceria" abertura="Olá, KeroSeg! Sou de um escritório de contabilidade e quero ser parceiro." campos={CAMPOS} />
           </Revela>
         </div>
       </section>
