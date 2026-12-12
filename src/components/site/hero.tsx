@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FundoHero } from "./fundo-hero";
 import { PainelObrigacoes } from "./painel-obrigacoes";
 import { Revela } from "./movimento";
 
@@ -12,8 +11,7 @@ import { Revela } from "./movimento";
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero" className="relative isolate overflow-hidden">
-      <FundoHero />
+    <section aria-labelledby="hero" className="relative">
       <div className="mx-auto grid min-h-[100svh] w-full max-w-6xl items-center gap-12 px-5 pt-28 pb-16 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-24">
         <div className="grid gap-7">
           <div className="grid gap-4">
