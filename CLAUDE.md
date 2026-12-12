@@ -33,7 +33,7 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 |---|---|
 | `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, galpão interativo com as placas de risco (`galpao.tsx`), serviços, diagnóstico rápido, como funciona, custo de ficar irregular, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
 | `/setores`, `/treinamentos`, `/prazos`, `/glossario`, `/parceiros`, `/conteudo`, `/conteudo/[slug]` | Páginas internas do site (pedido do dono, 12/12). Textos em `src/lib/site/conteudo.ts`; o conteúdo normativo ainda precisa da revisão da KeroSeg |
-| `/cipa` | Apresentação da plataforma, com a cédula funcionando dentro de um celular |
+| `/cipa` | Apresentação da plataforma, com a cédula funcionando dentro de um celular; usa a casca do site (`CascaSite`) |
 | `/entrar` | Login por e-mail (link mágico, simulado) + atalhos de demonstração para RH e KeroSeg |
 | `/v/[token]` | Votação do eleitor: entrada (CPF + nascimento), cédula, confirmação, comprovante; antes do início, depois do fim e link inválido |
 | `/painel`, `/painel/resultado` | RH: andamento (quem votou / quem falta, por setor), resultado só depois do fim |
@@ -52,6 +52,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `src/proxy.ts` protege `/painel` e `/admin` pelo cookie de papel.
 - `src/components/ui/` base no padrão shadcn, customizada; `src/components/shell/` casca do painel (barra lateral, pílulas, blocos do grid); `src/components/votacao/`, `painel/`, `resultado/`, `inicio/`, `marca/`.
 - `src/styles/globals.css` tokens, tema claro/escuro e as utilidades de movimento (`entra`, `liftable`, `pressable`, `desenha`).
+- **Votação, detalhes de marca (pedido do dono, 12/12):** o comprovante é um canhoto branco com o carimbo "VOTOU" (`src/components/votacao/comprovante.tsx`, animação em CSS puro) e a confirmação usa o código de cores da urna: verde confirma, laranja corrige.
 - **Pedidos do site:** os formulários (orçamento, turma, parceria) abrem o WhatsApp e, em paralelo, a server action `registrarPedido` (`src/app/(publico)/acoes.ts`) guarda o pedido e avisa por e-mail (`src/lib/site/pedidos.ts`). Sem Supabase, guarda em `.dados/pedidos.jsonl` (fora do git; não funciona na Vercel). Com Supabase, grava em `pedidos_site` (migration `supabase/migrations/20261212120000_pedidos_site.sql`, **ainda não aplicada**). O e-mail sai pelo Resend só com `RESEND_API_KEY`, `PEDIDOS_EMAIL_DE` e `PEDIDOS_EMAIL_PARA` no `.env.local`.
 - `src/lib/site/` dados e regras do site: `diagnostico.ts` (regra do diagnóstico rápido, com teste), `conteudo.ts`, `contato.ts`, `meta.ts`.
 - `src/components/site/` site institucional: `casca-site.tsx` (casca de todas as páginas), navbar, hero, seções, `fundo-vivo.tsx` e `movimento.tsx` (animações com a biblioteca `motion`, via `LazyMotion`).

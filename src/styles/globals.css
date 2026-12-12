@@ -337,6 +337,22 @@
   }
 }
 
+/* Carimbo "VOTOU" do comprovante (components/votacao/comprovante.tsx): bate uma vez. */
+@keyframes carimbo {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.7);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(1);
+  }
+}
+
 /* Passos da votação: deslize curto + fade, 200 ms. */
 @keyframes passo-entra {
   from {

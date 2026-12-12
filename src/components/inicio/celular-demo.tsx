@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Lock, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw, Undo2 } from "lucide-react";
 import { cn, iniciais, primeiroNome } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/radio-group";
-import { CheckAnimado } from "@/components/check-animado";
 import { OpcaoVoto } from "@/components/opcao-voto";
 import { Logo } from "@/components/marca/logo";
+import { Comprovante } from "@/components/votacao/comprovante";
 
 /*
  * A votação de verdade, dentro de um celular, na página inicial.
@@ -83,13 +83,10 @@ export function CelularDemo({ className }: { className?: string }) {
               ) : null}
 
               {passo === "registrado" ? (
-                <div key="registrado" className="entra grid justify-items-center gap-3 pt-6 text-center">
-                  <CheckAnimado className="size-16 [&_svg]:size-8" />
+                <div key="registrado" className="entra grid justify-items-center gap-3 pt-2 text-center">
                   <p className="font-display text-lg font-bold leading-tight">Pronto, seu voto foi registrado.</p>
-                  <p className="rounded-lg bg-surface-sunken px-3 py-1.5 text-sm font-semibold tracking-wider tabular">CIPA-7F3A9C21</p>
-                  <p className="flex items-center gap-1.5 text-xs text-muted">
-                    <Lock aria-hidden className="size-3.5" strokeWidth={1.75} /> Mostra que você votou, não em quem.
-                  </p>
+                  <Comprovante nome={NOME} codigo="CIPA-7F3A9C21" compacto />
+                  <p className="text-xs text-muted">Mostra que você votou, não em quem.</p>
                 </div>
               ) : null}
             </div>
@@ -104,8 +101,8 @@ export function CelularDemo({ className }: { className?: string }) {
                   <Button variant="confirm" size="lg" block onClick={() => setPasso("registrado")}>
                     Confirmar voto
                   </Button>
-                  <Button variant="ghost" size="sm" block onClick={() => setPasso("cedula")}>
-                    Voltar
+                  <Button variant="ghost" size="sm" block onClick={() => setPasso("cedula")} className="text-warning-text hover:bg-warning-soft">
+                    <Undo2 aria-hidden strokeWidth={2} /> Corrigir
                   </Button>
                 </>
               ) : (

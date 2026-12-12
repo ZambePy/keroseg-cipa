@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Building2, Eye, EyeOff, Mail, Phone, ShieldCheck, Smartphone, Timer, Users } from "lucide-react";
+import { ArrowRight, Building2, Eye, EyeOff, Mail, MessageCircle, Phone, ShieldCheck, Smartphone, Timer, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/marca/logo";
+import { CascaSite } from "@/components/site/casca-site";
+import { linkWhatsapp } from "@/lib/site/contato";
 import { CelularDemo } from "@/components/inicio/celular-demo";
 import { ComoFunciona } from "@/components/inicio/como-funciona";
 import { IntroMarca } from "@/components/inicio/intro-marca";
@@ -77,29 +78,10 @@ function TituloSecao({ id, linha1, linha2, escuro = false }: { id: string; linha
 
 export default function Inicio() {
   return (
-    <div className="min-h-dvh">
-      <a href="#conteudo" className="sr-only z-[60] rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-        Pular para o conteúdo
-      </a>
+    <CascaSite>
       <IntroMarca />
-
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <Link href="/" aria-label="KeroSeg, página inicial" className="inline-flex min-h-11 items-center">
-          <Logo altura={30} prioridade />
-        </Link>
-        <nav aria-label="Topo" className="flex items-center gap-2">
-          <Link href="/v/boa-vista-2026" className="hidden min-h-11 items-center px-3 text-sm font-semibold text-foreground underline-offset-4 hover:underline sm:inline-flex">
-            Votação de exemplo
-          </Link>
-          <Button asChild>
-            <Link href="/entrar">Entrar no painel</Link>
-          </Button>
-        </nav>
-      </header>
-
-      <main id="conteudo">
         {/* 1. Hero: o produto funcionando */}
-        <section aria-labelledby="hero" className="relative -mt-[76px] pt-[76px]">
+        <section aria-labelledby="hero" className="relative pt-[68px]">
           <div className={cn(SECAO, "grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]")}>
             <div className="grid gap-7">
               <p className="entra text-sm font-bold text-success" style={{ "--i": 0 } as React.CSSProperties}>
@@ -222,8 +204,8 @@ export default function Inicio() {
                 <p className="max-w-[50ch] text-lg text-white/85">A KeroSeg cuida de tudo: cadastro, período, link para os funcionários e resultado. Você só acompanha.</p>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild size="lg" className="bg-white text-brand hover:bg-white/90 focus-visible:outline-white">
-                    <a href="mailto:comercial@keroseg.com.br?subject=Eleição da CIPA">
-                      <Mail aria-hidden strokeWidth={2} />
+                    <a href={linkWhatsapp("Olá, KeroSeg! Quero saber da eleição da CIPA pelo celular.")} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle aria-hidden strokeWidth={2} />
                       Falar com a KeroSeg
                     </a>
                   </Button>
@@ -245,12 +227,6 @@ export default function Inicio() {
             </div>
           </div>
         </section>
-      </main>
-
-      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:px-8">
-        <Logo altura={24} />
-        <p>KeroSeg Segurança do Trabalho · Mais que conformidade. Segurança para crescer.</p>
-      </footer>
-    </div>
+    </CascaSite>
   );
 }

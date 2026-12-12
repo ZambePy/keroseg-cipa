@@ -1,17 +1,15 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import { ArrowLeft, ArrowRight, Copy } from "lucide-react";
-import { toast } from "sonner";
+import { useActionState, useEffect, useState } from "react";
+import { ArrowRight, Undo2 } from "lucide-react";
 import type { SessaoVoto } from "@/lib/dados/tipos";
 import { dataHoraCurta } from "@/lib/formatar";
 import { cn, iniciais, primeiroNome } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { RadioGroup } from "@/components/ui/radio-group";
-import { CheckAnimado } from "@/components/check-animado";
 import { OpcaoVoto } from "@/components/opcao-voto";
-import { FaixaDiagonal } from "@/components/marca/faixa-diagonal";
+import { Comprovante } from "./comprovante";
 import type { EstadoVoto } from "@/app/(publico)/v/[token]/actions";
 import { MENSAGEM_ERRO } from "@/lib/mensagens";
 
@@ -104,9 +102,17 @@ export function Cedula({ sessao, fim, acaoVotar, acaoSair }: CedulaProps) {
             <Button type="submit" variant="confirm" size="xl" block carregando={pendente}>
               {pendente ? "Registrando…" : "Confirmar voto"}
             </Button>
-            <Button type="button" variant="ghost" block onClick={() => setPasso("cedula")} disabled={pendente}>
-              <ArrowLeft aria-hidden strokeWidth={2} />
-              Voltar
+            {/* Verde confirma, laranja corrige: o mesmo código de cores da urna que todo eleitor conhece. */}
+            <Button
+              type="button"
+              variant="ghost"
+              block
+              onClick={() => setPasso("cedula")}
+              disabled={pendente}
+              className="text-warning-text hover:bg-warning-soft"
+            >
+              <Undo2 aria-hidden strokeWidth={2} />
+              Corrigir
             </Button>
           </form>
         </section>
@@ -126,32 +132,19 @@ function Passos({ atual }: { atual: 1 | 2 | 3 }) {
 }
 
 function VotoRegistrado({ nome, comprovante, fim }: { nome: string; comprovante: string; fim: string }) {
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(comprovante);
-      toast.success("Comprovante copiado.");
-    } catch {
-      toast.error("Não foi possível copiar. Anote o código.");
-    }
-  }
+  // Um toque curto de vibração junto com o carimbo, nos celulares que têm.
+  useEffect(() => {
+    const id = setTimeout(() => navigator.vibrate?.(35), 560);
+    return () => clearTimeout(id);
+  }, []);
 
   return (
-    <section className="entra relative grid justify-items-center gap-4 overflow-hidden rounded-2xl bg-surface px-6 pt-14 pb-8 text-center shadow-card dark:ring-1 dark:ring-border" aria-live="polite">
-      <FaixaDiagonal className="absolute top-0 left-0" />
-      <CheckAnimado />
+    <section className="entra grid justify-items-center gap-6 pt-2 text-center" aria-live="polite">
       <div className="grid gap-2">
         <h1 className="font-display text-2xl font-bold">Pronto, {primeiroNome(nome)}. Seu voto foi registrado.</h1>
         <p className="text-base text-muted">Guarde o comprovante. Ele mostra que você votou, não em quem.</p>
       </div>
-      <button
-        type="button"
-        onClick={copiar}
-        className="pressable inline-flex items-center gap-3 rounded-lg bg-surface-sunken px-4 py-3 text-lg font-semibold tracking-wider tabular hover:bg-border/60"
-        aria-label={`Comprovante ${comprovante}. Copiar`}
-      >
-        {comprovante}
-        <Copy aria-hidden className="size-4 text-muted" strokeWidth={1.75} />
-      </button>
+      <Comprovante nome={nome} codigo={comprovante} copiavel />
       <p className="max-w-[36ch] text-sm text-muted">O resultado aparece neste mesmo link depois de {dataHoraCurta(fim)}.</p>
     </section>
   );
