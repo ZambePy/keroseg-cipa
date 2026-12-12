@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
-import { FundoMarca } from "@/components/marca/fundo-marca";
 import { SCRIPT_TEMA } from "@/components/tema/script-tema";
 import { inter, montserrat } from "./fontes";
 import "@/styles/globals.css";
@@ -36,8 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
       <body className="min-h-dvh">
-        {/* Aurora da marca atrás de todas as telas (fixa; o conteúdo rola por cima). */}
-        <FundoMarca tom="auto" intensidade="forte" className="fixed -z-10" />
+        {/* Fundo liso (azul-marinho da marca). A aurora ficou só nos painéis e no login:
+            (app)/layout.tsx e (auth)/layout.tsx. O site tem o FundoVivo (motion). */}
         {children}
         <Toaster />
       </body>

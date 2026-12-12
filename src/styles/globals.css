@@ -141,6 +141,9 @@
 
 /* Escala tipográfica do plano: 14 / 16 / 18 / 24 / 32 / 48 */
 @theme {
+  /* Cores do logo, iguais nos dois temas: blocos de cor cheia do site institucional. */
+  --color-kero-azul: #014289;
+  --color-kero-verde: #2e7d1f;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.43;
   --text-base: 1rem;
