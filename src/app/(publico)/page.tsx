@@ -4,6 +4,7 @@ import { ComoFunciona } from "@/components/site/como-funciona";
 import { Diagnostico } from "@/components/site/diagnostico";
 import { Duvidas } from "@/components/site/duvidas";
 import { Empresa } from "@/components/site/empresa";
+import { Galpao } from "@/components/site/galpao";
 import { Hero } from "@/components/site/hero";
 import { Orcamento } from "@/components/site/orcamento";
 import { Pacotes } from "@/components/site/pacotes";
@@ -28,6 +29,7 @@ export default function Inicio() {
   return (
     <CascaSite>
       <Hero />
+      <Galpao />
       <Servicos />
       <Diagnostico />
       <ComoFunciona />

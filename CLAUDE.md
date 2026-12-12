@@ -31,12 +31,13 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 
 | Rota | O que é |
 |---|---|
-| `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, serviços, diagnóstico rápido, como funciona, custo de ficar irregular, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
+| `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, galpão interativo com as placas de risco (`galpao.tsx`), serviços, diagnóstico rápido, como funciona, custo de ficar irregular, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
 | `/setores`, `/treinamentos`, `/prazos`, `/glossario`, `/parceiros`, `/conteudo`, `/conteudo/[slug]` | Páginas internas do site (pedido do dono, 12/12). Textos em `src/lib/site/conteudo.ts`; o conteúdo normativo ainda precisa da revisão da KeroSeg |
 | `/cipa` | Apresentação da plataforma, com a cédula funcionando dentro de um celular |
 | `/entrar` | Login por e-mail (link mágico, simulado) + atalhos de demonstração para RH e KeroSeg |
 | `/v/[token]` | Votação do eleitor: entrada (CPF + nascimento), cédula, confirmação, comprovante; antes do início, depois do fim e link inválido |
 | `/painel`, `/painel/resultado` | RH: andamento (quem votou / quem falta, por setor), resultado só depois do fim |
+| `/admin/pedidos` | KeroSeg: pedidos que chegaram pelos formulários do site (pedido do dono, 12/12) |
 | `/admin`, `/admin/empresas/[id]`, `/admin/eleicoes` | KeroSeg: empresas, período (trava quando abre), link + QR code, candidatos, andamento, resultado |
 | `/design` | Sistema de design (só em desenvolvimento) |
 

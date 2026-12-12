@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { Building2, LayoutGrid, LogOut, Trophy, Vote } from "lucide-react";
+import { Building2, Inbox, LayoutGrid, LogOut, Trophy, Vote } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Papel } from "@/lib/dados/tipos";
 import { Logo } from "@/components/marca/logo";
@@ -28,6 +28,7 @@ const ITENS: Record<Papel, Item[]> = {
   keroseg: [
     { href: "/admin", rotulo: "Empresas", Icone: Building2 },
     { href: "/admin/eleicoes", rotulo: "Eleições", Icone: Vote },
+    { href: "/admin/pedidos", rotulo: "Pedidos", Icone: Inbox },
   ],
 };
 

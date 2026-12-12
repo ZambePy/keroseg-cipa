@@ -1,8 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { appendFile, mkdir } from "node:fs/promises";
+import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { montarEmail, type Pedido, type PedidoGuardado } from "./pedido-formato";
+import { esquemaPedido, montarEmail, type Pedido, type PedidoGuardado } from "./pedido-formato";
 
 /*
  * Guarda os pedidos do site e avisa a KeroSeg por e-mail. Só no servidor.
@@ -60,4 +60,45 @@ export async function registrar(pedido: Pedido): Promise<{ guardado: boolean; av
   const completo: PedidoGuardado = { ...pedido, id: randomUUID(), recebidoEm: new Date().toISOString() };
   const [guardado, avisado] = await Promise.all([guardar(completo), avisar(completo)]);
   return { guardado, avisado };
+}
+
+/** Os pedidos mais recentes primeiro, para a lista da KeroSeg em /admin/pedidos. No máximo 200. */
+export async function listarPedidos(): Promise<PedidoGuardado[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  try {
+    let brutos: unknown[];
+    if (url && chave) {
+      const resposta = await fetch(`${url}/rest/v1/pedidos_site?select=*&order=recebido_em.desc&limit=200`, {
+        headers: { apikey: chave, Authorization: `Bearer ${chave}` },
+        cache: "no-store",
+      });
+      if (!resposta.ok) return [];
+      brutos = ((await resposta.json()) as { recebido_em: string }[]).map((l) => ({ ...l, recebidoEm: l.recebido_em }));
+    } else {
+      const texto = await readFile(ARQUIVO, "utf8").catch(() => "");
+      brutos = texto
+        .split("\n")
+        .filter(Boolean)
+        .map((linha) => {
+          try {
+            return JSON.parse(linha) as unknown;
+          } catch {
+            return null;
+          }
+        });
+    }
+    const pedidos: PedidoGuardado[] = [];
+    for (const bruto of brutos) {
+      const base = esquemaPedido.safeParse(bruto);
+      const extra = bruto as { id?: unknown; recebidoEm?: unknown } | null;
+      if (base.success && typeof extra?.id === "string" && typeof extra.recebidoEm === "string") {
+        pedidos.push({ ...base.data, id: extra.id, recebidoEm: extra.recebidoEm });
+      }
+    }
+    return pedidos.sort((a, b) => Date.parse(b.recebidoEm) - Date.parse(a.recebidoEm)).slice(0, 200);
+  } catch (erro) {
+    console.error("[pedidos] não foi possível ler os pedidos:", erro instanceof Error ? erro.message : erro);
+    return [];
+  }
 }
