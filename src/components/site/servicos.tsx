@@ -79,8 +79,18 @@ export function Servicos() {
           })}
         </div>
 
+        <Revela aoRolar className="mt-6">
+          <p className="text-base text-muted">
+            Não conhece as siglas?{" "}
+            <Link href="/glossario" className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover">
+              Veja o glossário
+            </Link>
+            , com cada uma explicada em uma frase.
+          </p>
+        </Revela>
+
         {/* A plataforma da CIPA: mais um serviço, com página própria. */}
-        <Revela aoRolar atraso={0.1} className="mt-4">
+        <Revela aoRolar atraso={0.1} className="mt-8">
           <CartaoVivo>
             <Link
               href="/cipa"

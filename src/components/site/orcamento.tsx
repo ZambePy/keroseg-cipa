@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldHint } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { linkWhatsapp } from "@/lib/site/contato";
+import { FAIXAS } from "@/lib/site/diagnostico";
+import { EVENTO_DIAGNOSTICO, type DetalheDiagnostico } from "./diagnostico";
 import { Revela } from "./movimento";
 
-const WHATSAPP = "5511925029640";
-const FAIXAS = ["Até 20", "21 a 50", "51 a 100", "101 a 500", "Mais de 500"] as const;
 
 const ROTULO = "text-sm font-semibold text-foreground";
 const CAMPO =
@@ -20,6 +21,21 @@ const CAMPO =
  */
 export function Orcamento() {
   const [erros, setErros] = useState<{ nome?: string; empresa?: string; telefone?: string }>({});
+  const formulario = useRef<HTMLFormElement>(null);
+
+  // O diagnóstico da página preenche o tamanho da empresa e a mensagem.
+  useEffect(() => {
+    const recebe = (e: Event) => {
+      const { funcionarios, mensagem } = (e as CustomEvent<DetalheDiagnostico>).detail;
+      const campos = formulario.current?.elements;
+      const lista = campos?.namedItem("funcionarios");
+      const texto = campos?.namedItem("mensagem");
+      if (lista instanceof HTMLSelectElement) lista.value = funcionarios;
+      if (texto instanceof HTMLTextAreaElement) texto.value = mensagem;
+    };
+    window.addEventListener(EVENTO_DIAGNOSTICO, recebe);
+    return () => window.removeEventListener(EVENTO_DIAGNOSTICO, recebe);
+  }, []);
 
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,7 +60,7 @@ export function Orcamento() {
       `Funcionários: ${valor("funcionarios")}`,
       valor("mensagem") ? `O que preciso: ${valor("mensagem")}` : "",
     ].filter(Boolean);
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener,noreferrer");
+    window.open(linkWhatsapp(linhas.join("\n")), "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -76,7 +92,7 @@ export function Orcamento() {
         </Revela>
 
         <Revela aoRolar atraso={0.08}>
-          <form onSubmit={enviar} noValidate className="grid gap-5 rounded-3xl bg-surface p-6 shadow-lift sm:p-8">
+          <form ref={formulario} onSubmit={enviar} noValidate className="grid gap-5 rounded-3xl bg-surface p-6 shadow-lift sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <Field>
                 <label htmlFor="orc-nome" className={ROTULO}>
@@ -124,7 +140,7 @@ export function Orcamento() {
               <label htmlFor="orc-mensagem" className={ROTULO}>
                 O que você precisa (opcional)
               </label>
-              <textarea id="orc-mensagem" name="mensagem" rows={3} className={`${CAMPO} py-3`} />
+              <textarea id="orc-mensagem" name="mensagem" rows={4} className={`${CAMPO} py-3`} />
             </Field>
             <div className="grid gap-3">
               <Button type="submit" size="xl" variant="confirm" block>

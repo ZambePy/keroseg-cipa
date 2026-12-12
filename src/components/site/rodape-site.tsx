@@ -3,9 +3,15 @@ import { Logo } from "@/components/marca/logo";
 
 const LINKS = [
   { href: "/#servicos", rotulo: "Serviços" },
-  { href: "/#empresa", rotulo: "A KeroSeg" },
+  { href: "/#diagnostico", rotulo: "Diagnóstico rápido" },
+  { href: "/setores", rotulo: "Setores" },
+  { href: "/treinamentos", rotulo: "Treinamentos" },
   { href: "/#pacotes", rotulo: "Pacotes" },
   { href: "/#duvidas", rotulo: "Dúvidas" },
+  { href: "/glossario", rotulo: "Glossário" },
+  { href: "/prazos", rotulo: "Prazos de SST" },
+  { href: "/conteudo", rotulo: "Conteúdo" },
+  { href: "/parceiros", rotulo: "Para contabilidades" },
   { href: "/cipa", rotulo: "Eleição da CIPA" },
   { href: "/entrar", rotulo: "Área do cliente" },
 ] as const;
@@ -15,13 +21,13 @@ const LINK = "inline-flex min-h-11 items-center text-base text-muted underline-o
 export function RodapeSite() {
   return (
     <footer className="border-t border-border bg-surface-sunken">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)]">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)]">
         <div className="grid content-start gap-4">
           <Logo altura={40} />
           <p className="max-w-[30ch] font-display text-lg font-bold text-foreground">Mais que conformidade. Segurança para crescer.</p>
         </div>
         <nav aria-label="Rodapé">
-          <ul className="grid">
+          <ul className="grid grid-cols-2 gap-x-6">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={LINK}>

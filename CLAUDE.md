@@ -31,7 +31,8 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 
 | Rota | O que é |
 |---|---|
-| `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, serviços, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
+| `/` | Site institucional da KeroSeg (pedido do dono, 12/12): hero, serviços, diagnóstico rápido, como funciona, custo de ficar irregular, a KeroSeg, pacotes sem valor, dúvidas e pedido de orçamento pelo WhatsApp |
+| `/setores`, `/treinamentos`, `/prazos`, `/glossario`, `/parceiros`, `/conteudo`, `/conteudo/[slug]` | Páginas internas do site (pedido do dono, 12/12). Textos em `src/lib/site/conteudo.ts`; o conteúdo normativo ainda precisa da revisão da KeroSeg |
 | `/cipa` | Apresentação da plataforma, com a cédula funcionando dentro de um celular |
 | `/entrar` | Login por e-mail (link mágico, simulado) + atalhos de demonstração para RH e KeroSeg |
 | `/v/[token]` | Votação do eleitor: entrada (CPF + nascimento), cédula, confirmação, comprovante; antes do início, depois do fim e link inválido |
@@ -50,8 +51,9 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `src/proxy.ts` protege `/painel` e `/admin` pelo cookie de papel.
 - `src/components/ui/` base no padrão shadcn, customizada; `src/components/shell/` casca do painel (barra lateral, pílulas, blocos do grid); `src/components/votacao/`, `painel/`, `resultado/`, `inicio/`, `marca/`.
 - `src/styles/globals.css` tokens, tema claro/escuro e as utilidades de movimento (`entra`, `liftable`, `pressable`, `desenha`).
-- `src/components/site/` site institucional: navbar, hero, seções, `fundo-vivo.tsx` e `movimento.tsx` (animações com a biblioteca `motion`, via `LazyMotion`).
-- **Fundo:** o tema **escuro é o padrão** (azul-marinho da marca). Por decisão do dono (12/12), **todas as telas têm fundo liso, sem aurora** (votação, site, `/cipa`, painéis e login); o site usa o `FundoVivo` (faixas diagonais da marca em cor cheia, animadas com `motion`). O hero do site tem a `MalhaViva` (malha de pontos em canvas, com onda e resposta ao mouse). O site usa um azul mais calmo que o da plataforma (bloco `.site` no fim de `globals.css`). O componente `FundoMarca` (`src/components/marca/fundo-marca.tsx`) continua no repositório, sem uso. "claro" e "sistema" ficam disponíveis pelo seletor de tema (`localStorage keroseg-tema`).
+- `src/lib/site/` dados e regras do site: `diagnostico.ts` (regra do diagnóstico rápido, com teste), `conteudo.ts`, `contato.ts`, `meta.ts`.
+- `src/components/site/` site institucional: `casca-site.tsx` (casca de todas as páginas), navbar, hero, seções, `fundo-vivo.tsx` e `movimento.tsx` (animações com a biblioteca `motion`, via `LazyMotion`).
+- **Fundo:** o tema **escuro é o padrão** (azul-marinho da marca). Por decisão do dono (12/12), **todas as telas têm fundo liso, sem aurora** (votação, site, `/cipa`, painéis e login); o site usa o `FundoVivo` (faixas diagonais da marca em cor cheia, animadas com `motion`). O hero do site tem o `FundoHero` (grade fina que desliza devagar; efeito mínimo, a pedido do dono). O site usa um azul mais calmo que o da plataforma (bloco `.site` no fim de `globals.css`). O componente `FundoMarca` (`src/components/marca/fundo-marca.tsx`) continua no repositório, sem uso. "claro" e "sistema" ficam disponíveis pelo seletor de tema (`localStorage keroseg-tema`).
 
 ## Regras que não podem quebrar
 

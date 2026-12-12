@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import { CascaSite } from "@/components/site/casca-site";
+import { ComoFunciona } from "@/components/site/como-funciona";
+import { Diagnostico } from "@/components/site/diagnostico";
 import { Duvidas } from "@/components/site/duvidas";
 import { Empresa } from "@/components/site/empresa";
-import { FundoVivo } from "@/components/site/fundo-vivo";
 import { Hero } from "@/components/site/hero";
-import { MovimentoSite } from "@/components/site/movimento";
-import { Navbar } from "@/components/site/navbar";
 import { Orcamento } from "@/components/site/orcamento";
 import { Pacotes } from "@/components/site/pacotes";
-import { RodapeSite } from "@/components/site/rodape-site";
+import { Riscos } from "@/components/site/riscos";
 import { Servicos } from "@/components/site/servicos";
 
 const TITULO = "KeroSeg · Saúde e Segurança do Trabalho para empresas";
@@ -26,23 +26,16 @@ export const metadata: Metadata = {
 /* Site institucional da KeroSeg. A apresentação da plataforma da CIPA fica em /cipa. */
 export default function Inicio() {
   return (
-    <MovimentoSite>
-      <div className="site isolate min-h-dvh bg-background text-foreground">
-      <a href="#conteudo" className="sr-only z-[60] rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-        Pular para o conteúdo
-      </a>
-      <FundoVivo />
-      <Navbar />
-      <main id="conteudo">
-        <Hero />
-        <Servicos />
-        <Empresa />
-        <Pacotes />
-        <Duvidas />
-        <Orcamento />
-      </main>
-      <RodapeSite />
-      </div>
-    </MovimentoSite>
+    <CascaSite>
+      <Hero />
+      <Servicos />
+      <Diagnostico />
+      <ComoFunciona />
+      <Riscos />
+      <Empresa />
+      <Pacotes />
+      <Duvidas />
+      <Orcamento />
+    </CascaSite>
   );
 }

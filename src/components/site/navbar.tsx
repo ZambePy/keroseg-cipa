@@ -11,10 +11,18 @@ import { SAIDA_SUAVE } from "./movimento";
 
 const LINKS = [
   { href: "/#servicos", rotulo: "Serviços" },
-  { href: "/#empresa", rotulo: "A KeroSeg" },
-  { href: "/#pacotes", rotulo: "Pacotes" },
-  { href: "/#duvidas", rotulo: "Dúvidas" },
+  { href: "/setores", rotulo: "Setores" },
+  { href: "/treinamentos", rotulo: "Treinamentos" },
+  { href: "/conteudo", rotulo: "Conteúdo" },
+  { href: "/parceiros", rotulo: "Parceiros" },
   { href: "/cipa", rotulo: "Eleição da CIPA" },
+] as const;
+
+/* Só no menu do celular, que tem espaço: o que no computador fica no rodapé. */
+const LINKS_MENU = [
+  ...LINKS,
+  { href: "/glossario", rotulo: "Glossário" },
+  { href: "/prazos", rotulo: "Prazos" },
 ] as const;
 
 /*
@@ -58,7 +66,7 @@ export function Navbar() {
             <Logo altura={36} prioridade />
           </Link>
 
-          <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
@@ -103,7 +111,7 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
           >
-            {LINKS.map((l, i) => (
+            {LINKS_MENU.map((l, i) => (
               <m.div
                 key={l.href}
                 initial={{ opacity: 0, transform: "translateY(10px)" }}
@@ -113,7 +121,7 @@ export function Navbar() {
                 <Link
                   href={l.href}
                   onClick={() => setAberto(false)}
-                  className="flex min-h-14 items-center border-b border-border font-display text-2xl font-bold text-foreground"
+                  className="flex min-h-13 items-center border-b border-border font-display text-xl font-bold text-foreground"
                 >
                   {l.rotulo}
                 </Link>
