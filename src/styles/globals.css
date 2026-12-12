@@ -337,6 +337,20 @@
   }
 }
 
+/* Régua de participação do painel (components/painel/quorum.tsx): os tracinhos acendem em sequência, uma vez. */
+@keyframes regua-acende {
+  from {
+    opacity: 0.15;
+    transform: scaleY(0.55);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .regua-traco {
+    animation: regua-acende 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 28ms + 180ms);
+  }
+}
+
 /* Carimbo "VOTOU" do comprovante (components/votacao/comprovante.tsx): bate uma vez. */
 @keyframes carimbo {
   0% {

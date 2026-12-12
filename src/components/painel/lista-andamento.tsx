@@ -19,10 +19,20 @@ import { Pilulas } from "@/components/shell/pilulas";
  */
 type Filtro = "faltam" | "votaram" | "todos";
 
-export function ListaAndamento({ linhas, setores }: { linhas: LinhaAndamento[]; setores: string[] }) {
+export interface ListaAndamentoProps {
+  linhas: LinhaAndamento[];
+  setores: string[];
+  /** Setor escolhido de fora (o bloco "Por setor" do painel). Sem isso, a lista guarda o próprio filtro. */
+  setor?: string;
+  onSetor?: (setor: string) => void;
+}
+
+export function ListaAndamento({ linhas, setores, setor: setorDeFora, onSetor }: ListaAndamentoProps) {
   const [filtro, setFiltro] = useState<Filtro>("faltam");
   const [busca, setBusca] = useState("");
-  const [setor, setSetor] = useState("");
+  const [setorProprio, setSetorProprio] = useState("");
+  const setor = setorDeFora ?? setorProprio;
+  const setSetor = onSetor ?? setSetorProprio;
   const buscaAdiada = useDeferredValue(busca.trim().toLocaleLowerCase("pt-BR"));
 
   const faltam = linhas.filter((l) => !l.votouEm);
@@ -96,7 +106,7 @@ export function ListaAndamento({ linhas, setores }: { linhas: LinhaAndamento[]; 
                 <th scope="col" className="pb-2 font-medium">Nome</th>
                 <th scope="col" className="pb-2 font-medium">Setor</th>
                 <th scope="col" className="pb-2 font-medium">Função</th>
-                <th scope="col" className="pb-2 text-right font-medium">Situação</th>
+                {filtro !== "faltam" ? <th scope="col" className="pb-2 text-right font-medium">Situação</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -110,9 +120,11 @@ export function ListaAndamento({ linhas, setores }: { linhas: LinhaAndamento[]; 
                   </td>
                   <td className="py-3 pr-3 text-muted">{l.setor}</td>
                   <td className="py-3 pr-3 text-muted">{l.funcao}</td>
-                  <td className="py-3 text-right">
-                    <Situacao votouEm={l.votouEm} />
-                  </td>
+                  {filtro !== "faltam" ? (
+                    <td className="py-3 text-right">
+                      <Situacao votouEm={l.votouEm} />
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -123,13 +135,18 @@ export function ListaAndamento({ linhas, setores }: { linhas: LinhaAndamento[]; 
             {visiveis.map((l) => (
               <li key={l.funcionarioId} className="flex items-center gap-3 rounded-xl bg-surface-sunken p-3">
                 <Avatar nome={l.nome} votou={Boolean(l.votouEm)} />
-                <div className="grid min-w-0 flex-1 leading-tight">
-                  <span className="truncate font-semibold">{l.nome}</span>
-                  <span className="truncate text-sm text-muted">
+                <div className="grid min-w-0 flex-1 gap-0.5 leading-tight">
+                  <span className="font-semibold text-pretty">{l.nome}</span>
+                  <span className="text-sm text-muted">
                     {l.setor} · {l.funcao}
                   </span>
+                  {/* Em "Faltam votar" a situação é a mesma em todas as linhas: não repete. */}
+                  {filtro !== "faltam" ? (
+                    <span className="mt-1">
+                      <Situacao votouEm={l.votouEm} />
+                    </span>
+                  ) : null}
                 </div>
-                <Situacao votouEm={l.votouEm} />
               </li>
             ))}
           </ul>

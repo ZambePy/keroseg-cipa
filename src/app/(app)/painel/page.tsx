@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { ShieldAlert } from "lucide-react";
 import { andamento, buscarEmpresa, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados";
 import { dataHoraCurta } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
-import { Bloco, NumeroGrande, Rotulo } from "@/components/shell/bloco";
+import { Bloco } from "@/components/shell/bloco";
 import { CabecalhoPainel } from "@/components/shell/cabecalho-painel";
-import { PainelParticipacao } from "@/components/painel-participacao";
 import { AtualizarAutomatico } from "@/components/painel/atualizar-automatico";
 import { CartaoPeriodo } from "@/components/painel/cartao-periodo";
 import { Grade, SPAN } from "@/components/painel/grade";
-import { ListaAndamento } from "@/components/painel/lista-andamento";
-import { PorSetor } from "@/components/painel/por-setor";
+import { AndamentoInterativo } from "@/components/painel/andamento-interativo";
+import { Quorum } from "@/components/painel/quorum";
 import { TabelaResultado } from "@/components/resultado/tabela-resultado";
 import { EstadoErro } from "@/components/estados";
 
@@ -34,7 +32,6 @@ export default async function PaginaPainel() {
   const estado = periodo(eleicao);
   const dados = (await andamento(eleicao.id))!;
   const res = estado === "encerrada" ? await resultado(eleicao.id) : undefined;
-  const faltam = dados.total - dados.votaram;
 
   return (
     <div className="grid gap-6">
@@ -54,24 +51,9 @@ export default async function PaginaPainel() {
       ) : null}
 
       <Grade>
+        <Quorum votaram={dados.votaram} total={dados.total} estado={estado} bloqueiosHoje={dados.bloqueiosHoje} className={SPAN.doisTercos} />
         <CartaoPeriodo eleicao={eleicao} estado={estado} className={SPAN.terco} />
-        <PainelParticipacao votaram={dados.votaram} total={dados.total} className={SPAN.terco} />
-        <Bloco className={SPAN.terco}>
-          <Rotulo className="text-muted opacity-100">Faltam votar</Rotulo>
-          <NumeroGrande className="mt-1">{faltam}</NumeroGrande>
-          <p className="mt-2 text-sm text-muted">de {dados.total} funcionários</p>
-          <div className="mt-auto flex items-center gap-2 pt-4 text-sm text-muted">
-            <ShieldAlert aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
-            {dados.bloqueiosHoje === 0 ? "Nenhum bloqueio por tentativas hoje" : `${dados.bloqueiosHoje} ${dados.bloqueiosHoje === 1 ? "bloqueio" : "bloqueios"} por tentativas hoje`}
-          </div>
-        </Bloco>
-
-        <Bloco titulo="Por setor" className={SPAN.terco}>
-          <PorSetor setores={dados.porSetor} />
-        </Bloco>
-        <Bloco titulo="Funcionários" className={SPAN.doisTercos}>
-          <ListaAndamento linhas={dados.linhas} setores={dados.porSetor.map((s) => s.setor)} />
-        </Bloco>
+        <AndamentoInterativo linhas={dados.linhas} porSetor={dados.porSetor} />
       </Grade>
     </div>
   );

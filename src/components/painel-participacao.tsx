@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  */
 
 /** Conta do valor atual até o alvo. Os setState rodam só dentro do requestAnimationFrame. */
-function useContagem(alvo: number, duracaoMs = 600): number {
+export function useContagem(alvo: number, duracaoMs = 600): number {
   const [valor, setValor] = useState(0);
   const atual = useRef(0);
 
