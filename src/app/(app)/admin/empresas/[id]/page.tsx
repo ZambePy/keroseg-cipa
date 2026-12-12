@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Users } from "lucide-react";
-import { andamento, buscarEmpresa, candidatosDaEleicao, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados/mock";
+import { andamento, buscarEmpresa, candidatosDaEleicao, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados";
 import { paraInputLocal } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { iniciais } from "@/lib/utils";
@@ -21,7 +21,7 @@ import { salvarPeriodo } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/admin/empresas/[id]">): Promise<Metadata> {
   const { id } = await params;
-  return { title: buscarEmpresa(id)?.razaoSocial ?? "Empresa" };
+  return { title: (await buscarEmpresa(id))?.razaoSocial ?? "Empresa" };
 }
 
 /** Página da empresa na KeroSeg: período, link + QR, participação, andamento e resultado. */
@@ -30,14 +30,14 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
   if (!sessao || sessao.papel !== "keroseg") redirect("/entrar");
 
   const { id } = await params;
-  const empresa = buscarEmpresa(id);
-  const eleicao = empresa ? eleicaoDaEmpresa(empresa.id) : undefined;
+  const empresa = await buscarEmpresa(id);
+  const eleicao = empresa ? await eleicaoDaEmpresa(empresa.id) : undefined;
   if (!empresa || !eleicao) notFound();
 
   const estado = periodo(eleicao);
-  const dados = andamento(eleicao.id)!;
-  const candidatos = candidatosDaEleicao(eleicao.id);
-  const res = estado === "encerrada" ? resultado(eleicao.id) : undefined;
+  const dados = (await andamento(eleicao.id))!;
+  const candidatos = await candidatosDaEleicao(eleicao.id);
+  const res = estado === "encerrada" ? await resultado(eleicao.id) : undefined;
   const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const url = `${base}/v/${eleicao.token}`;
 

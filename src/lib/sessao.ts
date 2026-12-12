@@ -1,6 +1,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
+import { uuidDe } from "@/lib/dados/ids";
+import { usaBanco } from "@/lib/dados/modo";
 import type { Papel } from "@/lib/dados/tipos";
 
 /*
@@ -28,7 +30,10 @@ const DEMO: Record<Papel, SessaoPainel> = {
 export async function lerSessaoPainel(): Promise<SessaoPainel | null> {
   const jar = await cookies();
   const papel = jar.get(COOKIE_PAPEL)?.value;
-  return papel === "keroseg" || papel === "rh" ? DEMO[papel] : null;
+  if (papel !== "keroseg" && papel !== "rh") return null;
+  const sessao = DEMO[papel];
+  // No banco, a empresa de demonstração tem o UUID gerado pelo seed. Some na Fase 3, com o login real.
+  return usaBanco() && sessao.empresaId ? { ...sessao, empresaId: uuidDe(sessao.empresaId) } : sessao;
 }
 
 export async function entrarDemo(papel: Papel): Promise<void> {

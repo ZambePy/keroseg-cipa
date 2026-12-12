@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { definirPeriodo, eleicaoDaEmpresa, periodo } from "@/lib/dados/mock";
+import { definirPeriodo, eleicaoDaEmpresa, periodo } from "@/lib/dados";
 import { deInputLocal } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { esquemaPeriodo } from "@/lib/validacao";
@@ -16,7 +16,7 @@ export async function salvarPeriodo(empresaId: string, _anterior: EstadoPeriodo,
   const sessao = await lerSessaoPainel();
   if (!sessao || sessao.papel !== "keroseg") return { erros: { geral: "Sem permissão." } };
 
-  const el = eleicaoDaEmpresa(empresaId);
+  const el = await eleicaoDaEmpresa(empresaId);
   if (!el) return { erros: { geral: "Eleição não encontrada." } };
   if (periodo(el) !== "agendada") return { erros: { geral: "A votação já começou: o período não pode mais mudar." } };
 
@@ -25,7 +25,7 @@ export async function salvarPeriodo(empresaId: string, _anterior: EstadoPeriodo,
     const campos = parse.error.flatten().fieldErrors;
     return { erros: { inicio: campos.inicio?.[0], fim: campos.fim?.[0] } };
   }
-  const r = definirPeriodo(el.id, deInputLocal(parse.data.inicio), deInputLocal(parse.data.fim));
+  const r = await definirPeriodo(el.id, deInputLocal(parse.data.inicio), deInputLocal(parse.data.fim));
   if (!r.ok) return { erros: { geral: r.erro } };
   revalidatePath(`/admin/empresas/${empresaId}`);
   revalidatePath("/admin");

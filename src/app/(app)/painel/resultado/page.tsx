@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Lock } from "lucide-react";
-import { buscarEmpresa, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados/mock";
+import { buscarEmpresa, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados";
 import { dataHoraLonga, relativo } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { Bloco } from "@/components/shell/bloco";
@@ -15,10 +15,10 @@ export const metadata: Metadata = { title: "Resultado" };
 export default async function PaginaResultadoRh() {
   const sessao = await lerSessaoPainel();
   if (!sessao || sessao.papel !== "rh" || !sessao.empresaId) redirect("/entrar");
-  const empresa = buscarEmpresa(sessao.empresaId)!;
-  const eleicao = eleicaoDaEmpresa(empresa.id)!;
+  const empresa = (await buscarEmpresa(sessao.empresaId))!;
+  const eleicao = (await eleicaoDaEmpresa(empresa.id))!;
   const estado = periodo(eleicao);
-  const res = estado === "encerrada" ? resultado(eleicao.id) : undefined;
+  const res = estado === "encerrada" ? await resultado(eleicao.id) : undefined;
 
   return (
     <div className="grid gap-6">

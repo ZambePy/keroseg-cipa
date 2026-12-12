@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ShieldAlert } from "lucide-react";
-import { andamento, buscarEmpresa, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados/mock";
+import { andamento, buscarEmpresa, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados";
 import { dataHoraCurta } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { Bloco, NumeroGrande, Rotulo } from "@/components/shell/bloco";
@@ -25,15 +25,15 @@ export default async function PaginaPainel() {
   const sessao = await lerSessaoPainel();
   if (!sessao || sessao.papel !== "rh" || !sessao.empresaId) redirect("/entrar");
 
-  const empresa = buscarEmpresa(sessao.empresaId);
-  const eleicao = empresa ? eleicaoDaEmpresa(empresa.id) : undefined;
+  const empresa = await buscarEmpresa(sessao.empresaId);
+  const eleicao = empresa ? await eleicaoDaEmpresa(empresa.id) : undefined;
   if (!empresa || !eleicao) {
     return <EstadoErro titulo="Nenhuma eleição cadastrada." descricao="A KeroSeg ainda não configurou a eleição da sua empresa." />;
   }
 
   const estado = periodo(eleicao);
-  const dados = andamento(eleicao.id)!;
-  const res = estado === "encerrada" ? resultado(eleicao.id) : undefined;
+  const dados = (await andamento(eleicao.id))!;
+  const res = estado === "encerrada" ? await resultado(eleicao.id) : undefined;
   const faltam = dados.total - dados.votaram;
 
   return (

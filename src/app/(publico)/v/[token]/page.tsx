@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buscarEmpresa, eleicaoPorToken, eleitoresDeTeste, periodo, resultado, sessaoValida } from "@/lib/dados/mock";
+import { buscarEmpresa, eleicaoPorToken, eleitoresDeTeste, periodo, resultado, sessaoValida } from "@/lib/dados";
 import { MODO_DEMO } from "@/lib/demo";
 import { lerSessaoVoto } from "@/lib/sessao";
 import { CabecalhoEleicao } from "@/components/votacao/cabecalho-eleicao";
@@ -15,21 +15,21 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps<"/v/[token]">): Promise<Metadata> {
   const { token } = await params;
-  const el = eleicaoPorToken(token);
-  const empresa = el ? buscarEmpresa(el.empresaId) : undefined;
+  const el = await eleicaoPorToken(token);
+  const empresa = el ? await buscarEmpresa(el.empresaId) : undefined;
   return { title: empresa ? `Eleição da CIPA · ${empresa.razaoSocial}` : "Eleição da CIPA" };
 }
 
 export default async function PaginaVotacao({ params }: PageProps<"/v/[token]">) {
   const { token } = await params;
-  const el = eleicaoPorToken(token);
-  const empresa = el ? buscarEmpresa(el.empresaId) : undefined;
+  const el = await eleicaoPorToken(token);
+  const empresa = el ? await buscarEmpresa(el.empresaId) : undefined;
 
   if (!el || !empresa) return <LinkInvalido />;
 
   const estado = periodo(el);
   const sessaoId = await lerSessaoVoto(token);
-  const sessao = sessaoId ? sessaoValida(sessaoId) : undefined;
+  const sessao = sessaoId ? await sessaoValida(sessaoId) : undefined;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -39,13 +39,13 @@ export default async function PaginaVotacao({ params }: PageProps<"/v/[token]">)
         <div className="mt-6 flex-1">
           {estado === "agendada" ? <VotacaoAgendada inicio={el.inicio} fim={el.fim} /> : null}
 
-          {estado === "encerrada" ? <ResultadoPublico fim={el.fim} resultado={resultado(el.id)} /> : null}
+          {estado === "encerrada" ? <ResultadoPublico fim={el.fim} resultado={await resultado(el.id)} /> : null}
 
           {estado === "aberta" && !sessao ? (
             <EntradaEleitor
               acao={entrarParaVotar.bind(null, token)}
               fim={el.fim}
-              eleitoresDeTeste={MODO_DEMO ? eleitoresDeTeste(token) : []}
+              eleitoresDeTeste={MODO_DEMO ? await eleitoresDeTeste(token) : []}
             />
           ) : null}
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { andamento, eleicaoDaEmpresa, listarEmpresas, periodo } from "@/lib/dados/mock";
+import { andamento, eleicaoDaEmpresa, listarEmpresas, periodo } from "@/lib/dados";
 import { dataHoraCurta } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { cn, iniciais } from "@/lib/utils";
@@ -18,11 +18,13 @@ export default async function PaginaAdmin() {
   const sessao = await lerSessaoPainel();
   if (!sessao || sessao.papel !== "keroseg") redirect("/entrar");
 
-  const empresas = listarEmpresas().map((e) => {
-    const el = eleicaoDaEmpresa(e.id);
-    const a = el ? andamento(el.id) : undefined;
-    return { empresa: e, eleicao: el, estado: el ? periodo(el) : null, andamento: a };
-  });
+  const empresas = await Promise.all(
+    (await listarEmpresas()).map(async (e) => {
+      const el = await eleicaoDaEmpresa(e.id);
+      const a = el ? await andamento(el.id) : undefined;
+      return { empresa: e, eleicao: el, estado: el ? periodo(el) : null, andamento: a };
+    }),
+  );
   const abertas = empresas.filter((e) => e.estado === "aberta").length;
   const agendadas = empresas.filter((e) => e.estado === "agendada").length;
 

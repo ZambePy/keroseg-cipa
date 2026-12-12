@@ -88,10 +88,22 @@ export const FUNCIONARIOS: Funcionario[] = [
   ...funcionarios(P3, "e3", 40),
 ];
 
+/** Período de cada eleição em relação a hoje: [dias, hora]. O seed do banco usa o mesmo. */
+export const PERIODOS: Record<string, { inicio: [number, string]; fim: [number, string] }> = {
+  el1: { inicio: [0, "07:00"], fim: [1, "18:00"] },
+  el2: { inicio: [3, "08:00"], fim: [4, "17:00"] },
+  el3: { inicio: [-6, "07:00"], fim: [-4, "18:00"] },
+};
+
+function periodoDe(id: string): { inicio: string; fim: string } {
+  const p = PERIODOS[id]!;
+  return { inicio: dia(...p.inicio), fim: dia(...p.fim) };
+}
+
 export const ELEICOES: Eleicao[] = [
-  { id: "el1", empresaId: "e1", token: "boa-vista-2026", inicio: dia(0, "07:00"), fim: dia(1, "18:00"), titulares: 2 },
-  { id: "el2", empresaId: "e2", token: "rio-claro-2026", inicio: dia(3, "08:00"), fim: dia(4, "17:00"), titulares: 1 },
-  { id: "el3", empresaId: "e3", token: "vale-verde-2026", inicio: dia(-6, "07:00"), fim: dia(-4, "18:00"), titulares: 1 },
+  { id: "el1", empresaId: "e1", token: "boa-vista-2026", ...periodoDe("el1"), titulares: 2 },
+  { id: "el2", empresaId: "e2", token: "rio-claro-2026", ...periodoDe("el2"), titulares: 1 },
+  { id: "el3", empresaId: "e3", token: "vale-verde-2026", ...periodoDe("el3"), titulares: 1 },
 ];
 
 export const CANDIDATOS: Candidato[] = [

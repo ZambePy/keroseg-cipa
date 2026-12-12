@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { andamento, eleicaoDaEmpresa, listarEmpresas, periodo } from "@/lib/dados/mock";
+import { andamento, eleicaoDaEmpresa, listarEmpresas, periodo } from "@/lib/dados";
 import { dataHoraLonga } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { Bloco } from "@/components/shell/bloco";
@@ -15,11 +15,14 @@ export default async function PaginaEleicoes() {
   const sessao = await lerSessaoPainel();
   if (!sessao || sessao.papel !== "keroseg") redirect("/entrar");
 
-  const linhas = listarEmpresas()
-    .map((e) => ({ empresa: e, eleicao: eleicaoDaEmpresa(e.id) }))
-    .filter((x): x is { empresa: (typeof x)["empresa"]; eleicao: NonNullable<(typeof x)["eleicao"]> } => Boolean(x.eleicao))
-    .map((x) => ({ ...x, estado: periodo(x.eleicao), andamento: andamento(x.eleicao.id)! }))
-    .sort((a, b) => Date.parse(a.eleicao.inicio) - Date.parse(b.eleicao.inicio));
+  const comEleicao = await Promise.all((await listarEmpresas()).map(async (e) => ({ empresa: e, eleicao: await eleicaoDaEmpresa(e.id) })));
+  const linhas = (
+    await Promise.all(
+      comEleicao
+        .filter((x): x is { empresa: (typeof x)["empresa"]; eleicao: NonNullable<(typeof x)["eleicao"]> } => Boolean(x.eleicao))
+        .map(async (x) => ({ ...x, estado: periodo(x.eleicao), andamento: (await andamento(x.eleicao.id))! })),
+    )
+  ).sort((a, b) => Date.parse(a.eleicao.inicio) - Date.parse(b.eleicao.inicio));
 
   return (
     <div className="grid gap-6">

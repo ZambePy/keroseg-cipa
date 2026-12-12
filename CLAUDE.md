@@ -21,6 +21,7 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 | `docs/empresa.md` | Quem é a KeroSeg, serviços, contato, tom de voz |
 | `docs/identidade-visual.md` | Logos, cores (com hex), fontes, padrões visuais da empresa |
 | `docs/prompt-sistema-real.md` | Plano do sistema real: stack, banco, segurança do voto, design, fases |
+| `docs/banco.md` | Banco da Fase 1: o que existe, como testar, como subir o Supabase local e o que falta verificar |
 | `assets/marca/apresentacao-keroseg.pdf` | Apresentação institucional: a melhor referência do estilo visual |
 | `assets/marca/keroseg-logo-*.jpg` | Logotipos horizontal, vertical e circular (JPEG, fundo claro) |
 | `assets/referencias/` | Print da grade do Instagram @keroseg |
@@ -47,7 +48,8 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 
 ### Onde cada coisa está
 
-- `src/lib/dados/` tipos, seed e o repositório de demonstração (a Fase 1 troca por Supabase mantendo as mesmas funções: `iniciarVotacao`, `registrarVoto`, `andamento`, `resultado`).
+- `src/lib/dados/` tipos, seed e os dois repositórios. As telas importam só de `@/lib/dados` (`index.ts`), que usa o banco (`supabase.ts`) quando `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `CPF_HMAC_SECRET` existem, e a demonstração (`mock.ts`) quando não. Todas as funções são assíncronas.
+- `supabase/` migrations e `seed.sql` (gerado por `npm run db:seed-sql`). **Nada foi aplicado em Supabase nenhum.** As regras do banco são testadas com Postgres embutido (`tests/unit/banco.test.ts`, `repositorio-banco.test.ts`). Detalhes em `docs/banco.md`.
 - `src/lib/sessao.ts` cookies: papel da demonstração (some na Fase 3) e sessão do eleitor (httpOnly, escopo `/v/[token]`).
 - `src/proxy.ts` protege `/painel` e `/admin` pelo cookie de papel.
 - `src/components/ui/` base no padrão shadcn, customizada; `src/components/shell/` casca do painel (barra lateral, pílulas, blocos do grid); `src/components/votacao/`, `painel/`, `resultado/`, `inicio/`, `marca/`.
@@ -84,7 +86,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 
 Construir a versão real (Next.js + Supabase + Vercel) seguindo **`docs/prompt-sistema-real.md`**, uma fase por vez, parando no fim de cada fase para revisão. Esse documento tem a stack, o banco com RLS e as funções do voto, a direção de design, as fases e as decisões a confirmar com o dono do projeto.
 
-A Fase 0 entregou as telas inteiras com dados de demonstração (ver "Estado atual"), a pedido do dono. A **Fase 1** cria o banco no Supabase local e troca `src/lib/dados/mock.ts` por consultas reais, sem mudar as telas. Hospedagem decidida pelo dono (12/12): domínio no **Registro.br**, site na **Vercel**, banco no **Supabase** e e-mail de aviso pelo **Resend**; o domínio e a caixa de e-mail da empresa ainda não existem. Decisões já tomadas pelo dono: resultado **público pelo link**; participação mínima da NR-5 **mostrada pelo sistema e decidida pela KeroSeg**; banco de desenvolvimento no **Supabase local** (Docker).
+A Fase 0 entregou as telas inteiras com dados de demonstração (ver "Estado atual"), a pedido do dono. A **Fase 1** (banco) está escrita e testada, mas ainda não rodou num Supabase de verdade: este computador não tem Docker (ver `docs/banco.md`). Sem as chaves no ambiente, o app segue com os dados de demonstração. Hospedagem decidida pelo dono (12/12): domínio no **Registro.br**, site na **Vercel**, banco no **Supabase** e e-mail de aviso pelo **Resend**; o domínio e a caixa de e-mail da empresa ainda não existem. Decisões já tomadas pelo dono: resultado **público pelo link**; participação mínima da NR-5 **mostrada pelo sistema e decidida pela KeroSeg**; banco de desenvolvimento no **Supabase local** (Docker).
 
 Referência visual aprovada pelo dono: grid "bento" com cartões brancos sem borda e cantos de 20 px, barra lateral azul-marinho arredondada com o item ativo encaixado, abas em pílula, um bloco escuro e um bloco azul por tela, número grande com rótulo pequeno, tudo entrando com uma sequência curta ao carregar.
 
