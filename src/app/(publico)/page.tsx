@@ -27,6 +27,7 @@ export const metadata: Metadata = {
 export default function Inicio() {
   return (
     <MovimentoSite>
+      <div className="site isolate min-h-dvh bg-background text-foreground">
       <a href="#conteudo" className="sr-only z-[60] rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Pular para o conteúdo
       </a>
@@ -41,6 +42,7 @@ export default function Inicio() {
         <Orcamento />
       </main>
       <RodapeSite />
+      </div>
     </MovimentoSite>
   );
 }

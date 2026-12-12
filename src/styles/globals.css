@@ -142,7 +142,7 @@
 /* Escala tipográfica do plano: 14 / 16 / 18 / 24 / 32 / 48 */
 @theme {
   /* Cores do logo, iguais nos dois temas: blocos de cor cheia do site institucional. */
-  --color-kero-azul: #163d73; /* azul da marca (#014289) amaciado para blocos grandes: pedido do dono, 12/12 */
+  --color-kero-azul: #1d4370; /* azul da marca (#014289) amaciado para blocos grandes: pedido do dono, 12/12 */
   --color-kero-verde: #2e7d1f;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.43;
@@ -358,4 +358,18 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Site institucional (/): azul mais calmo que o da plataforma, menos saturado
+   (pedido do dono, 12/12). Vale só dentro de .site, no tema escuro. */
+[data-theme="dark"] .site {
+  --background: #0b1828;
+  --surface: #14273f;
+  --surface-sunken: #0f1f34;
+  --border: #263c58;
+  --brand: #18304f;
+  --primary: #8fb4dd;
+  --primary-foreground: #0b1828;
+  --primary-hover: #a6c4e6;
+  --primary-soft: #1b3350;
 }
