@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/parceiros", rotulo: "Para contabilidades" },
   { href: "/cipa", rotulo: "Eleição da CIPA" },
   { href: "/entrar", rotulo: "Área do cliente" },
+  { href: "/privacidade", rotulo: "Privacidade" },
 ] as const;
 
 const LINK = "inline-flex min-h-11 items-center text-base text-muted underline-offset-4 hover:text-foreground hover:underline";

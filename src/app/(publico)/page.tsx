@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   title: { absolute: TITULO },
   description: DESCRICAO,
   robots: robotsSite(),
-  openGraph: { title: TITULO, description: DESCRICAO, type: "website", locale: "pt_BR", siteName: "KeroSeg" },
-  twitter: { card: "summary", title: TITULO, description: DESCRICAO },
+  openGraph: { title: TITULO, description: DESCRICAO, type: "website", locale: "pt_BR", siteName: "KeroSeg", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"], title: TITULO, description: DESCRICAO },
 };
 
 /* Site institucional da KeroSeg. A apresentação da plataforma da CIPA fica em /cipa. */

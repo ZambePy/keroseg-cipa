@@ -17,7 +17,7 @@ export function metaSite(titulo: string, descricao: string): Metadata {
     title: { absolute: completo },
     description: descricao,
     robots: robotsSite(),
-    openGraph: { title: completo, description: descricao, type: "website", locale: "pt_BR", siteName: "KeroSeg" },
-    twitter: { card: "summary", title: completo, description: descricao },
+    openGraph: { title: completo, description: descricao, type: "website", locale: "pt_BR", siteName: "KeroSeg", images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", images: ["/opengraph-image"], title: completo, description: descricao },
   };
 }

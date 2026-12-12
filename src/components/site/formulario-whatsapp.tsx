@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -114,7 +115,11 @@ export function FormularioWhatsapp({
         <p role="status" className="min-h-5 text-sm font-semibold text-success dark:text-success-mark">
           {registrado ? "Pedido registrado. A KeroSeg já tem o seu contato." : ""}
         </p>
-        <FieldHint>Abre o WhatsApp da KeroSeg com a mensagem pronta. Os seus dados servem só para a KeroSeg responder a este pedido.</FieldHint>
+        <FieldHint>Abre o WhatsApp da KeroSeg com a mensagem pronta. Os seus dados servem só para a KeroSeg responder a este pedido.{" "}
+          <Link href="/privacidade" className="underline underline-offset-4 hover:text-foreground">
+            Privacidade
+          </Link>
+        </FieldHint>
       </div>
     </form>
   );

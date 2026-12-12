@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "@/components/ui/sonner";
+import { baseUrl } from "@/lib/site/base-url";
 import { cn } from "@/lib/utils";
 import { SCRIPT_TEMA } from "@/components/tema/script-tema";
 import { inter, montserrat } from "./fontes";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl()),
   title: {
     default: "Eleição da CIPA · KeroSeg",
     template: "%s · KeroSeg",

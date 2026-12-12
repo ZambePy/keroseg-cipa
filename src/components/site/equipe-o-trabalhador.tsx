@@ -84,6 +84,20 @@ function Trabalhador({ vestido }: { vestido: Set<EpiId> }) {
             <path d="M120 60v16" stroke="#0b1f3f" strokeWidth="2.5" />
           </Peca>
         ) : null}
+        {tem("auricular") ? (
+          <Peca key="auricular">
+            <path d="M88 68a32 32 0 0 1 64 0" stroke="#3b4658" strokeWidth="5" fill="none" />
+            <rect x="80" y="58" width="14" height="26" rx="7" fill="#e5484d" />
+            <rect x="146" y="58" width="14" height="26" rx="7" fill="#e5484d" />
+          </Peca>
+        ) : null}
+        {tem("respirador") ? (
+          <Peca key="respirador">
+            <path d="M104 78h32l-4 20h-24z" fill="#d9dee6" stroke="#0b1f3f" strokeWidth="2" />
+            <circle cx="102" cy="90" r="7" fill="#8b95a5" />
+            <circle cx="138" cy="90" r="7" fill="#8b95a5" />
+          </Peca>
+        ) : null}
         {tem("mascara") ? (
           <Peca key="mascara">
             <rect x="88" y="42" width="64" height="66" rx="16" fill="#3b4658" />
@@ -148,7 +162,7 @@ export function EquipeOTrabalhador() {
         <Revela aoRolar atraso={0.06} className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* Palco */}
           <div className="relative flex flex-col overflow-hidden rounded-3xl bg-brand p-5 text-brand-foreground sm:p-7">
-            <div role="tablist" aria-label="Serviço" className="flex flex-wrap gap-2">
+            <div role="tablist" aria-label="Serviço" className="-mx-5 flex gap-1 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
               {SERVICOS_EPI.map((s) => {
                 const ativo = s.id === servicoId;
                 return (
@@ -158,7 +172,7 @@ export function EquipeOTrabalhador() {
                     role="tab"
                     aria-selected={ativo}
                     onClick={() => trocarServico(s.id)}
-                    className={cn("pressable relative h-10 rounded-full px-4 text-sm font-semibold transition-colors duration-150", ativo ? "text-[#0b1f3f]" : "text-brand-foreground/80 hover:text-brand-foreground")}
+                    className={cn("pressable relative h-10 shrink-0 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150", ativo ? "text-[#0b1f3f]" : "text-brand-foreground/80 hover:text-brand-foreground")}
                   >
                     {ativo ? <m.span layoutId="servico-ativo" aria-hidden className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", duration: 0.4, bounce: 0.15 }} /> : null}
                     <span className="relative">{s.nome}</span>
