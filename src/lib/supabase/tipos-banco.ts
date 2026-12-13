@@ -164,6 +164,7 @@ export type Database = {
       funcionarios: {
         Row: {
           admissao: string
+          ativo: boolean
           cpf_final: string
           cpf_hash: string
           empresa_id: string
@@ -176,6 +177,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           admissao: string
+          ativo?: boolean
           cpf_final: string
           cpf_hash: string
           empresa_id: string
@@ -187,6 +189,7 @@ export type Database = {
         }
         Update: {
           admissao?: string
+          ativo?: boolean
           cpf_final?: string
           cpf_hash?: string
           empresa_id?: string
