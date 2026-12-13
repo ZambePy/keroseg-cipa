@@ -179,6 +179,24 @@ describe("banco da eleição", { timeout: 60_000 }, () => {
     expect(el.rows[0]!.e).toBe(true);
   });
 
+  it("o número de suplentes é o do cadastro, e trava quando a votação começa", async () => {
+    const db = await novoBanco();
+    const papeis = async () => {
+      const r = await como(db, "service_role", null, () => chamar(db, `public.resultado_por_token('vale-verde-2026')`));
+      return (r.linhas as Array<{ apelido: string; papel: string | null }>).map((l) => [l.apelido, l.papel]);
+    };
+    const definir = (n: number) =>
+      db.exec(`set session_replication_role = replica; update public.eleicoes set suplentes = ${n} where id = '${uuidDe("el3")}'; set session_replication_role = origin;`);
+
+    await definir(0);
+    expect(await papeis()).toEqual([["Zé Roberto", "titular"], ["Débora", null], ["Ivan", null]]);
+    await definir(2);
+    expect(await papeis()).toEqual([["Zé Roberto", "titular"], ["Débora", "suplente"], ["Ivan", "suplente"]]);
+
+    // Sem desligar a trava, a eleição que já começou não aceita mudar os suplentes.
+    await expect(db.exec(`update public.eleicoes set suplentes = 1 where id = '${uuidDe("el3")}'`)).rejects.toThrow(/já começou/);
+  });
+
   it("empate é decidido por tempo de serviço: quem entrou antes fica na frente", async () => {
     const db = await novoBanco();
     // Débora (admitida em 2022) empata com Zé Roberto (2006) em 3 votos.

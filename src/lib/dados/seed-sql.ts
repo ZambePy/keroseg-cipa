@@ -35,10 +35,10 @@ export function gerarSeedSql(segredo: string = SEGREDO_CPF_DEV): string {
       return `  (${id(f.id)}, ${id(f.empresaId)}, ${txt(f.nome)}, ${txt(hashCpf(cpf, segredo))}, ${txt(f.cpfFinal)}, ${txt(f.nascimento)}, ${txt(f.setor)}, ${txt(f.funcao)}, ${txt(f.admissao)})`;
     }).join(",\n") + ";",
     "",
-    "insert into public.eleicoes (id, empresa_id, token, inicio, fim, titulares) values",
+    "insert into public.eleicoes (id, empresa_id, token, inicio, fim, titulares, suplentes) values",
     ELEICOES.map((e) => {
       const p = PERIODOS[e.id]!;
-      return `  (${id(e.id)}, ${id(e.empresaId)}, ${txt(e.token)}, ${quando(p.inicio)}, ${quando(p.fim)}, ${e.titulares})`;
+      return `  (${id(e.id)}, ${id(e.empresaId)}, ${txt(e.token)}, ${quando(p.inicio)}, ${quando(p.fim)}, ${e.titulares}, ${e.suplentes ?? e.titulares})`;
     }).join(",\n") + ";",
     "",
     "insert into public.candidatos (id, eleicao_id, funcionario_id, apelido) values",

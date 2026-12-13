@@ -213,7 +213,7 @@ export function resultado(eleicaoId: string): Resultado | undefined {
     nome: l.nome,
     setor: l.setor,
     votos: l.votos,
-    papel: i < el.titulares ? ("titular" as const) : i < el.titulares * 2 ? ("suplente" as const) : null,
+    papel: i < el.titulares ? ("titular" as const) : i < el.titulares + (el.suplentes ?? el.titulares) ? ("suplente" as const) : null,
     desempatePorTempo: arr.some((o, j) => j !== i && o.votos === l.votos),
   }));
   return {
