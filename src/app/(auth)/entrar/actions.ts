@@ -41,9 +41,11 @@ export async function pedirLinkMagico(voltar: string | null, _anterior: EstadoLo
     email: parse.data.email,
     options: { shouldCreateUser: false, emailRedirectTo: destino.toString() },
   });
-  if (error?.status === 429) return { erro: "Muitos pedidos seguidos. Espere um minuto e tente de novo." };
-  if (error && error.status && error.status >= 500) return { erro: "Não foi possível enviar o e-mail agora. Tente de novo em instantes." };
-  return { enviado: parse.data.email };
+  // E-mail sem conta: o Supabase recusa, e a tela responde igual, para não revelar quem tem acesso.
+  if (!error || error.code === "otp_disabled" || error.code === "user_not_found") return { enviado: parse.data.email };
+  if (error.status === 429) return { erro: "Muitos pedidos seguidos. Espere alguns minutos e tente de novo." };
+  console.error("[login] o Supabase não enviou o link:", error.status ?? "sem resposta", error.code ?? "", error.message);
+  return { erro: `Não foi possível enviar o e-mail agora (${error.code ?? error.status ?? "sem resposta do servidor"}). Tente de novo em instantes.` };
 }
 
 export async function entrarComoDemo(papel: Papel, voltar: string | null): Promise<void> {

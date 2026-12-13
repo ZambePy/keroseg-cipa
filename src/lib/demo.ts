@@ -1,6 +1,8 @@
+import { usaBanco } from "@/lib/dados/modo";
+
 /**
  * Modo demonstração: os dados vêm do repositório em memória e as telas mostram
- * atalhos ("entrar como RH", eleitores de teste). Desliga sozinho na Fase 1,
- * quando NEXT_PUBLIC_SUPABASE_URL estiver definida.
+ * atalhos ("entrar como RH", eleitores de teste). Só desliga quando o banco está
+ * ligado de verdade (as três variáveis do Supabase), a mesma regra de `usaBanco()`.
  */
-export const MODO_DEMO = !process.env.NEXT_PUBLIC_SUPABASE_URL;
+export const MODO_DEMO = !usaBanco();
