@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { cpfComDigitos, mascararCpf } from "../../src/lib/documentos";
+import { bancoLigado } from "./apoio-banco";
 
 /*
  * Fluxo do eleitor contra os dados de demonstração. Cada teste entra com um
@@ -7,6 +8,9 @@ import { cpfComDigitos, mascararCpf } from "../../src/lib/documentos";
  * Quem já votou no seed: e1f1, e1f3, e1f4, e1f6, e1f10, e1f13.
  */
 const LINK = "/v/boa-vista-2026";
+
+// Com o banco ligado, as empresas de demonstração não existem: quem cobre a eleição é o banco.spec.ts.
+test.skip(() => bancoLigado, "O app está ligado ao banco; estes testes são da demonstração.");
 
 async function entrar(page: Page, cpf: string, nascimento: string) {
   await page.goto(LINK);
@@ -31,7 +35,7 @@ async function eleitorLivre(page: Page): Promise<{ cpf: string; nascimento: stri
 test.describe("votação do eleitor", () => {
   test("vota uma vez, recebe comprovante e não consegue votar de novo", async ({ page }) => {
     const livre = await eleitorLivre(page);
-    // Os votos ficam em memória: depois de 8 execuções sem reiniciar `pnpm dev`, ninguém sobra.
+    // Os votos ficam em memória: depois de 8 execuções sem reiniciar `npm run dev`, ninguém sobra.
     test.skip(livre === null, "Todos os funcionários de teste já votaram; reinicie o servidor.");
     const { cpf, nascimento } = livre!;
     await entrar(page, cpf, nascimento);

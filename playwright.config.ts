@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 /*
  * Testes de ponta a ponta. A Fase 2 traz o fluxo completo da votação;
  * por enquanto só a fumaça da página /design.
- * Primeira vez no computador: `pnpm exec playwright install chromium`.
+ * Primeira vez no computador: `npx playwright install chromium`.
  */
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -21,7 +21,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
   ],
   webServer: {
-    command: "pnpm dev",
+    command: "npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

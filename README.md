@@ -4,59 +4,68 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 
 ## Situação atual
 
-O sistema real (Next.js + Supabase + Vercel) está sendo construído por fases, seguindo [`docs/prompt-sistema-real.md`](docs/prompt-sistema-real.md).
+O sistema real (Next.js + Supabase + Vercel) segue [`docs/prompt-sistema-real.md`](docs/prompt-sistema-real.md). O estado de hoje, as decisões e o que falta estão em [`docs/handoff_2026-12-13_producao.md`](docs/handoff_2026-12-13_producao.md).
 
-| Fase | O que é | Status |
-|---|---|---|
-| 0. Preparação | App Next.js, tokens da marca, tema claro/escuro, componentes e **todas as telas com dados de demonstração** | Pronta para revisão |
-| 1. Banco | Migrations, RLS, funções do voto, seed, testes das regras | A fazer |
-| 2. Votação | `/v/[token]`: fluxo completo do eleitor | A fazer |
-| 3. Painel do RH | Andamento, busca, filtro, resultado depois do prazo | A fazer |
-| 4. Painel KeroSeg | Empresas, período, link + QR code, cadastro mínimo | A fazer |
-| 5. Acabamento | Revisão de design, acessibilidade, `docs/seguranca.md` | A fazer |
-| 6. Publicação | Supabase de produção, Vercel, domínio | A fazer |
+| Parte | Status |
+|---|---|
+| Site institucional da KeroSeg | Pronto; textos de norma esperam a revisão da KeroSeg |
+| Banco da eleição (Supabase, RLS, funções do voto) | Aplicado e testado |
+| Login por link no e-mail | Funcionando com o banco ligado |
+| Cadastros da KeroSeg (empresa, funcionários por planilha, eleição, candidatos, logo) | Funcionando com o banco ligado |
+| Votação pelo celular e resultado depois do fim | Funcionando com o banco ligado |
+| Painel do RH e perfil | Funcionando com o banco ligado |
+| Treinamentos | Só demonstração, sem banco |
+| Domínio, e-mail da empresa e publicação definitiva | A fazer |
 
-O protótipo validado continua em `prototipo/index.html` como referência de fluxos e textos (abra direto no navegador).
+O app tem dois modos. **Com as chaves do Supabase no `.env.local`**, usa o banco. **Sem elas**, roda com dados de demonstração em memória, que é como a prévia na Vercel está hoje.
 
 ## Rodar no computador
 
-Precisa de **Node.js 22 ou mais novo** e **pnpm**.
+Precisa de **Node.js 22 ou mais novo** (que já inclui o **npm**).
 
 ```powershell
-# uma vez: ativar o pnpm que vem com o Node
-corepack enable
-
 # instalar as dependências
-pnpm install
+npm install
 
-# criar o arquivo de variáveis (preencher na Fase 1)
+# criar o arquivo de variáveis (sem as chaves, o app roda na demonstração)
 Copy-Item .env.example .env.local
 
 # subir o app em http://localhost:3000
-pnpm dev
+npm run dev
 ```
 
-Páginas (com dados de demonstração, sem banco):
+### Com o banco ligado
 
-- `/` apresentação da plataforma, com a cédula funcionando num celular.
-- `/entrar` login; na demonstração há atalhos "RH da empresa" e "KeroSeg".
+Preencha as chaves do Supabase no `.env.local` (tabela abaixo) e use os scripts de teste:
+
+```powershell
+node scripts/dados-de-teste.mjs criar            # empresa fictícia, 15 funcionários, eleição aberta, um RH
+node scripts/acesso.mjs seu-email@exemplo.com    # link de acesso de uso único para a KeroSeg, sem e-mail
+node scripts/acesso.mjs rh-teste@keroseg.example # link para o RH da empresa de teste
+node scripts/dados-de-teste.mjs apagar           # tira os dados de teste
+```
+
+O primeiro comando grava `TESTE-LOCAL.md` (fora do git) com o link de votação, os CPFs e as datas de nascimento. `--minutos 4` cria uma eleição que fecha logo, para ver o resultado.
+
+### Sem o banco (demonstração)
+
+- `/entrar` tem os atalhos "RH da empresa" e "KeroSeg".
 - `/v/boa-vista-2026` votação aberta · `/v/rio-claro-2026` agendada · `/v/vale-verde-2026` encerrada.
-- `/painel` RH · `/admin` KeroSeg.
-- `/design` sistema de design (só em desenvolvimento).
+- Os votos ficam na memória do servidor e voltam ao início a cada `npm run dev`.
 
-Os votos de demonstração ficam na memória do servidor e voltam ao início a cada `pnpm dev`.
+Nos dois modos: `/` site da KeroSeg · `/cipa` apresentação da plataforma · `/painel` RH · `/admin` KeroSeg · `/design` sistema de design (só em desenvolvimento).
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
-| `pnpm dev` | App em modo desenvolvimento |
-| `pnpm build` | Build de produção |
-| `pnpm lint` | ESLint |
-| `pnpm typecheck` | Gera os tipos das rotas e roda o TypeScript |
-| `pnpm test` | Testes unitários (Vitest) |
-| `pnpm test:e2e` | Testes de ponta a ponta (Playwright). Na primeira vez: `pnpm exec playwright install chromium` |
-| `pnpm check` | Lint + typecheck + testes unitários |
+| `npm run dev` | App em modo desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Gera os tipos das rotas e roda o TypeScript |
+| `npm test` | Testes unitários (Vitest) |
+| `npm run test:e2e` | Testes de ponta a ponta (Playwright), com o app rodando. Com o banco ligado roda `banco.spec.ts` (cria e apaga as próprias empresas); sem ele, os da demonstração. Na primeira vez: `npx playwright install chromium` |
+| `npm run check` | Lint + typecheck + testes unitários |
 
 ## Variáveis de ambiente
 
@@ -74,18 +83,20 @@ Ficam em `.env.local` (nunca vai para o git). Modelo em [`.env.example`](.env.ex
 
 ```
 src/
-  app/(publico)/       página inicial e votação /v/[token]
+  app/(publico)/       site da KeroSeg, /cipa e votação /v/[token]
   app/(auth)/entrar/   login
   app/(app)/           painel do RH e admin da KeroSeg (casca com barra lateral)
   app/design/          sistema de design (só dev)
   components/ui/       componentes base (padrão shadcn/ui, customizados para a marca)
   components/shell/    barra lateral, cabeçalho, pílulas, blocos do grid
   components/votacao/  fluxo do eleitor · painel/ andamento, período, link + QR · inicio/ página inicial
-  lib/dados/           tipos, seed e repositório de demonstração (vira Supabase na Fase 1)
+  lib/dados/           tipos e os dois repositórios: Supabase (com as chaves) e demonstração (sem elas)
+  lib/cadastro/        regras dos cadastros: empresa, planilha de funcionários, imagens
   lib/                 CPF/CNPJ, datas, formatação, sessão, validação (Zod)
   proxy.ts             protege /painel e /admin
   styles/globals.css   tokens da marca, tema claro/escuro e utilidades de movimento
-supabase/migrations/   SQL versionado (Fase 1)
+supabase/migrations/   SQL versionado do banco
+scripts/               dados de teste e acesso sem e-mail (só na máquina do desenvolvedor)
 tests/unit/            Vitest
 tests/e2e/             Playwright
 public/marca/          logos (recortes e versões com fundo transparente)
@@ -98,6 +109,9 @@ prototipo/             protótipo validado (referência até a Fase 5)
 
 - [`CLAUDE.md`](CLAUDE.md): regras que não podem quebrar e fluxo de trabalho.
 - [`docs/prompt-sistema-real.md`](docs/prompt-sistema-real.md): plano do sistema real.
+- [`docs/handoff_2026-12-13_producao.md`](docs/handoff_2026-12-13_producao.md): estado atual, decisões, o que falta e a lista da primeira eleição real.
+- [`docs/banco.md`](docs/banco.md): o banco, as chaves e como testar.
+- [`docs/prompt-teste-desktop.md`](docs/prompt-teste-desktop.md): roteiro de teste de ponta a ponta com gravação de vídeo.
 - [`docs/requisitos.md`](docs/requisitos.md): o que o cliente pediu, regras da NR-5 e modelo de dados.
 - [`docs/empresa.md`](docs/empresa.md): quem é a KeroSeg, serviços e tom de voz.
 - [`docs/identidade-visual.md`](docs/identidade-visual.md): logotipos, cores, fontes e padrões visuais.
