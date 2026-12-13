@@ -143,13 +143,13 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
           ) : null}
           <ul className="grid gap-2 sm:grid-cols-2">
             {candidatos.map((c) => (
-              <li key={c.id} className="flex items-center gap-3 rounded-xl bg-surface-sunken p-3">
+              <li key={c.id} className="flex items-start gap-3 rounded-xl bg-surface-sunken p-3">
                 <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-brand font-display text-xs font-bold text-brand-foreground">
                   {iniciais(c.funcionario.nome)}
                 </span>
-                <span className="grid min-w-0 leading-tight">
-                  <span className="truncate font-semibold">{c.apelido}</span>
-                  <span className="truncate text-sm text-muted">
+                <span className="grid min-w-0 gap-0.5 leading-tight">
+                  <span className="font-semibold break-words">{c.apelido}</span>
+                  <span className="text-sm text-muted break-words">
                     {c.funcionario.nome} · {c.funcionario.setor}
                   </span>
                 </span>

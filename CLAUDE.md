@@ -79,6 +79,9 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - O bucket vem da migration `20261213130000_imagens.sql`, aplicada no `kerosegg` em 13/12.
 - A logo do cliente fica sobre um quadrado branco (`MarcaEmpresa`); a regra de "sem plaquinha branca" é da marca KeroSeg.
 
+- **Sessão do eleitor no aparelho (13/12):** a cédula só abre para quem acabou de entrar naquela tela (`src/components/votacao/porta-sessao.tsx`). Reabrir o link ou recarregar com uma sessão ainda válida pede CPF e nascimento de novo, para ninguém votar no lugar de quem largou o celular na cédula.
+- A logo da empresa é guardada na proporção dela (não num quadrado) e aparece com altura fixa.
+
 ### Teste local (13/12)
 
 - `node scripts/dados-de-teste.mjs criar|apagar` cria ou apaga uma empresa fictícia com 15 funcionários, eleição aberta e um RH de teste; grava `TESTE-LOCAL.md` (fora do git). `--minutos N` cria uma eleição que fecha logo, para ver o resultado.

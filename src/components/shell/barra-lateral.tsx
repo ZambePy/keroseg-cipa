@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { Building2, CircleHelp, GraduationCap, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, UserRound, Users, Vote } from "lucide-react";
+import { Building2, ChevronLeft, ChevronRight, CircleHelp, GraduationCap, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, UserRound, Users, Vote } from "lucide-react";
 import { m } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { Papel } from "@/lib/dados/tipos";
@@ -13,7 +14,8 @@ import { Logo } from "@/components/marca/logo";
 /*
  * Barra lateral do painel: coluna azul-marinho arredondada, solta da borda, com ícone e
  * rótulo. O item ativo é uma aba da cor do fundo que encosta no conteúdo e desliza de um
- * item para o outro (motion, layoutId). No celular vira uma barra no rodapé, que rola para o lado.
+ * item para o outro (motion, layoutId). No celular vira uma barra no rodapé, que rola para o lado:
+ * setas nas pontas mostram que há mais seções, e a seção aberta é trazida para a vista.
  */
 
 interface Item {
@@ -54,6 +56,37 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
   const caminho = usePathname();
   const { titulo, itens } = ITENS[papel];
 
+  // No celular a lista rola para o lado. "antes" e "depois" dizem se há seção escondida em cada ponta.
+  const lista = useRef<HTMLUListElement>(null);
+  const [escondido, setEscondido] = useState({ antes: false, depois: false });
+  useEffect(() => {
+    const ul = lista.current;
+    if (!ul) return;
+    const medir = () => {
+      const antes = ul.scrollLeft > 4;
+      const depois = ul.scrollLeft + ul.clientWidth < ul.scrollWidth - 4;
+      setEscondido((atual) => (atual.antes === antes && atual.depois === depois ? atual : { antes, depois }));
+    };
+    const observador = new ResizeObserver(medir);
+    observador.observe(ul);
+    ul.addEventListener("scroll", medir, { passive: true });
+    return () => {
+      observador.disconnect();
+      ul.removeEventListener("scroll", medir);
+    };
+  }, []);
+  // A seção aberta nunca fica escondida fora da barra.
+  useEffect(() => {
+    const ul = lista.current;
+    const ativo = ul?.querySelector<HTMLElement>("[aria-current=page]");
+    if (!ul || !ativo || ul.scrollWidth <= ul.clientWidth) return;
+    const caixa = ul.getBoundingClientRect();
+    const item = ativo.getBoundingClientRect();
+    ul.scrollTo({ left: ul.scrollLeft + item.left - caixa.left - (caixa.width - item.width) / 2 });
+  }, [caminho]);
+  const rolar = (sentido: 1 | -1) => lista.current?.scrollBy({ left: sentido * 180, behavior: "smooth" });
+  const seta = "pressable grid h-12 w-6 shrink-0 place-items-center rounded-lg text-white/80 hover:text-white lg:hidden";
+
   return (
     <nav
       aria-label="Principal"
@@ -68,7 +101,12 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
       </Link>
       <p className="mx-6 mb-2 hidden text-xs font-semibold text-white/55 lg:block">{titulo}</p>
 
-      <ul className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-none lg:flex-col lg:items-stretch lg:gap-1 lg:overflow-visible lg:pl-3">
+      {escondido.antes ? (
+        <button type="button" onClick={() => rolar(-1)} aria-label="Ver as seções anteriores" className={seta}>
+          <ChevronLeft aria-hidden strokeWidth={2} className="size-5" />
+        </button>
+      ) : null}
+      <ul ref={lista} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-none lg:flex-col lg:items-stretch lg:gap-1 lg:overflow-visible lg:pl-3">
         {itens.map(({ href, rotulo, Icone }) => {
           const ativo = caminho === href || (href !== "/painel" && href !== "/admin" && caminho.startsWith(href));
           return (
@@ -97,6 +135,11 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
           );
         })}
       </ul>
+      {escondido.depois ? (
+        <button type="button" onClick={() => rolar(1)} aria-label="Ver mais seções" className={seta}>
+          <ChevronRight aria-hidden strokeWidth={2} className="size-5" />
+        </button>
+      ) : null}
 
       <div className="flex shrink-0 items-center lg:mt-auto lg:flex-col lg:items-stretch lg:gap-1 lg:px-3">
         {papel === "rh" ? (

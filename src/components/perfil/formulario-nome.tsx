@@ -19,11 +19,11 @@ export function FormularioNome({ acao, nome, email }: { acao: (anterior: EstadoN
         <Input key={valor} id="perfil-nome" name="nome" defaultValue={valor} autoComplete="name" aria-invalid={estado.erro ? true : undefined} aria-describedby="perfil-nome-erro" className="h-11" />
         <FieldError id="perfil-nome-erro">{estado.erro}</FieldError>
       </Field>
-      <Field>
-        <Label htmlFor="perfil-email">E-mail</Label>
-        <Input id="perfil-email" value={email} readOnly aria-describedby="perfil-email-dica" className="h-11 text-muted" />
-        <p id="perfil-email-dica" className="text-sm text-muted">É por ele que você entra. Para trocar, fale com a KeroSeg.</p>
-      </Field>
+      <dl className="grid gap-0.5">
+        <dt className="text-sm font-semibold">E-mail</dt>
+        <dd id="perfil-email" className="text-base break-all">{email}</dd>
+        <dd className="text-sm text-muted">É por ele que você entra. Para trocar, fale com a KeroSeg.</dd>
+      </dl>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={pendente}>
           {pendente ? "Salvando…" : "Salvar nome"}
