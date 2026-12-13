@@ -15,7 +15,7 @@ export { uuidDe };
 
 const txt = (v: string) => `'${v.replace(/'/g, "''")}'`;
 const id = (v: string) => `'${uuidDe(v)}'`;
-const quando = ([dias, hora]: [number, string]) => `((current_date + ${dias}) + time '${hora}') at time zone 'America/Sao_Paulo'`;
+const quando = ([dias, hora]: [number, string]) => `(((now() at time zone 'America/Sao_Paulo')::date + ${dias}) + time '${hora}') at time zone 'America/Sao_Paulo'`;
 
 export function gerarSeedSql(segredo: string = SEGREDO_CPF_DEV): string {
   const linhas: string[] = [

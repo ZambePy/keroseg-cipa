@@ -39,9 +39,9 @@ insert into public.funcionarios (id, empresa_id, nome, cpf_hash, cpf_final, nasc
   ('9deaa6f4-a854-48f2-8cfe-0ca149d2cda8', 'd0f30f57-c9a9-4f16-8282-598cca634fda', 'Ivan Pereira Nascimento', '8e50ea39a577a999cea7e225d3d7e0c7f403e7ae651b6e1d2057dabfba17b74a', '***.133-99', '1989-09-14', 'Obra', 'Armador', '2013-04-08');
 
 insert into public.eleicoes (id, empresa_id, token, inicio, fim, titulares) values
-  ('bc352cd6-c3bf-44d2-8c3a-72573c660a6b', '62e61e9f-8fcb-41e2-89ba-87e9ef2da849', 'boa-vista-2026', ((current_date + 0) + time '07:00') at time zone 'America/Sao_Paulo', ((current_date + 1) + time '18:00') at time zone 'America/Sao_Paulo', 2),
-  ('baf3fa11-041b-4049-8124-d1693f8bc40e', 'bccc613f-3ffd-4baf-8c33-2d70d1cbb818', 'rio-claro-2026', ((current_date + 3) + time '08:00') at time zone 'America/Sao_Paulo', ((current_date + 4) + time '17:00') at time zone 'America/Sao_Paulo', 1),
-  ('f554dd43-a59b-4f2d-8803-860d258ebab1', 'd0f30f57-c9a9-4f16-8282-598cca634fda', 'vale-verde-2026', ((current_date + -6) + time '07:00') at time zone 'America/Sao_Paulo', ((current_date + -4) + time '18:00') at time zone 'America/Sao_Paulo', 1);
+  ('bc352cd6-c3bf-44d2-8c3a-72573c660a6b', '62e61e9f-8fcb-41e2-89ba-87e9ef2da849', 'boa-vista-2026', (((now() at time zone 'America/Sao_Paulo')::date + 0) + time '07:00') at time zone 'America/Sao_Paulo', (((now() at time zone 'America/Sao_Paulo')::date + 1) + time '18:00') at time zone 'America/Sao_Paulo', 2),
+  ('baf3fa11-041b-4049-8124-d1693f8bc40e', 'bccc613f-3ffd-4baf-8c33-2d70d1cbb818', 'rio-claro-2026', (((now() at time zone 'America/Sao_Paulo')::date + 3) + time '08:00') at time zone 'America/Sao_Paulo', (((now() at time zone 'America/Sao_Paulo')::date + 4) + time '17:00') at time zone 'America/Sao_Paulo', 1),
+  ('f554dd43-a59b-4f2d-8803-860d258ebab1', 'd0f30f57-c9a9-4f16-8282-598cca634fda', 'vale-verde-2026', (((now() at time zone 'America/Sao_Paulo')::date + -6) + time '07:00') at time zone 'America/Sao_Paulo', (((now() at time zone 'America/Sao_Paulo')::date + -4) + time '18:00') at time zone 'America/Sao_Paulo', 1);
 
 insert into public.candidatos (id, eleicao_id, funcionario_id, apelido) values
   ('9380072c-a71a-46fe-8f04-52fa504c5bfd', 'bc352cd6-c3bf-44d2-8c3a-72573c660a6b', '550b2339-d661-4a85-82dc-0772d5e7b741', 'Cacheta'),
