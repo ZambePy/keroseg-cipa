@@ -3,6 +3,7 @@ import { buscarEmpresa, eleicaoPorToken, eleitoresDeTeste, periodo, resultado, s
 import { MODO_DEMO } from "@/lib/demo";
 import { lerSessaoVoto } from "@/lib/sessao";
 import { CabecalhoEleicao } from "@/components/votacao/cabecalho-eleicao";
+import { PortaSessao } from "@/components/votacao/porta-sessao";
 import { Cedula } from "@/components/votacao/cedula";
 import { EntradaEleitor } from "@/components/votacao/entrada-eleitor";
 import { LinkInvalido } from "@/components/votacao/link-invalido";
@@ -44,13 +45,16 @@ export default async function PaginaVotacao({ params }: PageProps<"/v/[token]">)
           {estado === "aberta" && !sessao ? (
             <EntradaEleitor
               acao={entrarParaVotar.bind(null, token)}
+              token={token}
               fim={el.fim}
               eleitoresDeTeste={MODO_DEMO ? await eleitoresDeTeste(token) : []}
             />
           ) : null}
 
           {estado === "aberta" && sessao ? (
-            <Cedula sessao={sessao} fim={el.fim} acaoVotar={confirmarVoto.bind(null, token)} acaoSair={sairDaVotacao.bind(null, token)} />
+            <PortaSessao token={token} acaoSair={sairDaVotacao.bind(null, token)}>
+              <Cedula sessao={sessao} fim={el.fim} acaoVotar={confirmarVoto.bind(null, token)} acaoSair={sairDaVotacao.bind(null, token)} />
+            </PortaSessao>
           ) : null}
         </div>
 

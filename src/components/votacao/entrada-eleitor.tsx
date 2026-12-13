@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
@@ -11,6 +11,7 @@ import { dataCurta, dataHoraCurta } from "@/lib/formatar";
 import { mascararCpf } from "@/lib/documentos";
 import type { EstadoEntrada } from "@/app/(publico)/v/[token]/actions";
 import { MENSAGEM_ERRO } from "@/lib/mensagens";
+import { marcarEntrada } from "./porta-sessao";
 
 /*
  * Passo 1: CPF + data de nascimento. Erro genérico quando não confere
@@ -18,15 +19,22 @@ import { MENSAGEM_ERRO } from "@/lib/mensagens";
  */
 export interface EntradaEleitorProps {
   acao: (anterior: EstadoEntrada, dados: FormData) => Promise<EstadoEntrada>;
+  /** Link da eleição: marca que foi nesta tela que a pessoa entrou (ver PortaSessao). */
+  token: string;
   fim: string;
   eleitoresDeTeste: Array<{ nome: string; cpf: string; nascimento: string }>;
 }
 
-export function EntradaEleitor({ acao, fim, eleitoresDeTeste }: EntradaEleitorProps) {
+export function EntradaEleitor({ acao, token, fim, eleitoresDeTeste }: EntradaEleitorProps) {
   const [estado, enviar, pendente] = useActionState(acao, {});
   const erros = estado.erros ?? {};
   const geral = erros.geral ? MENSAGEM_ERRO[erros.geral] : undefined;
   const jaVotou = erros.geral === "ja_votou";
+
+  // O servidor recusou a entrada: esta tela não libera cédula nenhuma.
+  useEffect(() => {
+    if (estado.erros) marcarEntrada(token, false);
+  }, [estado, token]);
 
   return (
     <div className="entra grid gap-5">
@@ -40,7 +48,7 @@ export function EntradaEleitor({ acao, fim, eleitoresDeTeste }: EntradaEleitorPr
           Cada pessoa vota uma vez só. O resultado aparece aqui depois de {dataHoraCurta(fim)}.
         </Alert>
       ) : (
-        <form action={enviar} noValidate className="grid gap-5 rounded-2xl bg-surface p-5 shadow-card dark:ring-1 dark:ring-border">
+        <form action={enviar} onSubmit={() => marcarEntrada(token, true)} noValidate className="grid gap-5 rounded-2xl bg-surface p-5 shadow-card dark:ring-1 dark:ring-border">
           <Field>
             <Label htmlFor="cpf">CPF</Label>
             <CampoMascarado id="cpf" name="cpf" mascara="cpf" autoFocus aria-invalid={erros.cpf ? true : undefined} aria-describedby="cpf-erro" />
