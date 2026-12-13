@@ -337,6 +337,11 @@
   }
 }
 
+@page certificado {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
 /* Cartaz da votação (painel > Divulgação): na impressão sai só ele, em folha clara. */
 @media print {
   html,
@@ -347,8 +352,21 @@
     visibility: hidden;
   }
   .cartaz,
-  .cartaz * {
+  .cartaz *,
+  .certificado,
+  .certificado * {
     visibility: visible;
+  }
+  /* Certificado de treinamento: folha deitada, sozinho na página. */
+  .certificado {
+    page: certificado;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
   .cartaz {
     position: absolute;

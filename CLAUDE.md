@@ -22,6 +22,7 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 | `docs/identidade-visual.md` | Logos, cores (com hex), fontes, padrões visuais da empresa |
 | `docs/prompt-sistema-real.md` | Plano do sistema real: stack, banco, segurança do voto, design, fases |
 | `docs/publicar.md` | Roteiro para publicar: endereço provisório na Vercel, domínio, Supabase, Resend, variáveis e o que falta antes de divulgar |
+| `docs/treinamentos.md` | Plataforma de treinamentos: rotas, regras e o que falta (banco, cadastro, aviso automático, ICP-Brasil) |
 | `docs/banco.md` | Banco da Fase 1: o que existe, como testar, como subir o Supabase local e o que falta verificar |
 | `assets/marca/apresentacao-keroseg.pdf` | Apresentação institucional: a melhor referência do estilo visual |
 | `assets/marca/keroseg-logo-*.jpg` | Logotipos horizontal, vertical e circular (JPEG, fundo claro) |
@@ -42,6 +43,8 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 | `/painel`, `/painel/etapas`, `/painel/divulgacao`, `/painel/candidatos`, `/painel/resultado`, `/painel/ajuda` | Painel da empresa (RH): andamento, roteiro da eleição, divulgação, candidatos, resultado só depois do fim e ajuda |
 | `/admin/pedidos` | KeroSeg: pedidos que chegaram pelos formulários do site (pedido do dono, 12/12) |
 | `/admin`, `/admin/empresas/[id]`, `/admin/eleicoes` | KeroSeg: empresas, período (trava quando abre), link + QR code, candidatos, andamento, resultado |
+| `/t/[token]`, `/certificado/[codigo]` | Plataforma de treinamentos (pedido do dono, 12/12): presença pelo QR code, avaliação no celular e certificado. **Só demonstração, sem banco** |
+| `/painel/treinamentos`, `/admin/treinamentos` (e `/[id]`) | Treinamentos: painel de vencimentos do RH; turmas, QR da sala e fase da turma para a KeroSeg |
 | `/design` | Sistema de design (só em desenvolvimento) |
 
 Links de demonstração: `/v/boa-vista-2026` (aberta), `/v/rio-claro-2026` (agendada), `/v/vale-verde-2026` (encerrada). Os votos de demonstração voltam ao seed quando o servidor reinicia.
@@ -58,6 +61,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `src/styles/globals.css` tokens, tema claro/escuro e as utilidades de movimento (`entra`, `liftable`, `pressable`, `desenha`).
 - **Votação, detalhes de marca (pedido do dono, 12/12):** o comprovante é um canhoto branco com o carimbo "VOTOU" (`src/components/votacao/comprovante.tsx`, animação em CSS puro) e a confirmação usa o código de cores da urna: verde confirma, laranja corrige.
 - **Painel da empresa / RH (pedido do dono, 12/12):** barra lateral com rótulos e seis seções: Visão geral (`/painel`), Etapas, Divulgação, Candidatos, Resultado e Ajuda (`/painel/*`). A visão geral tem a trilha da eleição (`trilha-eleicao.tsx`), o quadro de presença com uma ficha por funcionário (`quadro-presenca.tsx`; a marca da metade é só referência da NR-5, quem decide é a KeroSeg) e o bloco "o que fazer agora" (`agora.tsx`). Etapas é um checklist guardado no aparelho (localStorage); Divulgação tem mensagens prontas e o cartaz com QR para imprimir. Animações com `motion` (LazyMotion ligado em `CascaPainel`). Textos em `src/lib/painel-conteudo.ts`: **conteúdo normativo da NR-5 ainda sem revisão da KeroSeg**. O RH continua sem ver contagem de votos.
+- **Treinamentos (pedido do dono, 12/12):** `src/lib/treinamentos/` (tipos, `cursos.ts`, `mock.ts` com as regras, `index.ts` é a porta), telas em `src/components/treinamento/`. Demonstração: `/t/boa-vista-nr35`. Sem banco, sem cadastro de turma, sem aviso automático e sem assinatura ICP-Brasil; conteúdo dos cursos e perguntas **sem revisão da KeroSeg**. Detalhes em `docs/treinamentos.md`.
 - **Pedidos do site:** os formulários (orçamento, turma, parceria) abrem o WhatsApp e, em paralelo, a server action `registrarPedido` (`src/app/(publico)/acoes.ts`) guarda o pedido e avisa por e-mail (`src/lib/site/pedidos.ts`). Sem Supabase, guarda em `.dados/pedidos.jsonl` (fora do git; não funciona na Vercel). Com Supabase, grava em `pedidos_site` (migration `supabase/migrations/20261212120000_pedidos_site.sql`, **ainda não aplicada**). O e-mail sai pelo Resend só com `RESEND_API_KEY`, `PEDIDOS_EMAIL_DE` e `PEDIDOS_EMAIL_PARA` no `.env.local`.
 - **Site publicado:** `src/app/robots.ts` e `sitemap.ts` (só o site institucional, e só com `SITE_INDEXAVEL=1`), `opengraph-image.tsx` (imagem do link no WhatsApp) e `not-found.tsx` (404). O endereço público vem de `src/lib/site/base-url.ts`.
 - `src/lib/site/` dados e regras do site: `diagnostico.ts` (regra do diagnóstico rápido, com teste), `conteudo.ts`, `contato.ts`, `meta.ts`.

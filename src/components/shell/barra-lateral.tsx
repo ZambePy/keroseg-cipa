@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { Building2, CircleHelp, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, Users, Vote } from "lucide-react";
+import { Building2, CircleHelp, GraduationCap, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, Users, Vote } from "lucide-react";
 import { m } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { Papel } from "@/lib/dados/tipos";
@@ -24,13 +24,14 @@ interface Item {
 
 const ITENS: Record<Papel, { titulo: string; itens: Item[] }> = {
   rh: {
-    titulo: "Eleição da CIPA",
+    titulo: "Painel da empresa",
     itens: [
       { href: "/painel", rotulo: "Visão geral", Icone: LayoutGrid },
       { href: "/painel/etapas", rotulo: "Etapas", Icone: ListChecks },
       { href: "/painel/divulgacao", rotulo: "Divulgação", Icone: Megaphone },
       { href: "/painel/candidatos", rotulo: "Candidatos", Icone: Users },
       { href: "/painel/resultado", rotulo: "Resultado", Icone: Trophy },
+      { href: "/painel/treinamentos", rotulo: "Treinamentos", Icone: GraduationCap },
       { href: "/painel/ajuda", rotulo: "Ajuda", Icone: CircleHelp },
     ],
   },
@@ -39,6 +40,7 @@ const ITENS: Record<Papel, { titulo: string; itens: Item[] }> = {
     itens: [
       { href: "/admin", rotulo: "Empresas", Icone: Building2 },
       { href: "/admin/eleicoes", rotulo: "Eleições", Icone: Vote },
+      { href: "/admin/treinamentos", rotulo: "Treinamentos", Icone: GraduationCap },
       { href: "/admin/pedidos", rotulo: "Pedidos", Icone: Inbox },
     ],
   },
@@ -97,7 +99,7 @@ export function BarraLateral({ papel, acaoSair }: { papel: Papel; acaoSair: () =
       <div className="flex shrink-0 items-center lg:mt-auto lg:flex-col lg:items-stretch lg:gap-1 lg:px-3">
         {papel === "rh" ? (
           <a
-            href={linkWhatsapp("Olá, KeroSeg! Preciso de ajuda com a eleição da CIPA.")}
+            href={linkWhatsapp("Olá, KeroSeg! Preciso de ajuda no painel da empresa.")}
             target="_blank"
             rel="noopener noreferrer"
             className="pressable hidden h-11 items-center gap-3 rounded-xl bg-white/8 px-3 text-sm font-semibold text-white hover:bg-white/14 lg:flex"

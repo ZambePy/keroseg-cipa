@@ -28,6 +28,14 @@ const SECOES: Array<{ titulo: string; itens: string[] }> = [
     ],
   },
   {
+    titulo: "Quando você faz um treinamento",
+    itens: [
+      "Você entra com o CPF e a data de nascimento para registrar a presença, fazer a avaliação e receber o certificado.",
+      "Ficam guardados a presença, a nota e o certificado. A sua empresa e a KeroSeg veem esses dados, porque a norma exige que a empresa arquive o certificado.",
+      "Quem tiver o código do certificado consegue conferi-lo.",
+    ],
+  },
+  {
     titulo: "O que fica no seu aparelho",
     itens: [
       "Um cookie de sessão, necessário para você votar ou usar o painel. Ele não é usado para propaganda.",

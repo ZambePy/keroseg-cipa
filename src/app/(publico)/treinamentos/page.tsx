@@ -1,4 +1,5 @@
 import { CabecalhoPagina } from "@/components/site/cabecalho-pagina";
+import { PlataformaTreinamentos } from "@/components/site/plataforma-treinamentos";
 import { CascaSite } from "@/components/site/casca-site";
 import { FormularioWhatsapp, type CampoWhatsapp } from "@/components/site/formulario-whatsapp";
 import { Revela } from "@/components/site/movimento";
@@ -42,6 +43,8 @@ export default function PaginaTreinamentos() {
           ))}
         </ul>
       </div>
+
+      <PlataformaTreinamentos />
 
       <section id="turma" aria-label="Pedir uma turma" className="scroll-mt-20">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-20 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:pb-28">
