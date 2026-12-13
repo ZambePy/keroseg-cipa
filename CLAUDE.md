@@ -23,6 +23,7 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 | `docs/prompt-sistema-real.md` | Plano do sistema real: stack, banco, segurança do voto, design, fases |
 | `docs/publicar.md` | Roteiro para publicar: endereço provisório na Vercel, domínio, Supabase, Resend, variáveis e o que falta antes de divulgar |
 | `docs/treinamentos.md` | Plataforma de treinamentos: rotas, regras e o que falta (banco, cadastro, aviso automático, ICP-Brasil) |
+| `docs/handoff_2026-12-13_producao.md` | Estado da saída da demonstração: o que existe, decisões, o que falta e a lista de conferência da primeira eleição real |
 | `docs/banco.md` | Banco da Fase 1: o que existe, como testar, como subir o Supabase local e o que falta verificar |
 | `assets/marca/apresentacao-keroseg.pdf` | Apresentação institucional: a melhor referência do estilo visual |
 | `assets/marca/keroseg-logo-*.jpg` | Logotipos horizontal, vertical e circular (JPEG, fundo claro) |
@@ -43,6 +44,7 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 | `/painel`, `/painel/etapas`, `/painel/divulgacao`, `/painel/candidatos`, `/painel/resultado`, `/painel/ajuda` | Painel da empresa (RH): andamento, roteiro da eleição, divulgação, candidatos, resultado só depois do fim e ajuda |
 | `/admin/pedidos` | KeroSeg: pedidos que chegaram pelos formulários do site (pedido do dono, 12/12) |
 | `/admin/empresas/[id]/funcionarios` | KeroSeg: importar planilha CSV (prévia e erro por linha), incluir, editar e desativar. Regras em `src/lib/cadastro/funcionarios.ts`. Na página da empresa: criar eleição e gerenciar candidatos (só antes de abrir) |
+| `/painel/perfil`, `/admin/perfil` | Perfil de quem usa o painel: nome, foto, tema e sair; o RH vê a empresa só para leitura. Tela em `src/components/perfil/`, ações em `src/app/(app)/imagens-acoes.ts` |
 | `/admin/empresas/nova` | KeroSeg: cadastro de empresa (CNPJ validado no servidor, auditoria). Só grava com o banco ligado. Regras em `src/lib/cadastro/empresa.ts` |
 | `/admin`, `/admin/empresas/[id]`, `/admin/eleicoes` | KeroSeg: empresas, período (trava quando abre), link + QR code, candidatos, andamento, resultado |
 | `/t/[token]`, `/certificado/[codigo]` | Plataforma de treinamentos (pedido do dono, 12/12): presença pelo QR code, avaliação no celular e certificado. **Só demonstração, sem banco** |
@@ -70,6 +72,12 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `src/lib/site/` dados e regras do site: `diagnostico.ts` (regra do diagnóstico rápido, com teste), `conteudo.ts`, `contato.ts`, `meta.ts`.
 - `src/components/site/` site institucional: `casca-site.tsx` (casca de todas as páginas), navbar, hero, seções, `fundo-vivo.tsx` e `movimento.tsx` (animações com a biblioteca `motion`, via `LazyMotion`).
 - **Fundo:** o tema **escuro é o padrão** (azul-marinho da marca). Por decisão do dono (12/12), **todas as telas têm fundo liso, sem aurora** (votação, site, `/cipa`, painéis e login); o site usa o `FundoVivo` (faixas diagonais da marca em cor cheia, animadas com `motion`). O hero do site fica só com a cor lisa, sem efeito próprio (decisão do dono, 12/12). O site usa um azul mais calmo que o da plataforma (bloco `.site` no fim de `globals.css`). O componente `FundoMarca` (`src/components/marca/fundo-marca.tsx`) continua no repositório, sem uso. "claro" e "sistema" ficam disponíveis pelo seletor de tema (`localStorage keroseg-tema`).
+
+### Imagens (13/12)
+
+- Logo da empresa (enviada pela KeroSeg na página da empresa; aparece na votação e nos cartões) e foto do perfil. O navegador reduz para 512 px (`enviar-imagem.tsx`), o servidor confere os bytes (`src/lib/cadastro/imagem.ts`) e guarda no bucket público `imagens` do Supabase Storage (`src/lib/arquivos.ts`).
+- O bucket vem da migration `20261213130000_imagens.sql`. Confira no conector se ela já foi aplicada: sem o bucket, o envio falha com aviso e o resto funciona.
+- A logo do cliente fica sobre um quadrado branco (`MarcaEmpresa`); a regra de "sem plaquinha branca" é da marca KeroSeg.
 
 ### Teste local (13/12)
 
