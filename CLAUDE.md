@@ -42,6 +42,7 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 | `/v/[token]` | Votação do eleitor: entrada (CPF + nascimento), cédula, confirmação, comprovante; antes do início, depois do fim e link inválido |
 | `/painel`, `/painel/etapas`, `/painel/divulgacao`, `/painel/candidatos`, `/painel/resultado`, `/painel/ajuda` | Painel da empresa (RH): andamento, roteiro da eleição, divulgação, candidatos, resultado só depois do fim e ajuda |
 | `/admin/pedidos` | KeroSeg: pedidos que chegaram pelos formulários do site (pedido do dono, 12/12) |
+| `/admin/empresas/nova` | KeroSeg: cadastro de empresa (CNPJ validado no servidor, auditoria). Só grava com o banco ligado. Regras em `src/lib/cadastro/empresa.ts` |
 | `/admin`, `/admin/empresas/[id]`, `/admin/eleicoes` | KeroSeg: empresas, período (trava quando abre), link + QR code, candidatos, andamento, resultado |
 | `/t/[token]`, `/certificado/[codigo]` | Plataforma de treinamentos (pedido do dono, 12/12): presença pelo QR code, avaliação no celular e certificado. **Só demonstração, sem banco** |
 | `/painel/treinamentos`, `/admin/treinamentos` (e `/[id]`) | Treinamentos: painel de vencimentos do RH; turmas, QR da sala e fase da turma para a KeroSeg |

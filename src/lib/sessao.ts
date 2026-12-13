@@ -22,11 +22,13 @@ export interface SessaoPainel {
   empresaId: string | null;
   nome: string;
   email: string;
+  /** Id do usuário no Supabase Auth; nulo na demonstração. Vai para a auditoria. */
+  userId: string | null;
 }
 
 const DEMO: Record<Papel, SessaoPainel> = {
-  keroseg: { papel: "keroseg", empresaId: null, nome: "Tales Almeida", email: "tales@keroseg.com.br" },
-  rh: { papel: "rh", empresaId: "e1", nome: "Maria Aparecida Santos", email: "rh@boavista.ind.br" },
+  keroseg: { papel: "keroseg", empresaId: null, nome: "Tales Almeida", email: "tales@keroseg.com.br", userId: null },
+  rh: { papel: "rh", empresaId: "e1", nome: "Maria Aparecida Santos", email: "rh@boavista.ind.br", userId: null },
 };
 
 /** Uma leitura por pedido: o layout e a página chamam, o Supabase é consultado uma vez. */
@@ -46,7 +48,7 @@ async function sessaoDoBanco(): Promise<SessaoPainel | null> {
   const { data: perfil } = await clienteAdmin().from("perfis").select("papel, empresa_id, nome").eq("user_id", usuario.id).maybeSingle();
   if (!perfil || (perfil.papel !== "keroseg" && perfil.papel !== "rh")) return null;
   const email = usuario.email ?? "";
-  return { papel: perfil.papel, empresaId: perfil.empresa_id, nome: perfil.nome?.trim() || email.split("@")[0] || "Usuário", email };
+  return { papel: perfil.papel, empresaId: perfil.empresa_id, nome: perfil.nome?.trim() || email.split("@")[0] || "Usuário", email, userId: usuario.id };
 }
 
 export async function entrarDemo(papel: Papel): Promise<void> {

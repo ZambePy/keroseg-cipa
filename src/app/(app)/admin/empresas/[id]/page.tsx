@@ -32,7 +32,46 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
   const { id } = await params;
   const empresa = await buscarEmpresa(id);
   const eleicao = empresa ? await eleicaoDaEmpresa(empresa.id) : undefined;
-  if (!empresa || !eleicao) notFound();
+  if (!empresa) notFound();
+
+  const cnpj = empresa.cnpj.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5");
+  if (!eleicao) {
+    return (
+      <div className="grid gap-6">
+        <Link href="/admin" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground">
+          <ArrowLeft aria-hidden className="size-4" strokeWidth={2} />
+          Empresas
+        </Link>
+        <CabecalhoPainel titulo={empresa.nomeFantasia || empresa.razaoSocial} subtitulo={`CNPJ ${cnpj}`} pessoa={{ nome: sessao.nome, papel: "KeroSeg" }} />
+        <Grade>
+          <Bloco titulo="Dados da empresa" className={SPAN.metade}>
+            <dl className="grid gap-3 text-base">
+              {[
+                ["Razão social", empresa.razaoSocial],
+                ["Nome fantasia", empresa.nomeFantasia],
+                ["CNPJ", cnpj],
+                ["Cidade", [empresa.cidade, empresa.uf].filter(Boolean).join(" / ")],
+                ["E-mail do RH", empresa.emailRh],
+              ].map(([rotulo, valor]) => (
+                <div key={rotulo} className="grid gap-0.5">
+                  <dt className="text-sm text-muted">{rotulo}</dt>
+                  <dd className="font-semibold break-words">{valor || "Não informado"}</dd>
+                </div>
+              ))}
+            </dl>
+          </Bloco>
+          <Bloco tom="escuro" titulo="Próximos passos" className={SPAN.metade}>
+            <ol className="grid gap-3 text-base">
+              <li>1. Incluir os funcionários da empresa.</li>
+              <li>2. Criar a eleição: período, vagas e candidatos.</li>
+              <li>3. Mandar o link de votação para o RH.</li>
+            </ol>
+            <p className="mt-4 text-sm opacity-75">O cadastro de funcionários e o da eleição ainda estão em construção.</p>
+          </Bloco>
+        </Grade>
+      </div>
+    );
+  }
 
   const estado = periodo(eleicao);
   const dados = (await andamento(eleicao.id))!;
@@ -49,7 +88,7 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
       </Link>
       <CabecalhoPainel
         titulo={empresa.razaoSocial}
-        subtitulo={`CNPJ ${empresa.cnpj.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5")}`}
+        subtitulo={`CNPJ ${cnpj}`}
         pessoa={{ nome: sessao.nome, papel: "KeroSeg" }}
         acoes={estado === "aberta" ? <AtualizarAutomatico /> : undefined}
       />

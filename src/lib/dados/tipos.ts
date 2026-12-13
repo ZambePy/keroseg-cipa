@@ -10,6 +10,10 @@ export interface Empresa {
   razaoSocial: string;
   cnpj: string;
   criadaEm: string;
+  nomeFantasia?: string | null;
+  cidade?: string | null;
+  uf?: string | null;
+  emailRh?: string | null;
 }
 
 export interface Funcionario {

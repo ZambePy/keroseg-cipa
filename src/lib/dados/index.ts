@@ -2,6 +2,7 @@ import "server-only";
 import * as banco from "./supabase";
 import * as demo from "./mock";
 import { usaBanco } from "./modo";
+import type { NovaEmpresa } from "@/lib/cadastro/empresa";
 import type { Andamento, Candidato, Eleicao, Empresa, Funcionario, Resultado, ResultadoOperacao, SessaoVoto } from "./tipos";
 
 /*
@@ -19,6 +20,11 @@ export async function listarEmpresas(): Promise<Empresa[]> {
 
 export async function buscarEmpresa(id: string): Promise<Empresa | undefined> {
   return usaBanco() ? banco.buscarEmpresa(id) : demo.buscarEmpresa(id);
+}
+
+/** Só com o banco ligado: a demonstração não guarda cadastro. */
+export async function criarEmpresa(dados: NovaEmpresa, autor: string | null): Promise<{ ok: true; id: string } | { ok: false; erro: "cnpj_duplicado" | "demonstracao" }> {
+  return usaBanco() ? banco.criarEmpresa(dados, autor) : { ok: false, erro: "demonstracao" };
 }
 
 export async function eleicaoDaEmpresa(empresaId: string): Promise<Eleicao | undefined> {

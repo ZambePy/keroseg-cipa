@@ -2,6 +2,7 @@ import "server-only";
 import { hashCpf } from "@/lib/cpf-hash";
 import { CANDIDATOS, ELEICOES, FUNCIONARIOS, JA_VOTARAM_EL1, JA_VOTARAM_EL3, OFFSET_CPF, cpfDeTeste } from "./seed";
 import { SEGREDO_CPF_DEV } from "./seed-sql";
+import type { NovaEmpresa } from "@/lib/cadastro/empresa";
 import type { Andamento, Candidato, Eleicao, Empresa, ErroVoto, Funcionario, Resultado, ResultadoOperacao, SessaoVoto } from "./tipos";
 
 /*
@@ -24,7 +25,9 @@ async function rest<T>(caminho: string, init: RequestInit = {}): Promise<T> {
     headers: { apikey: chave, Authorization: `Bearer ${chave}`, "Content-Type": "application/json", ...init.headers },
   });
   if (!resposta.ok) throw new Error(`Banco respondeu ${resposta.status}: ${await resposta.text()}`);
-  return (resposta.status === 204 ? undefined : await resposta.json()) as T;
+  // Gravações com "return=minimal" respondem 201 sem corpo.
+  const texto = await resposta.text();
+  return (texto ? JSON.parse(texto) : undefined) as T;
 }
 
 function rpc<T>(funcao: string, argumentos: Record<string, unknown>): Promise<T> {
@@ -33,14 +36,20 @@ function rpc<T>(funcao: string, argumentos: Record<string, unknown>): Promise<T>
 
 /* ---------- linhas do banco -> tipos do app ---------- */
 
-interface LinhaEmpresa { id: string; razao_social: string; cnpj: string; criada_em: string }
+interface LinhaEmpresa {
+  id: string; razao_social: string; cnpj: string; criada_em: string;
+  nome_fantasia: string | null; cidade: string | null; uf: string | null; email_rh: string | null;
+}
 interface LinhaEleicao { id: string; empresa_id: string; token: string; inicio: string; fim: string; titulares: number }
 interface LinhaFuncionario {
   id: string; empresa_id: string; nome: string; cpf_final: string; nascimento: string; setor: string; funcao: string; admissao: string;
 }
 interface LinhaCandidato { id: string; eleicao_id: string; funcionario_id: string; apelido: string; funcionario: LinhaFuncionario }
 
-const empresa = (l: LinhaEmpresa): Empresa => ({ id: l.id, razaoSocial: l.razao_social, cnpj: l.cnpj, criadaEm: l.criada_em });
+const empresa = (l: LinhaEmpresa): Empresa => ({
+  id: l.id, razaoSocial: l.razao_social, cnpj: l.cnpj, criadaEm: l.criada_em,
+  nomeFantasia: l.nome_fantasia, cidade: l.cidade, uf: l.uf, emailRh: l.email_rh,
+});
 const eleicao = (l: LinhaEleicao): Eleicao => ({
   id: l.id, empresaId: l.empresa_id, token: l.token, inicio: l.inicio, fim: l.fim, titulares: l.titulares,
 });
@@ -59,6 +68,34 @@ export async function buscarEmpresa(id: string): Promise<Empresa | undefined> {
   if (!UUID.test(id)) return undefined;
   const [l] = await rest<LinhaEmpresa[]>(`empresas?select=*&id=eq.${id}`);
   return l ? empresa(l) : undefined;
+}
+
+/* ---------- cadastros (só a KeroSeg; quem chama confere o papel) ---------- */
+
+/** Mudança administrativa. Nunca registra voto. */
+async function auditar(autor: string | null, acao: string, detalhe: Record<string, unknown>): Promise<void> {
+  await rest("auditoria", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ autor, acao, detalhe }) });
+}
+
+export async function criarEmpresa(dados: NovaEmpresa, autor: string | null): Promise<{ ok: true; id: string } | { ok: false; erro: "cnpj_duplicado" }> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !chave) throw new Error("Supabase não configurado.");
+  const resposta = await fetch(`${url}/rest/v1/empresas?select=id`, {
+    method: "POST",
+    cache: "no-store",
+    headers: { apikey: chave, Authorization: `Bearer ${chave}`, "Content-Type": "application/json", Prefer: "return=representation" },
+    body: JSON.stringify({
+      razao_social: dados.razaoSocial, nome_fantasia: dados.nomeFantasia, cnpj: dados.cnpj,
+      cidade: dados.cidade, uf: dados.uf, email_rh: dados.emailRh,
+    }),
+  });
+  if (resposta.status === 409) return { ok: false, erro: "cnpj_duplicado" };
+  if (!resposta.ok) throw new Error(`Banco respondeu ${resposta.status}: ${await resposta.text()}`);
+  const [linha] = (await resposta.json()) as Array<{ id: string }>;
+  if (!linha) throw new Error("O banco não devolveu a empresa criada.");
+  await auditar(autor, "empresa_criada", { empresa_id: linha.id, razao_social: dados.razaoSocial });
+  return { ok: true, id: linha.id };
 }
 
 export async function eleicaoDaEmpresa(empresaId: string): Promise<Eleicao | undefined> {
