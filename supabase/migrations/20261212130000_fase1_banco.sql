@@ -1,5 +1,5 @@
 -- Fase 1: banco da eleição da CIPA (docs/prompt-sistema-real.md).
--- AINDA NÃO APLICADA em nenhum Supabase. As regras daqui são testadas em
+-- Aplicada no projeto `kerosegg` (sa-east-1) em 12/12/2026. As regras daqui são testadas em
 -- tests/unit/banco.test.ts com um Postgres embutido (PGlite).
 --
 -- Regras que este arquivo garante:
