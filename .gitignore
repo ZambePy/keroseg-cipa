@@ -43,3 +43,7 @@ instalar-skills.log
 
 # pedidos do site guardados localmente (dados pessoais)
 .dados/
+
+# dados de teste locais (CPFs fictícios, link de votação) e arquivos retirados
+TESTE-LOCAL.md
+_para_apagar/

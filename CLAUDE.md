@@ -42,6 +42,7 @@ O sistema real está em construção (Next.js 16 + Tailwind 4, na raiz, com `src
 | `/v/[token]` | Votação do eleitor: entrada (CPF + nascimento), cédula, confirmação, comprovante; antes do início, depois do fim e link inválido |
 | `/painel`, `/painel/etapas`, `/painel/divulgacao`, `/painel/candidatos`, `/painel/resultado`, `/painel/ajuda` | Painel da empresa (RH): andamento, roteiro da eleição, divulgação, candidatos, resultado só depois do fim e ajuda |
 | `/admin/pedidos` | KeroSeg: pedidos que chegaram pelos formulários do site (pedido do dono, 12/12) |
+| `/admin/empresas/[id]/funcionarios` | KeroSeg: importar planilha CSV (prévia e erro por linha), incluir, editar e desativar. Regras em `src/lib/cadastro/funcionarios.ts`. Na página da empresa: criar eleição e gerenciar candidatos (só antes de abrir) |
 | `/admin/empresas/nova` | KeroSeg: cadastro de empresa (CNPJ validado no servidor, auditoria). Só grava com o banco ligado. Regras em `src/lib/cadastro/empresa.ts` |
 | `/admin`, `/admin/empresas/[id]`, `/admin/eleicoes` | KeroSeg: empresas, período (trava quando abre), link + QR code, candidatos, andamento, resultado |
 | `/t/[token]`, `/certificado/[codigo]` | Plataforma de treinamentos (pedido do dono, 12/12): presença pelo QR code, avaliação no celular e certificado. **Só demonstração, sem banco** |
@@ -69,6 +70,13 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `src/lib/site/` dados e regras do site: `diagnostico.ts` (regra do diagnóstico rápido, com teste), `conteudo.ts`, `contato.ts`, `meta.ts`.
 - `src/components/site/` site institucional: `casca-site.tsx` (casca de todas as páginas), navbar, hero, seções, `fundo-vivo.tsx` e `movimento.tsx` (animações com a biblioteca `motion`, via `LazyMotion`).
 - **Fundo:** o tema **escuro é o padrão** (azul-marinho da marca). Por decisão do dono (12/12), **todas as telas têm fundo liso, sem aurora** (votação, site, `/cipa`, painéis e login); o site usa o `FundoVivo` (faixas diagonais da marca em cor cheia, animadas com `motion`). O hero do site fica só com a cor lisa, sem efeito próprio (decisão do dono, 12/12). O site usa um azul mais calmo que o da plataforma (bloco `.site` no fim de `globals.css`). O componente `FundoMarca` (`src/components/marca/fundo-marca.tsx`) continua no repositório, sem uso. "claro" e "sistema" ficam disponíveis pelo seletor de tema (`localStorage keroseg-tema`).
+
+### Teste local (13/12)
+
+- `node scripts/dados-de-teste.mjs criar|apagar` cria ou apaga uma empresa fictícia com 15 funcionários, eleição aberta e um RH de teste; grava `TESTE-LOCAL.md` (fora do git). `--minutos N` cria uma eleição que fecha logo, para ver o resultado.
+- `node scripts/acesso.mjs <email> [keroseg | rh <cnpj>]` imprime um link de acesso de uso único, sem e-mail (e cria a conta, se preciso). Só na máquina do desenvolvedor.
+- `docs/prompt-teste-desktop.md` é o roteiro de teste de ponta a ponta com gravação de vídeo.
+- Migration `20261213120000_suplentes_no_resultado.sql` (resultado respeita `eleicoes.suplentes`): veja no conector do Supabase se já foi aplicada antes de confiar no número de suplentes do resultado.
 
 ## Regras que não podem quebrar
 
