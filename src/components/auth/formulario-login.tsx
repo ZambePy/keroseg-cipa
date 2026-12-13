@@ -19,9 +19,13 @@ export function FormularioLogin({ acao }: { acao: (anterior: EstadoLogin, dados:
         <IconeCirculo Icone={MailCheck} tamanho="lg" className="text-success" />
         <h2 className="text-xl font-bold">Confira seu e-mail</h2>
         <p className="text-base text-muted">
-          Enviamos um link de acesso para <strong className="text-foreground">{estado.enviado}</strong>. Ele vale por 15 minutos.
+          Se <strong className="text-foreground">{estado.enviado}</strong> tem acesso, o link chega em instantes. Ele só funciona uma vez.
         </p>
-        <p className="text-sm text-muted">Na demonstração nenhum e-mail é enviado de verdade. Use os atalhos abaixo.</p>
+        <p className="text-sm text-muted">
+          {estado.demo
+            ? "Na demonstração nenhum e-mail é enviado de verdade. Use os atalhos abaixo."
+            : "Não chegou? Olhe a caixa de spam. Abra o link neste mesmo aparelho."}
+        </p>
       </div>
     );
   }

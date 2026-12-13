@@ -1,15 +1,17 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { cache } from "react";
 import { cookies, headers } from "next/headers";
-import { uuidDe } from "@/lib/dados/ids";
 import { usaBanco } from "@/lib/dados/modo";
 import type { Papel } from "@/lib/dados/tipos";
+import { clienteAdmin } from "@/lib/supabase/admin";
+import { clienteServidor } from "@/lib/supabase/servidor";
 
 /*
- * Sessões da demonstração. Na Fase 3 o papel passa a vir do Supabase Auth
- * (tabela perfis), e o cookie de papel deixa de existir.
- * A sessão do eleitor já segue o desenho final: cookie httpOnly com o ID
- * de uso único, com escopo no caminho da eleição.
+ * Quem está logado no painel (RH ou KeroSeg) e a sessão do eleitor.
+ * Com o banco ligado, o login é o do Supabase Auth e o papel vem da tabela perfis.
+ * Sem o banco, vale o cookie de papel da demonstração.
+ * A sessão do eleitor é um cookie httpOnly com o ID de uso único, com escopo no caminho da eleição.
  */
 
 export const COOKIE_PAPEL = "keroseg-demo-papel";
@@ -27,13 +29,24 @@ const DEMO: Record<Papel, SessaoPainel> = {
   rh: { papel: "rh", empresaId: "e1", nome: "Maria Aparecida Santos", email: "rh@boavista.ind.br" },
 };
 
-export async function lerSessaoPainel(): Promise<SessaoPainel | null> {
+/** Uma leitura por pedido: o layout e a página chamam, o Supabase é consultado uma vez. */
+export const lerSessaoPainel = cache(async (): Promise<SessaoPainel | null> => {
+  if (usaBanco()) return sessaoDoBanco();
   const jar = await cookies();
   const papel = jar.get(COOKIE_PAPEL)?.value;
-  if (papel !== "keroseg" && papel !== "rh") return null;
-  const sessao = DEMO[papel];
-  // No banco, a empresa de demonstração tem o UUID gerado pelo seed. Some na Fase 3, com o login real.
-  return usaBanco() && sessao.empresaId ? { ...sessao, empresaId: uuidDe(sessao.empresaId) } : sessao;
+  return papel === "keroseg" || papel === "rh" ? DEMO[papel] : null;
+});
+
+/** Login real: confere a sessão no Supabase Auth e busca o papel em perfis. Sem perfil, não entra. */
+async function sessaoDoBanco(): Promise<SessaoPainel | null> {
+  const supa = await clienteServidor();
+  const { data } = await supa.auth.getUser();
+  const usuario = data.user;
+  if (!usuario) return null;
+  const { data: perfil } = await clienteAdmin().from("perfis").select("papel, empresa_id, nome").eq("user_id", usuario.id).maybeSingle();
+  if (!perfil || (perfil.papel !== "keroseg" && perfil.papel !== "rh")) return null;
+  const email = usuario.email ?? "";
+  return { papel: perfil.papel, empresaId: perfil.empresa_id, nome: perfil.nome?.trim() || email.split("@")[0] || "Usuário", email };
 }
 
 export async function entrarDemo(papel: Papel): Promise<void> {

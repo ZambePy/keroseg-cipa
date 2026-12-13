@@ -54,9 +54,10 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 ### Onde cada coisa está
 
 - `src/lib/dados/` tipos, seed e os dois repositórios. As telas importam só de `@/lib/dados` (`index.ts`), que usa o banco (`supabase.ts`) quando `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `CPF_HMAC_SECRET` existem, e a demonstração (`mock.ts`) quando não. Todas as funções são assíncronas.
-- `supabase/` migrations e `seed.sql` (gerado por `npm run db:seed-sql`). **Nada foi aplicado em Supabase nenhum.** As regras do banco são testadas com Postgres embutido (`tests/unit/banco.test.ts`, `repositorio-banco.test.ts`). Detalhes em `docs/banco.md`.
-- `src/lib/sessao.ts` cookies: papel da demonstração (some na Fase 3) e sessão do eleitor (httpOnly, escopo `/v/[token]`).
-- `src/proxy.ts` protege `/painel` e `/admin` pelo cookie de papel.
+- `supabase/` migrations e `seed.sql` (gerado por `npm run db:seed-sql`). **Aplicadas no projeto Supabase `kerosegg` (id `bewahpngnxhdvtxyxvhi`, São Paulo) em 12/12:** pedidos do site, banco da Fase 1 e campos de cadastro. O seed de exemplo **não** foi aplicado: o banco real está vazio. Tipos gerados em `src/lib/supabase/tipos-banco.ts`. As regras do banco são testadas com Postgres embutido (`tests/unit/banco.test.ts`, `repositorio-banco.test.ts`). Detalhes em `docs/banco.md`.
+- `src/lib/sessao.ts` quem está logado no painel e a sessão do eleitor (httpOnly, escopo `/v/[token]`). **Com o banco ligado o login é real** (Supabase Auth, link mágico; o papel vem de `perfis`; ninguém se cadastra sozinho). Sem o banco, vale o cookie de papel da demonstração e os atalhos do `/entrar`.
+- `src/lib/supabase/` `servidor.ts` (sessão de quem está logado, chave pública), `admin.ts` (chave de serviço, só no servidor) e `tipos-banco.ts`. `src/app/auth/confirmar/route.ts` recebe o link do e-mail.
+- `src/proxy.ts` protege `/painel` (RH) e `/admin` (KeroSeg): sessão do Supabase com o banco ligado, cookie de papel na demonstração.
 - `src/components/ui/` base no padrão shadcn, customizada; `src/components/shell/` casca do painel (barra lateral, pílulas, blocos do grid); `src/components/votacao/`, `painel/`, `resultado/`, `inicio/`, `marca/`.
 - `src/styles/globals.css` tokens, tema claro/escuro e as utilidades de movimento (`entra`, `liftable`, `pressable`, `desenha`).
 - **Votação, detalhes de marca (pedido do dono, 12/12):** o comprovante é um canhoto branco com o carimbo "VOTOU" (`src/components/votacao/comprovante.tsx`, animação em CSS puro) e a confirmação usa o código de cores da urna: verde confirma, laranja corrige.

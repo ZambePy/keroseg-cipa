@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { MODO_DEMO } from "@/lib/demo";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { Logo } from "@/components/marca/logo";
+import { Alert } from "@/components/ui/alert";
 import { FaixaDiagonal } from "@/components/marca/faixa-diagonal";
 import { FormularioLogin } from "@/components/auth/formulario-login";
 import { entrarComoDemo, pedirLinkMagico } from "./actions";
@@ -21,7 +22,7 @@ export const dynamic = "force-dynamic";
  * (que pode mandar ?voltar=/painel) e o link direto. Quem já está logado passa direto.
  */
 export default async function PaginaEntrar({ searchParams }: PageProps<"/entrar">) {
-  const { voltar } = await searchParams;
+  const { voltar, erro } = await searchParams;
   const destino = typeof voltar === "string" ? voltar : null;
   const sessao = await lerSessaoPainel();
   if (sessao) redirect(sessao.papel === "keroseg" ? "/admin" : "/painel");
@@ -69,7 +70,17 @@ export default async function PaginaEntrar({ searchParams }: PageProps<"/entrar"
             <p className="text-base text-muted">Acesso da KeroSeg e do RH das empresas clientes. Quem vai votar usa o link enviado pela empresa.</p>
           </div>
 
-          <FormularioLogin acao={pedirLinkMagico} />
+          {erro === "link" ? (
+            <Alert variant="warning" title="Esse link não vale mais.">
+              Ele já foi usado ou venceu. Peça um novo abaixo e abra neste mesmo aparelho.
+            </Alert>
+          ) : erro === "sem-acesso" ? (
+            <Alert variant="danger" title="Este e-mail não tem acesso.">
+              Fale com a KeroSeg para liberar a sua conta.
+            </Alert>
+          ) : null}
+
+          <FormularioLogin acao={pedirLinkMagico.bind(null, destino)} />
 
           {MODO_DEMO ? (
             <div className="grid gap-3 rounded-2xl border border-dashed border-input p-4">

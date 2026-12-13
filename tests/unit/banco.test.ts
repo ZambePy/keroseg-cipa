@@ -33,10 +33,10 @@ async function nascimentoDe(db: PGlite, id: string): Promise<string> {
 }
 
 const entrar = (db: PGlite, token: string, hash: string, nascimento: string, ip = "ip-1") =>
-  como(db, "anon", null, () => chamar(db, `public.iniciar_votacao($1, $2, $3::date, $4)`, [token, hash, nascimento, ip]));
+  como(db, "service_role", null, () => chamar(db, `public.iniciar_votacao($1, $2, $3::date, $4)`, [token, hash, nascimento, ip]));
 
 const votar = (db: PGlite, sessao: unknown, candidato: string | null) =>
-  como(db, "anon", null, () => chamar(db, `public.registrar_voto($1::uuid, $2::uuid)`, [sessao, candidato]));
+  como(db, "service_role", null, () => chamar(db, `public.registrar_voto($1::uuid, $2::uuid)`, [sessao, candidato]));
 
 describe("banco da eleição", { timeout: 60_000 }, () => {
   it("o seed gerado é o que está em supabase/seed.sql", () => {
@@ -155,7 +155,7 @@ describe("banco da eleição", { timeout: 60_000 }, () => {
   it("o resultado não sai antes do fim, para ninguém", async () => {
     const db = await novoBanco();
     const fora = { ok: false, erro: "fora_do_periodo" };
-    expect(await como(db, "anon", null, () => chamar(db, `public.resultado_por_token('boa-vista-2026')`))).toEqual(fora);
+    expect(await como(db, "service_role", null, () => chamar(db, `public.resultado_por_token('boa-vista-2026')`))).toEqual(fora);
     expect(await como(db, "authenticated", RH_BOA_VISTA, () => chamar(db, `public.resultado($1::uuid)`, [uuidDe("el1")]))).toEqual(fora);
     expect(await como(db, "authenticated", KEROSEG, () => chamar(db, `public.resultado($1::uuid)`, [uuidDe("el1")]))).toEqual(fora);
     expect(await como(db, "service_role", null, () => chamar(db, `public.resultado($1::uuid)`, [uuidDe("el1")]))).toEqual(fora);
@@ -164,7 +164,7 @@ describe("banco da eleição", { timeout: 60_000 }, () => {
   it("depois do fim o resultado é público pelo link, com titular, suplente e os votos embaralhados", async () => {
     const db = await novoBanco();
     const idsAntes = await db.query<{ id: string }>(`select id from public.votos where eleicao_id = $1`, [uuidDe("el3")]);
-    const r = await como(db, "anon", null, () => chamar(db, `public.resultado_por_token('vale-verde-2026')`));
+    const r = await como(db, "service_role", null, () => chamar(db, `public.resultado_por_token('vale-verde-2026')`));
     expect(r).toMatchObject({ ok: true, total_votos: 7, brancos: 1, participacao_pct: 88, titulares: 1 });
     const linhas = r.linhas as Array<{ apelido: string; votos: number; papel: string | null; desempate_por_tempo: boolean }>;
     expect(linhas.map((l) => [l.apelido, l.votos, l.papel])).toEqual([
@@ -183,12 +183,40 @@ describe("banco da eleição", { timeout: 60_000 }, () => {
     const db = await novoBanco();
     // Débora (admitida em 2022) empata com Zé Roberto (2006) em 3 votos.
     await db.exec(`insert into public.votos (eleicao_id, candidato_id) values ('${uuidDe("el3")}', '${uuidDe("c7")}')`);
-    const r = await como(db, "anon", null, () => chamar(db, `public.resultado_por_token('vale-verde-2026')`));
+    const r = await como(db, "service_role", null, () => chamar(db, `public.resultado_por_token('vale-verde-2026')`));
     const linhas = r.linhas as Array<{ apelido: string; votos: number; papel: string | null; desempate_por_tempo: boolean }>;
     expect(linhas.slice(0, 2)).toEqual([
       expect.objectContaining({ apelido: "Zé Roberto", votos: 3, papel: "titular", desempate_por_tempo: true }),
       expect.objectContaining({ apelido: "Débora", votos: 3, papel: "suplente", desempate_por_tempo: true }),
     ]);
+  });
+
+  it("de fora ninguém chama as funções do voto: só o servidor", async () => {
+    const db = await novoBanco();
+    const e = eleitor("e1f0", await nascimentoDe(db, "e1f0"));
+    for (const papel of ["anon", "authenticated"] as const) {
+      const quem = papel === "anon" ? null : RH_BOA_VISTA;
+      await expect(
+        como(db, papel, quem, () => chamar(db, `public.iniciar_votacao($1, $2, $3::date, $4)`, ["boa-vista-2026", e.hash, e.nascimento, "ip-9"])),
+      ).rejects.toThrow(/permission denied/);
+      await expect(como(db, papel, quem, () => chamar(db, `public.registrar_voto($1::uuid, null)`, [uuidDe("c1")]))).rejects.toThrow(/permission denied/);
+      await expect(como(db, papel, quem, () => chamar(db, `public.sessao_valida($1::uuid)`, [uuidDe("c1")]))).rejects.toThrow(/permission denied/);
+      await expect(como(db, papel, quem, () => chamar(db, `public.resultado_por_token('vale-verde-2026')`))).rejects.toThrow(/permission denied/);
+    }
+  });
+
+  it("funcionário desativado não entra e sai da lista; quem já votou continua contando", async () => {
+    const db = await novoBanco();
+    const antes = await como(db, "service_role", null, () => chamar(db, `public.andamento($1::uuid)`, [uuidDe("el1")]));
+    // e1f0 ainda não votou; e1f1 já votou.
+    await db.query(`update public.funcionarios set ativo = false where id in ($1, $2)`, [uuidDe("e1f0"), uuidDe("e1f1")]);
+
+    const e = eleitor("e1f0", await nascimentoDe(db, "e1f0"));
+    expect(await entrar(db, "boa-vista-2026", e.hash, e.nascimento)).toEqual({ ok: false, erro: "credenciais" });
+
+    const depois = await como(db, "service_role", null, () => chamar(db, `public.andamento($1::uuid)`, [uuidDe("el1")]));
+    expect(depois.total).toBe((antes.total as number) - 1);
+    expect(depois.votaram).toBe(antes.votaram);
   });
 
   it("o RH vê o andamento só da própria empresa, e nunca contagem de votos", async () => {
