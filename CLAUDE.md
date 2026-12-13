@@ -76,7 +76,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `node scripts/dados-de-teste.mjs criar|apagar` cria ou apaga uma empresa fictícia com 15 funcionários, eleição aberta e um RH de teste; grava `TESTE-LOCAL.md` (fora do git). `--minutos N` cria uma eleição que fecha logo, para ver o resultado.
 - `node scripts/acesso.mjs <email> [keroseg | rh <cnpj>]` imprime um link de acesso de uso único, sem e-mail (e cria a conta, se preciso). Só na máquina do desenvolvedor.
 - `docs/prompt-teste-desktop.md` é o roteiro de teste de ponta a ponta com gravação de vídeo.
-- Migration `20261213120000_suplentes_no_resultado.sql` (resultado respeita `eleicoes.suplentes`): veja no conector do Supabase se já foi aplicada antes de confiar no número de suplentes do resultado.
+- Migration `20261213120000_suplentes_no_resultado.sql` (resultado respeita `eleicoes.suplentes`, e os suplentes travam quando a votação abre): aplicada no `kerosegg` em 13/12.
 
 ## Regras que não podem quebrar
 
