@@ -10,27 +10,29 @@ import { Button } from "@/components/ui/button";
 const LADO = 512;
 
 /*
- * Reduz a imagem para um quadrado de 512 px antes de enviar, para o arquivo ficar leve.
- * "cobrir" corta as sobras (foto de pessoa); "conter" encaixa a imagem inteira sobre branco (logo).
+ * Reduz a imagem antes de enviar, para o arquivo ficar leve (o lado maior fica com 512 px).
+ * "cobrir" corta as sobras num quadrado (foto de pessoa); "conter" guarda a imagem inteira,
+ * na proporção dela, sobre branco e com uma margem pequena (logo).
  */
 async function preparar(arquivo: File, modo: "cobrir" | "conter"): Promise<Blob | null> {
   const origem = await createImageBitmap(arquivo);
   const tela = document.createElement("canvas");
-  tela.width = LADO;
-  tela.height = LADO;
+  const escala = LADO / Math.max(origem.width, origem.height);
+  const w = Math.max(1, Math.round(origem.width * escala));
+  const h = Math.max(1, Math.round(origem.height * escala));
+  const margem = modo === "conter" ? Math.round(Math.min(w, h) * 0.08) : 0;
+  tela.width = modo === "cobrir" ? LADO : w + margem * 2;
+  tela.height = modo === "cobrir" ? LADO : h + margem * 2;
   const ctx = tela.getContext("2d");
   if (!ctx) return null;
   ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, LADO, LADO);
+  ctx.fillRect(0, 0, tela.width, tela.height);
   ctx.imageSmoothingQuality = "high";
   if (modo === "cobrir") {
     const lado = Math.min(origem.width, origem.height);
     ctx.drawImage(origem, (origem.width - lado) / 2, (origem.height - lado) / 2, lado, lado, 0, 0, LADO, LADO);
   } else {
-    const escala = Math.min(LADO / origem.width, LADO / origem.height) * 0.86;
-    const w = origem.width * escala;
-    const h = origem.height * escala;
-    ctx.drawImage(origem, (LADO - w) / 2, (LADO - h) / 2, w, h);
+    ctx.drawImage(origem, margem, margem, w, h);
   }
   origem.close();
   const blob = (tipo: string) => new Promise<Blob | null>((resolver) => tela.toBlob(resolver, tipo, 0.9));
@@ -89,15 +91,15 @@ export function EnviarImagem({ nome, de, atual, modo, enviar, remover, className
     <div className={cn("flex flex-wrap items-center gap-4", className)}>
       <span
         className={cn(
-          "grid size-20 shrink-0 place-items-center overflow-hidden",
-          redonda ? "rounded-full" : "rounded-2xl",
+          "grid h-20 shrink-0 place-items-center overflow-hidden",
+          redonda ? "w-20 rounded-full" : atual ? "max-w-56 rounded-2xl" : "w-20 rounded-2xl",
           atual ? "bg-white" : "bg-brand font-display text-xl font-bold text-brand-foreground",
           pendente && "opacity-60",
         )}
       >
         {atual ? (
           // eslint-disable-next-line @next/next/no-img-element -- imagem pequena, já reduzida no envio, servida pelo Storage
-          <img src={atual} alt={nome === "logo" ? `Logo de ${de}` : `Foto de ${de}`} width={160} height={160} className={cn("size-full", redonda ? "object-cover" : "object-contain")} />
+          <img src={atual} alt={nome === "logo" ? `Logo de ${de}` : `Foto de ${de}`} className={redonda ? "size-full object-cover" : "h-full w-auto max-w-full object-contain"} />
         ) : (
           <span aria-hidden>{iniciais(de)}</span>
         )}
@@ -116,7 +118,7 @@ export function EnviarImagem({ nome, de, atual, modo, enviar, remover, className
             </Button>
           ) : null}
         </div>
-        <p className="text-sm text-muted">{modo === "conter" ? "PNG, JPG ou WEBP. A logo inteira é encaixada num quadrado." : "PNG, JPG ou WEBP. A foto é cortada num quadrado."}</p>
+        <p className="text-sm text-muted">{modo === "conter" ? "PNG, JPG ou WEBP. A logo entra inteira, na proporção dela." : "PNG, JPG ou WEBP. A foto é cortada num quadrado."}</p>
         <p role="alert" className={cn("text-sm font-semibold text-danger", !erro && "hidden")}>
           {erro}
         </p>

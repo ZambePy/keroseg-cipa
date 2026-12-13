@@ -42,8 +42,8 @@ export function TelaPerfil({ sessao, empresa }: { sessao: SessaoPainel; empresa?
         {empresa ? (
           <Bloco titulo="Sua empresa" className={SPAN.cheio}>
             <div className="flex flex-wrap items-start gap-4">
-              <MarcaEmpresa nome={empresa.nomeFantasia || empresa.razaoSocial} logoUrl={empresa.logoUrl} className="size-14" />
-              <dl className="grid min-w-0 flex-1 gap-3 text-base sm:grid-cols-3">
+              <MarcaEmpresa nome={empresa.nomeFantasia || empresa.razaoSocial} logoUrl={empresa.logoUrl} grande />
+              <dl className="grid min-w-56 flex-1 gap-3 text-base sm:grid-cols-3">
                 {[
                   ["Razão social", empresa.razaoSocial],
                   ["CNPJ", cnpj],

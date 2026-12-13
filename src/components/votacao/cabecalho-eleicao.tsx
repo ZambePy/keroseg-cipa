@@ -26,7 +26,7 @@ export function CabecalhoEleicao({ empresa, logoUrl, eleicao, estado }: { empres
       <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-card dark:ring-1 dark:ring-border">
         <MarcaEmpresa nome={empresa} logoUrl={logoUrl} />
         <div className="grid min-w-0 leading-tight">
-          <p className="truncate text-base font-bold">{empresa}</p>
+          <p className="line-clamp-2 text-base font-bold break-words">{empresa}</p>
           <p className="text-sm text-muted">Eleição da CIPA · {linha}</p>
         </div>
       </div>
