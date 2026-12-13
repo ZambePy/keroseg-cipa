@@ -13,6 +13,16 @@ type Papel = "rh" | "keroseg";
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  // Link do e-mail que voltou para a página inicial (endereço de retorno fora da lista do
+  // Supabase): leva o código para a rota que troca por sessão.
+  if (pathname === "/") {
+    if (!req.nextUrl.searchParams.has("code")) return NextResponse.next();
+    const confirma = req.nextUrl.clone();
+    confirma.pathname = "/auth/confirmar";
+    return NextResponse.redirect(confirma);
+  }
+
   const precisa: Papel | null = pathname.startsWith("/painel") ? "rh" : pathname.startsWith("/admin") ? "keroseg" : null;
   if (!precisa) return NextResponse.next();
 
@@ -69,5 +79,5 @@ async function papelDe(url: string, servico: string, userId: string): Promise<Pa
 }
 
 export const config = {
-  matcher: ["/painel/:path*", "/admin/:path*"],
+  matcher: ["/", "/painel/:path*", "/admin/:path*"],
 };
