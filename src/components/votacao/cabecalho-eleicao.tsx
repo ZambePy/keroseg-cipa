@@ -1,15 +1,15 @@
 import { dataHoraCurta } from "@/lib/formatar";
 import type { Eleicao } from "@/lib/dados/tipos";
 import type { StatusEleicao } from "@/lib/eleicao";
-import { iniciais } from "@/lib/utils";
 import { Logo } from "@/components/marca/logo";
+import { MarcaEmpresa } from "@/components/marca/marca-empresa";
 import { StatusEleicaoBadge } from "@/components/status-eleicao";
 
 /*
  * Topo da tela do eleitor: marca da KeroSeg pequena, empresa cliente em destaque,
  * status e período. Um cartão só, para o celular.
  */
-export function CabecalhoEleicao({ empresa, eleicao, estado }: { empresa: string; eleicao: Eleicao; estado: StatusEleicao }) {
+export function CabecalhoEleicao({ empresa, logoUrl, eleicao, estado }: { empresa: string; logoUrl?: string | null; eleicao: Eleicao; estado: StatusEleicao }) {
   const linha =
     estado === "agendada"
       ? `Começa em ${dataHoraCurta(eleicao.inicio)}`
@@ -24,9 +24,7 @@ export function CabecalhoEleicao({ empresa, eleicao, estado }: { empresa: string
         <StatusEleicaoBadge status={estado} />
       </div>
       <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-card dark:ring-1 dark:ring-border">
-        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand font-display text-sm font-bold text-brand-foreground">
-          {iniciais(empresa)}
-        </span>
+        <MarcaEmpresa nome={empresa} logoUrl={logoUrl} />
         <div className="grid min-w-0 leading-tight">
           <p className="truncate text-base font-bold">{empresa}</p>
           <p className="text-sm text-muted">Eleição da CIPA · {linha}</p>

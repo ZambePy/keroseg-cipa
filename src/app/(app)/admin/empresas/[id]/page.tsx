@@ -19,7 +19,9 @@ import { PorSetor } from "@/components/painel/por-setor";
 import { TabelaResultado } from "@/components/resultado/tabela-resultado";
 import { FormularioEleicao } from "@/components/admin/formulario-eleicao";
 import { IncluirCandidato } from "@/components/admin/incluir-candidato";
+import { EnviarImagem } from "@/components/perfil/enviar-imagem";
 import { Button } from "@/components/ui/button";
+import { enviarLogo, removerLogo } from "@/app/(app)/imagens-acoes";
 import { criarEleicaoAcao, incluirCandidatoAcao, removerCandidatoAcao, salvarPeriodo } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/admin/empresas/[id]">): Promise<Metadata> {
@@ -46,6 +48,11 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
     </Button>
   );
 
+  const nomeEmpresa = empresa.nomeFantasia || empresa.razaoSocial;
+  const logo = (
+    <EnviarImagem nome="logo" de={nomeEmpresa} atual={empresa.logoUrl} modo="conter" enviar={enviarLogo.bind(null, empresa.id)} remover={removerLogo.bind(null, empresa.id)} />
+  );
+
   if (!eleicao) {
     return (
       <div className="grid gap-6">
@@ -56,6 +63,7 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
         <CabecalhoPainel titulo={empresa.nomeFantasia || empresa.razaoSocial} subtitulo={`CNPJ ${cnpj}`} pessoa={{ nome: sessao.nome, papel: "KeroSeg" }} />
         <Grade>
           <Bloco titulo="Dados da empresa" className={SPAN.metade}>
+            <div className="mb-5">{logo}</div>
             <dl className="grid gap-3 text-base">
               {[
                 ["Razão social", empresa.razaoSocial],
@@ -184,6 +192,19 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
         >
           <ListaAndamento linhas={dados.linhas} setores={dados.porSetor.map((s) => s.setor)} />
         </Bloco>
+
+        <Bloco titulo="Logo da empresa" className={estado === "encerrada" ? SPAN.terco : SPAN.cheio}>
+          {logo}
+          <p className="mt-3 text-sm text-muted">Aparece no topo da tela de votação, ao lado do nome da empresa.</p>
+        </Bloco>
+        {estado === "encerrada" ? (
+          <Bloco titulo="Nova eleição" className={SPAN.doisTercos}>
+            <p className="mb-4 text-base text-muted">
+              Esta eleição terminou. Ao criar a próxima, esta página passa a mostrar a nova; o resultado desta continua no link dela.
+            </p>
+            {ativos.length === 0 ? <p className="text-base text-muted">Inclua os funcionários antes de criar a eleição.</p> : <FormularioEleicao acao={criarEleicaoAcao.bind(null, empresa.id)} />}
+          </Bloco>
+        ) : null}
       </Grade>
     </div>
   );

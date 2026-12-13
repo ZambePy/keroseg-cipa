@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { Building2, CircleHelp, GraduationCap, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, Users, Vote } from "lucide-react";
+import { Building2, CircleHelp, GraduationCap, Inbox, LayoutGrid, ListChecks, LogOut, Megaphone, MessageCircle, Trophy, UserRound, Users, Vote } from "lucide-react";
 import { m } from "motion/react";
 import { cn } from "@/lib/utils";
 import type { Papel } from "@/lib/dados/tipos";
@@ -33,6 +33,7 @@ const ITENS: Record<Papel, { titulo: string; itens: Item[] }> = {
       { href: "/painel/resultado", rotulo: "Resultado", Icone: Trophy },
       { href: "/painel/treinamentos", rotulo: "Treinamentos", Icone: GraduationCap },
       { href: "/painel/ajuda", rotulo: "Ajuda", Icone: CircleHelp },
+      { href: "/painel/perfil", rotulo: "Perfil", Icone: UserRound },
     ],
   },
   keroseg: {
@@ -42,6 +43,7 @@ const ITENS: Record<Papel, { titulo: string; itens: Item[] }> = {
       { href: "/admin/eleicoes", rotulo: "Eleições", Icone: Vote },
       { href: "/admin/treinamentos", rotulo: "Treinamentos", Icone: GraduationCap },
       { href: "/admin/pedidos", rotulo: "Pedidos", Icone: Inbox },
+      { href: "/admin/perfil", rotulo: "Perfil", Icone: UserRound },
     ],
   },
 };

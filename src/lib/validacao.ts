@@ -33,6 +33,8 @@ export const esquemaEleicao = z
   })
   .refine((v) => v.fim > v.inicio, { message: "O fim precisa ser depois do início.", path: ["fim"] });
 
+export const esquemaNomePerfil = z.string().trim().min(2, "Digite seu nome.").max(80, "Nome muito longo.");
+
 export const esquemaCandidato = z.object({
   funcionarioId: z.string().uuid("Escolha o funcionário."),
   apelido: z.string().trim().min(2, "Informe como o nome aparece na cédula.").max(40, "No máximo 40 letras."),

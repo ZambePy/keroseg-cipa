@@ -5,9 +5,10 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { andamento, eleicaoDaEmpresa, listarEmpresas, periodo } from "@/lib/dados";
 import { dataHoraCurta } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
-import { cn, iniciais } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Bloco, NumeroGrande, Rotulo } from "@/components/shell/bloco";
 import { CabecalhoPainel } from "@/components/shell/cabecalho-painel";
+import { MarcaEmpresa } from "@/components/marca/marca-empresa";
 import { Grade, SPAN } from "@/components/painel/grade";
 import { StatusEleicaoBadge } from "@/components/status-eleicao";
 import { Button } from "@/components/ui/button";
@@ -73,9 +74,7 @@ export default async function PaginaAdmin() {
               className={cn(SPAN.terco, "liftable group flex flex-col rounded-2xl bg-surface p-5 text-foreground shadow-card sm:p-6 dark:ring-1 dark:ring-border")}
             >
               <div className="flex items-start justify-between gap-3">
-                <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-brand font-display text-sm font-bold text-brand-foreground">
-                  {iniciais(empresa.nomeFantasia || empresa.razaoSocial)}
-                </span>
+                <MarcaEmpresa nome={empresa.nomeFantasia || empresa.razaoSocial} logoUrl={empresa.logoUrl} />
                 {estado ? <StatusEleicaoBadge status={estado} /> : null}
               </div>
               <h2 className="mt-4 flex items-center gap-1.5 text-lg font-bold leading-tight">

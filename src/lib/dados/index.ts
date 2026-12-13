@@ -29,6 +29,14 @@ export async function criarEmpresa(dados: NovaEmpresa, autor: string | null): Pr
   return usaBanco() ? banco.criarEmpresa(dados, autor) : { ok: false, erro: "demonstracao" };
 }
 
+export async function definirLogoEmpresa(empresaId: string, caminho: string | null, autor: string | null): Promise<{ ok: true; anterior: string | null } | { ok: false; erro: "nao_encontrado" | "demonstracao" }> {
+  return usaBanco() ? banco.definirLogoEmpresa(empresaId, caminho, autor) : { ok: false, erro: "demonstracao" };
+}
+
+export async function atualizarPerfil(userId: string | null, campos: { nome?: string; fotoCaminho?: string | null }): Promise<{ ok: true; fotoAnterior: string | null } | { ok: false; erro: "nao_encontrado" | "demonstracao" }> {
+  return usaBanco() && userId ? banco.atualizarPerfil(userId, campos) : { ok: false, erro: "demonstracao" };
+}
+
 /* Cadastros da KeroSeg. Na demonstração nada é gravado: as funções avisam com "demonstracao". */
 
 export type ErroCadastro = ErroCadastroEleicao | "demonstracao";

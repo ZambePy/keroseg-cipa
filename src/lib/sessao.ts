@@ -6,6 +6,7 @@ import { usaBanco } from "@/lib/dados/modo";
 import type { Papel } from "@/lib/dados/tipos";
 import { clienteAdmin } from "@/lib/supabase/admin";
 import { clienteServidor } from "@/lib/supabase/servidor";
+import { urlImagem } from "@/lib/arquivos";
 
 /*
  * Quem está logado no painel (RH ou KeroSeg) e a sessão do eleitor.
@@ -24,6 +25,8 @@ export interface SessaoPainel {
   email: string;
   /** Id do usuário no Supabase Auth; nulo na demonstração. Vai para a auditoria. */
   userId: string | null;
+  /** Foto do perfil, quando a pessoa enviou uma. */
+  fotoUrl?: string | null;
 }
 
 const DEMO: Record<Papel, SessaoPainel> = {
@@ -45,10 +48,10 @@ async function sessaoDoBanco(): Promise<SessaoPainel | null> {
   const { data } = await supa.auth.getUser();
   const usuario = data.user;
   if (!usuario) return null;
-  const { data: perfil } = await clienteAdmin().from("perfis").select("papel, empresa_id, nome").eq("user_id", usuario.id).maybeSingle();
+  const { data: perfil } = await clienteAdmin().from("perfis").select("papel, empresa_id, nome, foto_path").eq("user_id", usuario.id).maybeSingle();
   if (!perfil || (perfil.papel !== "keroseg" && perfil.papel !== "rh")) return null;
   const email = usuario.email ?? "";
-  return { papel: perfil.papel, empresaId: perfil.empresa_id, nome: perfil.nome?.trim() || email.split("@")[0] || "Usuário", email, userId: usuario.id };
+  return { papel: perfil.papel, empresaId: perfil.empresa_id, nome: perfil.nome?.trim() || email.split("@")[0] || "Usuário", email, userId: usuario.id, fotoUrl: urlImagem(perfil.foto_path) };
 }
 
 export async function entrarDemo(papel: Papel): Promise<void> {

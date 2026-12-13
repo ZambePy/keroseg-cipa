@@ -14,6 +14,8 @@ export interface Empresa {
   cidade?: string | null;
   uf?: string | null;
   emailRh?: string | null;
+  /** Endereço da logo, quando a empresa tem uma. */
+  logoUrl?: string | null;
 }
 
 export interface Funcionario {

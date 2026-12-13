@@ -6,6 +6,7 @@ import { randomBytes } from "node:crypto";
 import type { NovaEmpresa } from "@/lib/cadastro/empresa";
 import type { FuncionarioValido } from "@/lib/cadastro/funcionarios";
 import { cpfFinal } from "@/lib/documentos";
+import { urlImagem } from "@/lib/arquivos";
 import type { Andamento, Candidato, Eleicao, Empresa, ErroVoto, Funcionario, Resultado, ResultadoOperacao, SessaoVoto } from "./tipos";
 
 /*
@@ -41,7 +42,7 @@ function rpc<T>(funcao: string, argumentos: Record<string, unknown>): Promise<T>
 
 interface LinhaEmpresa {
   id: string; razao_social: string; cnpj: string; criada_em: string;
-  nome_fantasia: string | null; cidade: string | null; uf: string | null; email_rh: string | null;
+  nome_fantasia: string | null; cidade: string | null; uf: string | null; email_rh: string | null; logo_path?: string | null;
 }
 interface LinhaEleicao { id: string; empresa_id: string; token: string; inicio: string; fim: string; titulares: number; suplentes?: number }
 interface LinhaFuncionario {
@@ -51,7 +52,7 @@ interface LinhaCandidato { id: string; eleicao_id: string; funcionario_id: strin
 
 const empresa = (l: LinhaEmpresa): Empresa => ({
   id: l.id, razaoSocial: l.razao_social, cnpj: l.cnpj, criadaEm: l.criada_em,
-  nomeFantasia: l.nome_fantasia, cidade: l.cidade, uf: l.uf, emailRh: l.email_rh,
+  nomeFantasia: l.nome_fantasia, cidade: l.cidade, uf: l.uf, emailRh: l.email_rh, logoUrl: urlImagem(l.logo_path),
 });
 const eleicao = (l: LinhaEleicao): Eleicao => ({
   id: l.id, empresaId: l.empresa_id, token: l.token, inicio: l.inicio, fim: l.fim, titulares: l.titulares, suplentes: l.suplentes,
@@ -99,6 +100,30 @@ export async function criarEmpresa(dados: NovaEmpresa, autor: string | null): Pr
   if (!linha) throw new Error("O banco não devolveu a empresa criada.");
   await auditar(autor, "empresa_criada", { empresa_id: linha.id, razao_social: dados.razaoSocial });
   return { ok: true, id: linha.id };
+}
+
+/** Troca (ou tira, com null) a logo da empresa. Devolve o caminho antigo, para quem chamou apagar o arquivo. */
+export async function definirLogoEmpresa(empresaId: string, caminho: string | null, autor: string | null): Promise<{ ok: true; anterior: string | null } | { ok: false; erro: "nao_encontrado" }> {
+  if (!UUID.test(empresaId)) return { ok: false, erro: "nao_encontrado" };
+  const [atual] = await rest<Array<{ logo_path: string | null }>>(`empresas?select=logo_path&id=eq.${empresaId}`);
+  if (!atual) return { ok: false, erro: "nao_encontrado" };
+  await rest(`empresas?id=eq.${empresaId}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ logo_path: caminho }) });
+  await auditar(autor, caminho ? "empresa_logo_definida" : "empresa_logo_removida", { empresa_id: empresaId });
+  return { ok: true, anterior: atual.logo_path };
+}
+
+/* ---------- perfil de quem usa o painel ---------- */
+
+/** Muda o nome ou a foto do próprio perfil. Devolve o caminho da foto antiga. */
+export async function atualizarPerfil(userId: string, campos: { nome?: string; fotoCaminho?: string | null }): Promise<{ ok: true; fotoAnterior: string | null } | { ok: false; erro: "nao_encontrado" }> {
+  if (!UUID.test(userId)) return { ok: false, erro: "nao_encontrado" };
+  const [atual] = await rest<Array<{ foto_path: string | null }>>(`perfis?select=foto_path&user_id=eq.${userId}`);
+  if (!atual) return { ok: false, erro: "nao_encontrado" };
+  const corpo: Record<string, unknown> = {};
+  if (campos.nome !== undefined) corpo.nome = campos.nome;
+  if (campos.fotoCaminho !== undefined) corpo.foto_path = campos.fotoCaminho;
+  await rest(`perfis?user_id=eq.${userId}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(corpo) });
+  return { ok: true, fotoAnterior: atual.foto_path };
 }
 
 /* ---------- funcionários ---------- */

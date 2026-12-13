@@ -34,7 +34,7 @@ export default async function PaginaVotacao({ params }: PageProps<"/v/[token]">)
   return (
     <div className="flex min-h-dvh flex-col">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pt-4 pb-8 sm:max-w-lg sm:pt-8">
-        <CabecalhoEleicao empresa={empresa.razaoSocial} eleicao={el} estado={estado} />
+        <CabecalhoEleicao empresa={empresa.razaoSocial} logoUrl={empresa.logoUrl} eleicao={el} estado={estado} />
 
         <div className="mt-6 flex-1">
           {estado === "agendada" ? <VotacaoAgendada inicio={el.inicio} fim={el.fim} /> : null}
