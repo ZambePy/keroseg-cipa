@@ -14,7 +14,7 @@ demonstração. Os treinamentos e as perícias ficaram fora desta rodada.
 
 | Parte | Estado |
 |---|---|
-| Banco (11 tabelas, RLS em todas, funções do voto) | Aplicado no `kerosegg`: 5 migrations |
+| Banco (11 tabelas, RLS em todas, funções do voto) | Aplicado no `kerosegg`: 6 migrations |
 | Login por link no e-mail (Supabase Auth) | Funcionando. Ninguém se cadastra sozinho |
 | Cadastro de empresa (CNPJ validado, auditoria) | Testado no navegador contra o banco real |
 | Funcionários: planilha CSV com prévia e erro por linha, incluir, editar, desativar | Testado no navegador contra o banco real |
@@ -23,11 +23,11 @@ demonstração. Os treinamentos e as perícias ficaram fora desta rodada.
 | Votação pelo celular, voto único, resultado depois do fim, desempate | Testado no navegador contra o banco real |
 | Painel do RH (só participação) | Testado no navegador contra o banco real |
 | Perfil (nome, tema, sair) | Testado no navegador contra o banco real |
-| Logo da empresa e foto do perfil | Código pronto. Depende do bucket `imagens` (migration `20261213130000_imagens.sql`) |
+| Logo da empresa e foto do perfil (bucket `imagens`) | Testado no navegador contra o banco real |
 | Dados de teste e acesso sem e-mail | `scripts/dados-de-teste.mjs` e `scripts/acesso.mjs` |
 
 Migrations, na ordem: `pedidos_site`, `fase1_banco`, `cadastros`, `fechar_funcoes_e_ativo`,
-`suplentes_no_resultado`, `imagens`. Confira no conector do Supabase quais já estão aplicadas.
+`suplentes_no_resultado`, `imagens`. As seis estão aplicadas.
 
 ## Decisões tomadas
 
@@ -73,7 +73,8 @@ node scripts/acesso.mjs rh-teste@keroseg.example # link para o RH da empresa de 
 node scripts/dados-de-teste.mjs apagar           # tira tudo antes de usar com cliente
 ```
 
-Checagens: `npx tsc --noEmit`, `npx eslint src tests`, `npm test`, `npm run build`.
+Checagens: `npx tsc --noEmit`, `npx eslint src tests`, `npm test`, `npm run build` e, com o app
+rodando, `npm run test:e2e` (cria e apaga as próprias empresas no banco).
 
 ## O que falta
 
@@ -89,10 +90,7 @@ Checagens: `npx tsc --noEmit`, `npx eslint src tests`, `npm test`, `npm run buil
 
 **Do plano original, ainda não feito**
 
-- Testes de navegador do repositório (`tests/e2e/`): foram escritos para a demonstração e nunca
-  rodaram neste computador. Precisam ser refeitos para o banco com os dados de teste.
 - Editar os dados de uma empresa já cadastrada e arquivar empresa ou eleição.
-- `README.md`: tem mudanças locais do dono sem commit; não foi tocado.
 
 **Propostas, esperando o dono decidir** (esforço: P = horas, M = um dia, G = alguns dias)
 

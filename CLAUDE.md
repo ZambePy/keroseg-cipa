@@ -76,7 +76,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 ### Imagens (13/12)
 
 - Logo da empresa (enviada pela KeroSeg na página da empresa; aparece na votação e nos cartões) e foto do perfil. O navegador reduz para 512 px (`enviar-imagem.tsx`), o servidor confere os bytes (`src/lib/cadastro/imagem.ts`) e guarda no bucket público `imagens` do Supabase Storage (`src/lib/arquivos.ts`).
-- O bucket vem da migration `20261213130000_imagens.sql`. Confira no conector se ela já foi aplicada: sem o bucket, o envio falha com aviso e o resto funciona.
+- O bucket vem da migration `20261213130000_imagens.sql`, aplicada no `kerosegg` em 13/12.
 - A logo do cliente fica sobre um quadrado branco (`MarcaEmpresa`); a regra de "sem plaquinha branca" é da marca KeroSeg.
 
 ### Teste local (13/12)
@@ -84,6 +84,7 @@ O protótipo `prototipo/index.html` continua como referência de fluxos e textos
 - `node scripts/dados-de-teste.mjs criar|apagar` cria ou apaga uma empresa fictícia com 15 funcionários, eleição aberta e um RH de teste; grava `TESTE-LOCAL.md` (fora do git). `--minutos N` cria uma eleição que fecha logo, para ver o resultado.
 - `node scripts/acesso.mjs <email> [keroseg | rh <cnpj>]` imprime um link de acesso de uso único, sem e-mail (e cria a conta, se preciso). Só na máquina do desenvolvedor.
 - `docs/prompt-teste-desktop.md` é o roteiro de teste de ponta a ponta com gravação de vídeo.
+- `npm run test:e2e` com o app rodando: com o banco ligado roda `tests/e2e/banco.spec.ts` (cria as próprias empresas com CNPJ próprio e apaga no fim; apoio em `tests/e2e/apoio-banco.ts`) e pula os testes da demonstração; sem o banco, o contrário.
 - Migration `20261213120000_suplentes_no_resultado.sql` (resultado respeita `eleicoes.suplentes`, e os suplentes travam quando a votação abre): aplicada no `kerosegg` em 13/12.
 
 ## Regras que não podem quebrar

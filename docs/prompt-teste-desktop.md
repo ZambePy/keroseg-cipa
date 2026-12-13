@@ -72,6 +72,11 @@ await ctx.close();                                       // o vídeo só é salv
 
 ## O que testar (um vídeo por bloco)
 
+O que já foi conferido antes de você, para comparar: cadastro, votação, voto secreto no banco,
+painel do RH, resultado com desempate, perfil, foto, logo e nova eleição passaram no navegador
+contra o banco real em 13/12. Ainda **não** foram conferidos: o bloqueio depois de cinco erros,
+o tema claro nas telas de votação e do admin, e o bloco 7 em 1440 de largura.
+
 ### 1. Cadastro pela KeroSeg (`/admin`), em 390 e em 1440 de largura
 - Nova empresa: tudo vazio, CNPJ com dígito errado, CNPJ repetido, cadastro certo.
 - Funcionários (`/admin/empresas/[id]/funcionarios`): importar um CSV com linhas boas e ruins
@@ -119,7 +124,21 @@ Dê uns 6 votos, com um empate entre dois candidatos, espere o fim e confira:
 - titulares e suplentes batem com o cadastro (2 titulares e 1 suplente);
 - o RH e a KeroSeg veem o mesmo resultado.
 
-### 6. O resto do sistema (uma passada rápida, em 390 e 1440)
+### 6. Perfil, logo da empresa e nova eleição
+- Perfil (`/painel/perfil` e `/admin/perfil`, também pela pílula com o nome no topo): nome curto
+  demais (recusar), salvar o nome e ver no cabeçalho, e-mail só para leitura, trocar o tema
+  (claro, escuro, sistema) e sair. O RH vê a empresa dele sem poder mudar nada.
+- Foto do perfil: enviar uma imagem, ver no cabeçalho, remover. Tentar um arquivo que não é
+  imagem com extensão `.png` (tem que recusar com aviso).
+- Logo da empresa (na página da empresa, só a KeroSeg): enviar uma logo larga e conferir que ela
+  aparece inteira, sem cortar, no topo de `/v/[token]`, no cartão em `/admin` e no perfil do RH.
+  Trocar e remover. Sem logo, voltam as iniciais.
+- RH tentando abrir `/admin/perfil`: tem que ser mandado de volta.
+- Nova eleição: na empresa com eleição encerrada (a do bloco 5 serve), criar a próxima. A página
+  passa a mostrar a nova, e o link da antiga continua mostrando o resultado dela.
+- Faça isso numa empresa sua, ou desfaça no fim (remover a logo e a foto, voltar o nome).
+
+### 7. O resto do sistema (uma passada rápida, em 390 e 1440)
 - Site: `/`, `/cipa`, `/setores`, `/treinamentos`, `/prazos`, `/glossario`, `/parceiros`,
   `/conteudo`, `/privacidade`. Galpão dos riscos, jogo dos EPIs, diagnóstico e o formulário de
   orçamento (não precisa enviar o WhatsApp; confira se o pedido aparece em `/admin/pedidos`).
@@ -145,6 +164,7 @@ testei) e **observação**. Depois:
 2. Coisas que funcionam mas ficaram confusas ou feias, com print.
 3. O que você **não** conseguiu testar e por quê.
 4. O caminho completo de cada vídeo e de cada print.
-5. Resultado de tipos, lint, testes e build.
+5. Resultado de tipos, lint, testes, build e de `npm run test:e2e` (com o app rodando; ele cria e
+   apaga as próprias empresas e não mexe nos dados de teste).
 
 Seja direto: se algo falhou, diga que falhou. Não esconda falha atrás de "quase".
