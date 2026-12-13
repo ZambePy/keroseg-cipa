@@ -2,7 +2,10 @@ import "server-only";
 import { hashCpf } from "@/lib/cpf-hash";
 import { CANDIDATOS, ELEICOES, FUNCIONARIOS, JA_VOTARAM_EL1, JA_VOTARAM_EL3, OFFSET_CPF, cpfDeTeste } from "./seed";
 import { SEGREDO_CPF_DEV } from "./seed-sql";
+import { randomBytes } from "node:crypto";
 import type { NovaEmpresa } from "@/lib/cadastro/empresa";
+import type { FuncionarioValido } from "@/lib/cadastro/funcionarios";
+import { cpfFinal } from "@/lib/documentos";
 import type { Andamento, Candidato, Eleicao, Empresa, ErroVoto, Funcionario, Resultado, ResultadoOperacao, SessaoVoto } from "./tipos";
 
 /*
@@ -40,9 +43,9 @@ interface LinhaEmpresa {
   id: string; razao_social: string; cnpj: string; criada_em: string;
   nome_fantasia: string | null; cidade: string | null; uf: string | null; email_rh: string | null;
 }
-interface LinhaEleicao { id: string; empresa_id: string; token: string; inicio: string; fim: string; titulares: number }
+interface LinhaEleicao { id: string; empresa_id: string; token: string; inicio: string; fim: string; titulares: number; suplentes?: number }
 interface LinhaFuncionario {
-  id: string; empresa_id: string; nome: string; cpf_final: string; nascimento: string; setor: string; funcao: string; admissao: string;
+  id: string; empresa_id: string; nome: string; cpf_final: string; nascimento: string; setor: string; funcao: string; admissao: string; ativo?: boolean;
 }
 interface LinhaCandidato { id: string; eleicao_id: string; funcionario_id: string; apelido: string; funcionario: LinhaFuncionario }
 
@@ -51,11 +54,11 @@ const empresa = (l: LinhaEmpresa): Empresa => ({
   nomeFantasia: l.nome_fantasia, cidade: l.cidade, uf: l.uf, emailRh: l.email_rh,
 });
 const eleicao = (l: LinhaEleicao): Eleicao => ({
-  id: l.id, empresaId: l.empresa_id, token: l.token, inicio: l.inicio, fim: l.fim, titulares: l.titulares,
+  id: l.id, empresaId: l.empresa_id, token: l.token, inicio: l.inicio, fim: l.fim, titulares: l.titulares, suplentes: l.suplentes,
 });
 const funcionario = (l: LinhaFuncionario): Funcionario => ({
   id: l.id, empresaId: l.empresa_id, nome: l.nome, cpfFinal: l.cpf_final, nascimento: l.nascimento,
-  setor: l.setor, funcao: l.funcao, admissao: l.admissao,
+  setor: l.setor, funcao: l.funcao, admissao: l.admissao, ativo: l.ativo ?? true,
 });
 
 /* ---------- leitura ---------- */
@@ -96,6 +99,138 @@ export async function criarEmpresa(dados: NovaEmpresa, autor: string | null): Pr
   if (!linha) throw new Error("O banco não devolveu a empresa criada.");
   await auditar(autor, "empresa_criada", { empresa_id: linha.id, razao_social: dados.razaoSocial });
   return { ok: true, id: linha.id };
+}
+
+/* ---------- funcionários ---------- */
+
+const COLUNAS_FUNCIONARIO = "id,empresa_id,nome,cpf_final,nascimento,setor,funcao,admissao,ativo";
+
+function segredoCpf(): string {
+  const s = process.env.CPF_HMAC_SECRET;
+  if (!s) throw new Error("CPF_HMAC_SECRET não está definido.");
+  return s;
+}
+
+export async function listarFuncionarios(empresaId: string): Promise<Funcionario[]> {
+  if (!UUID.test(empresaId)) return [];
+  return (await rest<LinhaFuncionario[]>(`funcionarios?select=${COLUNAS_FUNCIONARIO}&empresa_id=eq.${empresaId}&order=nome`)).map(funcionario);
+}
+
+/** Dos CPFs dados (só dígitos), quais já estão cadastrados nesta empresa. Compara pelo HMAC. */
+export async function cpfsJaCadastrados(empresaId: string, cpfs: string[]): Promise<Set<string>> {
+  if (!UUID.test(empresaId) || cpfs.length === 0) return new Set();
+  const segredo = segredoCpf();
+  const existentes = new Set((await rest<Array<{ cpf_hash: string }>>(`funcionarios?select=cpf_hash&empresa_id=eq.${empresaId}`)).map((l) => l.cpf_hash));
+  return new Set(cpfs.filter((c) => existentes.has(hashCpf(c, segredo))));
+}
+
+/** Grava vários de uma vez. CPF que já existe na empresa é pulado, não duplicado. */
+export async function incluirFuncionarios(
+  empresaId: string, lista: FuncionarioValido[], autor: string | null, origem: "planilha" | "manual",
+): Promise<{ incluidos: number; jaExistiam: number }> {
+  if (!UUID.test(empresaId) || lista.length === 0) return { incluidos: 0, jaExistiam: 0 };
+  const segredo = segredoCpf();
+  const gravados = await rest<Array<{ id: string }>>("funcionarios?on_conflict=empresa_id,cpf_hash&select=id", {
+    method: "POST",
+    headers: { Prefer: "resolution=ignore-duplicates,return=representation" },
+    body: JSON.stringify(lista.map((f) => ({
+      empresa_id: empresaId, nome: f.nome, cpf_hash: hashCpf(f.cpf, segredo), cpf_final: cpfFinal(f.cpf),
+      nascimento: f.nascimento, setor: f.setor, funcao: f.funcao, admissao: f.admissao,
+    }))),
+  });
+  const incluidos = gravados?.length ?? 0;
+  if (incluidos > 0) await auditar(autor, "funcionarios_incluidos", { empresa_id: empresaId, quantidade: incluidos, origem });
+  return { incluidos, jaExistiam: lista.length - incluidos };
+}
+
+/** O CPF não muda na edição: é ele que identifica a pessoa na votação. */
+export async function atualizarFuncionario(empresaId: string, id: string, dados: Omit<FuncionarioValido, "cpf">, autor: string | null): Promise<boolean> {
+  if (!UUID.test(empresaId) || !UUID.test(id)) return false;
+  const linhas = await rest<Array<{ id: string }>>(`funcionarios?id=eq.${id}&empresa_id=eq.${empresaId}&select=id`, {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ nome: dados.nome, nascimento: dados.nascimento, setor: dados.setor, funcao: dados.funcao, admissao: dados.admissao }),
+  });
+  if (!linhas?.length) return false;
+  await auditar(autor, "funcionario_editado", { empresa_id: empresaId, funcionario_id: id });
+  return true;
+}
+
+export async function definirFuncionarioAtivo(empresaId: string, id: string, ativo: boolean, autor: string | null): Promise<boolean> {
+  if (!UUID.test(empresaId) || !UUID.test(id)) return false;
+  const linhas = await rest<Array<{ id: string }>>(`funcionarios?id=eq.${id}&empresa_id=eq.${empresaId}&select=id`, {
+    method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ ativo }),
+  });
+  if (!linhas?.length) return false;
+  await auditar(autor, ativo ? "funcionario_reativado" : "funcionario_desativado", { empresa_id: empresaId, funcionario_id: id });
+  return true;
+}
+
+/* ---------- eleição e candidatos ---------- */
+
+export type ErroCadastroEleicao = "ja_existe" | "travado" | "ja_candidato" | "funcionario_invalido" | "nao_encontrado";
+
+/** Uma eleição por vez: só cria outra quando a anterior já terminou. O link nasce aqui e não muda. */
+export async function criarEleicao(
+  empresaId: string, dados: { inicio: string; fim: string; titulares: number; suplentes: number }, autor: string | null,
+): Promise<{ ok: true; id: string } | { ok: false; erro: ErroCadastroEleicao }> {
+  if (!UUID.test(empresaId)) return { ok: false, erro: "nao_encontrado" };
+  const atual = await eleicaoDaEmpresa(empresaId);
+  if (atual && Date.parse(atual.fim) > Date.now()) return { ok: false, erro: "ja_existe" };
+  const token = `cipa-${randomBytes(12).toString("base64url")}`;
+  const [linha] = await rest<Array<{ id: string }>>("eleicoes?select=id", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify({ empresa_id: empresaId, token, inicio: dados.inicio, fim: dados.fim, titulares: dados.titulares, suplentes: dados.suplentes }),
+  });
+  if (!linha) throw new Error("O banco não devolveu a eleição criada.");
+  await auditar(autor, "eleicao_criada", { empresa_id: empresaId, eleicao_id: linha.id, inicio: dados.inicio, fim: dados.fim });
+  return { ok: true, id: linha.id };
+}
+
+function erroDeCandidato(e: unknown): ErroCadastroEleicao | null {
+  const texto = e instanceof Error ? e.message : "";
+  if (texto.includes("já começou")) return "travado";
+  if (texto.includes("respondeu 409")) return "ja_candidato";
+  return null;
+}
+
+/** O banco recusa quando a votação já começou (gatilho trava_candidatos). */
+export async function incluirCandidato(
+  empresaId: string, eleicaoId: string, funcionarioId: string, apelido: string, autor: string | null,
+): Promise<{ ok: true } | { ok: false; erro: ErroCadastroEleicao }> {
+  if (!UUID.test(empresaId) || !UUID.test(eleicaoId) || !UUID.test(funcionarioId)) return { ok: false, erro: "nao_encontrado" };
+  const [el] = await rest<Array<{ id: string }>>(`eleicoes?select=id&id=eq.${eleicaoId}&empresa_id=eq.${empresaId}`);
+  if (!el) return { ok: false, erro: "nao_encontrado" };
+  const [f] = await rest<Array<{ id: string }>>(`funcionarios?select=id&id=eq.${funcionarioId}&empresa_id=eq.${empresaId}&ativo=is.true`);
+  if (!f) return { ok: false, erro: "funcionario_invalido" };
+  try {
+    await rest("candidatos", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ eleicao_id: eleicaoId, funcionario_id: funcionarioId, apelido }) });
+  } catch (e) {
+    const erro = erroDeCandidato(e);
+    if (erro) return { ok: false, erro };
+    throw e;
+  }
+  await auditar(autor, "candidato_incluido", { eleicao_id: eleicaoId, funcionario_id: funcionarioId });
+  return { ok: true };
+}
+
+export async function removerCandidato(
+  empresaId: string, eleicaoId: string, candidatoId: string, autor: string | null,
+): Promise<{ ok: true } | { ok: false; erro: ErroCadastroEleicao }> {
+  if (!UUID.test(empresaId) || !UUID.test(eleicaoId) || !UUID.test(candidatoId)) return { ok: false, erro: "nao_encontrado" };
+  const [el] = await rest<Array<{ id: string }>>(`eleicoes?select=id&id=eq.${eleicaoId}&empresa_id=eq.${empresaId}`);
+  if (!el) return { ok: false, erro: "nao_encontrado" };
+  try {
+    const linhas = await rest<Array<{ id: string }>>(`candidatos?id=eq.${candidatoId}&eleicao_id=eq.${eleicaoId}&select=id`, { method: "DELETE", headers: { Prefer: "return=representation" } });
+    if (!linhas?.length) return { ok: false, erro: "nao_encontrado" };
+  } catch (e) {
+    const erro = erroDeCandidato(e);
+    if (erro) return { ok: false, erro };
+    throw e;
+  }
+  await auditar(autor, "candidato_removido", { eleicao_id: eleicaoId, candidato_id: candidatoId });
+  return { ok: true };
 }
 
 export async function eleicaoDaEmpresa(empresaId: string): Promise<Eleicao | undefined> {

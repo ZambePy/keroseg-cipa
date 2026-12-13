@@ -3,6 +3,8 @@ import * as banco from "./supabase";
 import * as demo from "./mock";
 import { usaBanco } from "./modo";
 import type { NovaEmpresa } from "@/lib/cadastro/empresa";
+import type { FuncionarioValido } from "@/lib/cadastro/funcionarios";
+import type { ErroCadastroEleicao } from "./supabase";
 import type { Andamento, Candidato, Eleicao, Empresa, Funcionario, Resultado, ResultadoOperacao, SessaoVoto } from "./tipos";
 
 /*
@@ -25,6 +27,57 @@ export async function buscarEmpresa(id: string): Promise<Empresa | undefined> {
 /** Só com o banco ligado: a demonstração não guarda cadastro. */
 export async function criarEmpresa(dados: NovaEmpresa, autor: string | null): Promise<{ ok: true; id: string } | { ok: false; erro: "cnpj_duplicado" | "demonstracao" }> {
   return usaBanco() ? banco.criarEmpresa(dados, autor) : { ok: false, erro: "demonstracao" };
+}
+
+/* Cadastros da KeroSeg. Na demonstração nada é gravado: as funções avisam com "demonstracao". */
+
+export type ErroCadastro = ErroCadastroEleicao | "demonstracao";
+const SEM_BANCO = { ok: false, erro: "demonstracao" } as const;
+
+export async function listarFuncionarios(empresaId: string): Promise<Funcionario[]> {
+  return usaBanco() ? banco.listarFuncionarios(empresaId) : demo.funcionariosDaEmpresa(empresaId);
+}
+
+export async function cpfsJaCadastrados(empresaId: string, cpfs: string[]): Promise<Set<string>> {
+  return usaBanco() ? banco.cpfsJaCadastrados(empresaId, cpfs) : new Set();
+}
+
+export async function incluirFuncionarios(
+  empresaId: string, lista: FuncionarioValido[], autor: string | null, origem: "planilha" | "manual",
+): Promise<{ ok: true; incluidos: number; jaExistiam: number } | { ok: false; erro: "demonstracao" }> {
+  return usaBanco() ? { ok: true, ...(await banco.incluirFuncionarios(empresaId, lista, autor, origem)) } : SEM_BANCO;
+}
+
+export async function atualizarFuncionario(
+  empresaId: string, id: string, dados: Omit<FuncionarioValido, "cpf">, autor: string | null,
+): Promise<{ ok: true } | { ok: false; erro: ErroCadastro }> {
+  if (!usaBanco()) return SEM_BANCO;
+  return (await banco.atualizarFuncionario(empresaId, id, dados, autor)) ? { ok: true } : { ok: false, erro: "nao_encontrado" };
+}
+
+export async function definirFuncionarioAtivo(
+  empresaId: string, id: string, ativo: boolean, autor: string | null,
+): Promise<{ ok: true } | { ok: false; erro: ErroCadastro }> {
+  if (!usaBanco()) return SEM_BANCO;
+  return (await banco.definirFuncionarioAtivo(empresaId, id, ativo, autor)) ? { ok: true } : { ok: false, erro: "nao_encontrado" };
+}
+
+export async function criarEleicao(
+  empresaId: string, dados: { inicio: string; fim: string; titulares: number; suplentes: number }, autor: string | null,
+): Promise<{ ok: true; id: string } | { ok: false; erro: ErroCadastro }> {
+  return usaBanco() ? banco.criarEleicao(empresaId, dados, autor) : SEM_BANCO;
+}
+
+export async function incluirCandidato(
+  empresaId: string, eleicaoId: string, funcionarioId: string, apelido: string, autor: string | null,
+): Promise<{ ok: true } | { ok: false; erro: ErroCadastro }> {
+  return usaBanco() ? banco.incluirCandidato(empresaId, eleicaoId, funcionarioId, apelido, autor) : SEM_BANCO;
+}
+
+export async function removerCandidato(
+  empresaId: string, eleicaoId: string, candidatoId: string, autor: string | null,
+): Promise<{ ok: true } | { ok: false; erro: ErroCadastro }> {
+  return usaBanco() ? banco.removerCandidato(empresaId, eleicaoId, candidatoId, autor) : SEM_BANCO;
 }
 
 export async function eleicaoDaEmpresa(empresaId: string): Promise<Eleicao | undefined> {

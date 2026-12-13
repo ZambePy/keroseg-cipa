@@ -28,7 +28,7 @@ export function FormularioEmpresa({ acao }: { acao: (anterior: EstadoEmpresa, da
         <Field>
           <Label htmlFor="nomeFantasia">Nome fantasia (opcional)</Label>
           <Input id="nomeFantasia" name="nomeFantasia" defaultValue={v.nomeFantasia} aria-invalid={erros.nomeFantasia ? true : undefined} aria-describedby="nomeFantasia-dica nomeFantasia-erro" className="h-11" />
-          <FieldHint id="nomeFantasia-dica">É o nome que o funcionário vê na votação.</FieldHint>
+          <FieldHint id="nomeFantasia-dica">O nome pelo qual a empresa é conhecida.</FieldHint>
           <FieldError id="nomeFantasia-erro">{erros.nomeFantasia}</FieldError>
         </Field>
         <Field>

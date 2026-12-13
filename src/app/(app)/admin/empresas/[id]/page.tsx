@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Users } from "lucide-react";
-import { andamento, buscarEmpresa, candidatosDaEleicao, eleicaoDaEmpresa, periodo, resultado } from "@/lib/dados";
+import { andamento, buscarEmpresa, candidatosDaEleicao, eleicaoDaEmpresa, listarFuncionarios, periodo, resultado } from "@/lib/dados";
 import { paraInputLocal } from "@/lib/formatar";
 import { lerSessaoPainel } from "@/lib/sessao";
 import { iniciais } from "@/lib/utils";
@@ -17,7 +17,10 @@ import { Grade, SPAN } from "@/components/painel/grade";
 import { ListaAndamento } from "@/components/painel/lista-andamento";
 import { PorSetor } from "@/components/painel/por-setor";
 import { TabelaResultado } from "@/components/resultado/tabela-resultado";
-import { salvarPeriodo } from "./actions";
+import { FormularioEleicao } from "@/components/admin/formulario-eleicao";
+import { IncluirCandidato } from "@/components/admin/incluir-candidato";
+import { Button } from "@/components/ui/button";
+import { criarEleicaoAcao, incluirCandidatoAcao, removerCandidatoAcao, salvarPeriodo } from "./actions";
 
 export async function generateMetadata({ params }: PageProps<"/admin/empresas/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -35,6 +38,14 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
   if (!empresa) notFound();
 
   const cnpj = empresa.cnpj.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5");
+  const funcionarios = await listarFuncionarios(empresa.id);
+  const ativos = funcionarios.filter((f) => f.ativo !== false);
+  const linkFuncionarios = (
+    <Button asChild variant="secondary" size="sm">
+      <Link href={`/admin/empresas/${empresa.id}/funcionarios`}>{funcionarios.length === 0 ? "Incluir funcionários" : "Gerenciar funcionários"}</Link>
+    </Button>
+  );
+
   if (!eleicao) {
     return (
       <div className="grid gap-6">
@@ -60,13 +71,19 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
               ))}
             </dl>
           </Bloco>
-          <Bloco tom="escuro" titulo="Próximos passos" className={SPAN.metade}>
-            <ol className="grid gap-3 text-base">
-              <li>1. Incluir os funcionários da empresa.</li>
-              <li>2. Criar a eleição: período, vagas e candidatos.</li>
-              <li>3. Mandar o link de votação para o RH.</li>
-            </ol>
-            <p className="mt-4 text-sm opacity-75">O cadastro de funcionários e o da eleição ainda estão em construção.</p>
+          <Bloco tom="escuro" titulo="Funcionários" className={SPAN.metade}>
+            <p className="font-display text-5xl font-extrabold tabular">{ativos.length}</p>
+            <p className="mt-1 mb-4 text-base opacity-80">
+              {funcionarios.length === 0 ? "Primeiro passo: inclua quem pode votar." : ativos.length === 1 ? "pessoa pode votar." : "pessoas podem votar."}
+            </p>
+            {linkFuncionarios}
+          </Bloco>
+          <Bloco titulo="Criar a eleição" className={SPAN.cheio}>
+            {ativos.length === 0 ? (
+              <p className="text-base text-muted">Inclua os funcionários antes de criar a eleição.</p>
+            ) : (
+              <FormularioEleicao acao={criarEleicaoAcao.bind(null, empresa.id)} />
+            )}
           </Bloco>
         </Grade>
       </div>
@@ -111,6 +128,11 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
         </Bloco>
 
         <Bloco titulo={`Candidatos (${candidatos.length})`} className={SPAN.metade}>
+          {candidatos.length === 0 ? (
+            <p className="mb-3 text-base text-muted">
+              {estado === "agendada" ? "Nenhum candidato ainda. Inclua antes de a votação abrir." : "Esta eleição não tem candidatos."}
+            </p>
+          ) : null}
           <ul className="grid gap-2 sm:grid-cols-2">
             {candidatos.map((c) => (
               <li key={c.id} className="flex items-center gap-3 rounded-xl bg-surface-sunken p-3">
@@ -123,10 +145,28 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
                     {c.funcionario.nome} · {c.funcionario.setor}
                   </span>
                 </span>
+                {estado === "agendada" ? (
+                  <form action={removerCandidatoAcao.bind(null, empresa.id, eleicao.id, c.id)} className="ml-auto">
+                    <Button type="submit" variant="ghost" size="sm" aria-label={`Remover ${c.apelido} dos candidatos`}>
+                      Remover
+                    </Button>
+                  </form>
+                ) : null}
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-muted">{eleicao.titulares} {eleicao.titulares === 1 ? "vaga de titular" : "vagas de titular"} e o mesmo número de suplentes.</p>
+          {estado === "agendada" ? (
+            <div className="mt-4">
+              <IncluirCandidato
+                acao={incluirCandidatoAcao.bind(null, empresa.id, eleicao.id)}
+                funcionarios={ativos.filter((f) => !candidatos.some((c) => c.funcionarioId === f.id)).map((f) => ({ id: f.id, nome: f.nome, setor: f.setor }))}
+              />
+            </div>
+          ) : null}
+          <p className="mt-3 text-sm text-muted">
+            {eleicao.titulares} {eleicao.titulares === 1 ? "vaga de titular" : "vagas de titular"} e{" "}
+            {eleicao.suplentes === undefined ? "o mesmo número de suplentes" : `${eleicao.suplentes} de suplente`}.
+          </p>
         </Bloco>
 
         <Bloco titulo="Por setor" className={SPAN.terco}>
@@ -139,6 +179,7 @@ export default async function PaginaEmpresa({ params }: PageProps<"/admin/empres
               Funcionários
             </span>
           }
+          acao={linkFuncionarios}
           className={SPAN.doisTercos}
         >
           <ListaAndamento linhas={dados.linhas} setores={dados.porSetor.map((s) => s.setor)} />

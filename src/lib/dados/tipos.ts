@@ -28,6 +28,8 @@ export interface Funcionario {
   funcao: string;
   /** aaaa-mm-dd; desempate por tempo de serviço (NR-5) */
   admissao: string;
+  /** Desativado não vota nem entra na lista de quem falta. Sem o campo, vale como ativo. */
+  ativo?: boolean;
 }
 
 export interface Candidato {
@@ -46,6 +48,7 @@ export interface Eleicao {
   inicio: string;
   fim: string;
   titulares: number;
+  suplentes?: number;
 }
 
 /** Quem votou: só a data, sem hora. Nunca ligado a `Voto`. */
