@@ -1,6 +1,7 @@
 /*
  * Endereço público do site, para mapa do site, robots e imagem de compartilhamento.
- * Ordem: o definido no ambiente (domínio definitivo), o da Vercel (endereço provisório), o local.
+ * Ordem: o definido no ambiente (NEXT_PUBLIC_APP_URL: o domínio definitivo ou o endereço
+ * workers.dev da Cloudflare), o da Vercel (se um dia voltar para lá), o local.
  */
 export function baseUrl(): string {
   const fixo = process.env.NEXT_PUBLIC_APP_URL;

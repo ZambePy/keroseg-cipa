@@ -16,8 +16,8 @@ const DESCRICAO = "A KeroSeg conduz a eleição da CIPA da sua empresa: voto sec
 export const metadata: Metadata = {
   title: TITULO,
   description: DESCRICAO,
-  openGraph: { title: TITULO, description: DESCRICAO, type: "website", locale: "pt_BR", siteName: "KeroSeg CIPA", images: ["/opengraph-image"] },
-  twitter: { card: "summary_large_image", images: ["/opengraph-image"], title: TITULO, description: DESCRICAO },
+  openGraph: { title: TITULO, description: DESCRICAO, type: "website", locale: "pt_BR", siteName: "KeroSeg CIPA", images: ["/opengraph-image.png"] },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image.png"], title: TITULO, description: DESCRICAO },
 };
 
 /*

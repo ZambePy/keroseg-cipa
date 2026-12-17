@@ -4,7 +4,7 @@ Plataforma da **KeroSeg** para conduzir a eleição da CIPA (NR-5) das empresas 
 
 ## Situação atual
 
-O sistema real (Next.js + Supabase + Vercel) segue [`docs/prompt-sistema-real.md`](docs/prompt-sistema-real.md). O estado de hoje, as decisões e o que falta estão em [`docs/handoff_2026-12-13_producao.md`](docs/handoff_2026-12-13_producao.md).
+O sistema real (Next.js + Supabase, publicado no Cloudflare Workers) segue [`docs/prompt-sistema-real.md`](docs/prompt-sistema-real.md). O estado de hoje, as decisões e o que falta estão em [`docs/handoff_2026-12-13_producao.md`](docs/handoff_2026-12-13_producao.md).
 
 | Parte | Status |
 |---|---|
@@ -17,7 +17,7 @@ O sistema real (Next.js + Supabase + Vercel) segue [`docs/prompt-sistema-real.md
 | Treinamentos | Só demonstração, sem banco |
 | Domínio, e-mail da empresa e publicação definitiva | A fazer |
 
-O app tem dois modos. **Com as chaves do Supabase no `.env.local`**, usa o banco. **Sem elas**, roda com dados de demonstração em memória, que é como a prévia na Vercel está hoje.
+O app tem dois modos. **Com as chaves do Supabase no `.env.local`**, usa o banco. **Sem elas**, roda com dados de demonstração em memória, que é como uma prévia publicada sem as chaves funciona. Como publicar: [`docs/publicar.md`](docs/publicar.md).
 
 ## Rodar no computador
 

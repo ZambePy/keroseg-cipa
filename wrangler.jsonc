@@ -1,0 +1,21 @@
+/*
+ * Cloudflare Workers: o site e a plataforma rodam num Worker só, pelo adaptador OpenNext.
+ * Como publicar, variáveis e segredos: docs/publicar.md.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keroseg",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Variáveis e segredos ficam no painel da Cloudflare (Settings > Variables and Secrets),
+  // nunca neste arquivo. keep_vars impede que um deploy apague o que foi configurado lá.
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  }
+}

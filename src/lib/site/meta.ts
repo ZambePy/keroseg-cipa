@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 /*
  * O site só aparece nos buscadores quando SITE_INDEXAVEL=1, ou seja, no domínio definitivo.
- * Num endereço provisório (vercel.app) ele fica fora, para o Google não guardar o endereço errado.
+ * Num endereço provisório (workers.dev) ele fica fora, para o Google não guardar o endereço errado.
  * O resto da plataforma fica sempre fora (layout raiz).
  */
 export function robotsSite(): NonNullable<Metadata["robots"]> {
@@ -17,7 +17,7 @@ export function metaSite(titulo: string, descricao: string): Metadata {
     title: { absolute: completo },
     description: descricao,
     robots: robotsSite(),
-    openGraph: { title: completo, description: descricao, type: "website", locale: "pt_BR", siteName: "KeroSeg", images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", images: ["/opengraph-image"], title: completo, description: descricao },
+    openGraph: { title: completo, description: descricao, type: "website", locale: "pt_BR", siteName: "KeroSeg", images: ["/opengraph-image.png"] },
+    twitter: { card: "summary_large_image", images: ["/opengraph-image.png"], title: completo, description: descricao },
   };
 }

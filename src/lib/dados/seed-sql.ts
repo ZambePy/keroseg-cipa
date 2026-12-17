@@ -8,7 +8,7 @@ import { CANDIDATOS, ELEICOES, EMPRESAS, FUNCIONARIOS, JA_VOTARAM_EL1, JA_VOTARA
  * aberta, uma agendada e uma encerrada. Só para desenvolvimento: nunca rodar em produção.
  */
 
-/** Segredo do CPF usado no seed de desenvolvimento. O de produção é outro e fica só na Vercel. */
+/** Segredo do CPF usado no seed de desenvolvimento. O de produção é outro e fica só nos segredos do Worker, na Cloudflare. */
 export const SEGREDO_CPF_DEV = "segredo-apenas-para-desenvolvimento";
 
 export { uuidDe };

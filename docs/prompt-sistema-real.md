@@ -34,7 +34,7 @@ O resultado precisa ser um sistema que a KeroSeg use com clientes reais: seguro,
 | Animação | CSS e `motion` só onde agrega (ver design) | |
 | Testes | **Vitest** (regras e validações) + **Playwright** (fluxos de ponta a ponta) | |
 | Deploy | **Vercel** (app) + Supabase (projeto em São Paulo, `sa-east-1`) | |
-| Gerenciador | pnpm | |
+| Gerenciador | npm | |
 
 Estrutura de pastas (na raiz do repositório, mantendo `docs/`, `assets/` e `prototipo/`):
 

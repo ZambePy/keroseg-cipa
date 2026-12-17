@@ -33,5 +33,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "prototipo", "assets", "docs"]
+  "exclude": ["node_modules", "prototipo", "assets", "docs", ".open-next", ".wrangler"]
 }

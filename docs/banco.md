@@ -63,7 +63,7 @@ npx supabase link --project-ref <ref do projeto>
 npx supabase db push     # aplica só as migrations; o seed NÃO vai para produção
 ```
 
-Na Vercel, as mesmas quatro variáveis, com um `CPF_HMAC_SECRET` novo (ver `.env.example`).
+No Cloudflare, as mesmas quatro variáveis, com um `CPF_HMAC_SECRET` novo (ver `.env.example` e `docs/publicar.md`).
 
 ## O que ainda não foi verificado
 
